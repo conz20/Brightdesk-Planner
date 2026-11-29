@@ -25,3 +25,10 @@ test('workflow actions are pinned and build with the required Brightdesk toolcha
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run release:preflight/);
 });
+
+
+test("README freshness check uses free GitHub-hosted Ubuntu", () => {
+  assert.match(readmeWorkflow, /runs-on: ubuntu-latest/);
+  assert.doesNotMatch(readmeWorkflow, /self-hosted/);
+  assert.match(readmeWorkflow, /actions\/checkout@[0-9a-f]{40}/);
+});
