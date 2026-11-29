@@ -113,3 +113,21 @@ The helper loads from the installed product before `src/app.js`. It does not dow
 
 The Electron main process validates the configured product ID against the shared ten-product catalogue exported by `src/desktop-downloads.js`. The startup import is covered by `tests/main-product-catalog.test.js`, which guards the approved product list so unsupported IDs cannot enter the product launch path.
 This quality workflow does not use a private runner. GitHub-hosted Ubuntu is the only supported CI runner for this product's routine checks.
+
+## Navigation sidebar
+
+Standalone product windows use the shared Brightdesk product-window shell: 232 px expanded at 1008 px and wider, and 76 px compact from 641 px to 1007 px. Compact labels remain available to assistive technology. Inside the product workspace, the six contextual task-navigation sidebars (To Do, Lists, Forms, Planner, Database and Workspace) use a separate 192 px desktop column at 761 px and wider. At 760 px and below, those inner panes stack navigation above the content. This inner layout does not change the outer product-window rail or the Suite Home, Apps and Files rail, which is fixed at 76 px. Brightdesk is desktop-only for Windows, macOS and Linux; no mobile application or mobile navigation mode is supported.
+
+## Local product icon assets
+
+The App Centre and cross-product navigation use original Brightdesk SVG artwork bundled under `src/assets/product-icons/`. The shared `src/app-icons.js` registry maps all ten customer product IDs to their matching icons, including `slides → decks.svg` and `loop → workspace.svg`. Icons load locally from the installed application; no CDN or remote icon service is used. The larger App Centre preview illustrations remain separate.
+
+
+## Hosted CI policy
+
+All engineering, test, documentation, installer verification and release-preparation checks use standard GitHub-hosted runners only. Personal computers and self-hosted runners are not used. Private repositories must stay within included GitHub Actions capacity. Paid overages and purchased runner usage are not permitted. Installer builds and release publication remain separate, manual, opt-in actions.
+
+
+## Brand mark and favicon
+
+The original Brightdesk mark is bundled locally at `src/assets/brand/brightdesk-mark.svg`. The application uses this same SVG for the sidebar brand mark and the browser/app favicon. It is included in the packaged source files and does not rely on a remote image host.
