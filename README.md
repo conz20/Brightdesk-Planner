@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Plan projects, organise tasks and track progress.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Planner/main/assets/previews/planner.svg"><img src="assets/previews/planner.svg" width="100%" alt="Brightdesk Planner interface design"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/connormolloy12/Brightdesk-Planner/main/assets/previews/planner.svg"><img src="assets/previews/planner.svg" width="100%" alt="Brightdesk Planner interface design"></a></p>
 
 <p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
 
@@ -19,11 +19,11 @@ This repository contains the desktop source for Brightdesk Planner. Electron hos
 - [Brightdesk Planner feature module](src/planner-workspace.js)
 - [Brightdesk visual system](src/design-system.css)
 - [Interface integration tests](tests/planner-ui-integration.test.js)
-- [Shared Brightdesk Suite](https://github.com/conz20/Brightdesk-suite)
+- [Shared Brightdesk Suite](https://github.com/connormolloy12/Brightdesk-suite)
 
 ## Shared Brightdesk design standard
 
-The product follows the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
+The product follows the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
 
 
 
@@ -39,7 +39,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Cross-platform consistency
 
-The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
+The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
 
 | Operating system | Configured package targets |
 | --- | --- |
@@ -74,7 +74,7 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 ## Related project
 
-[Brightdesk Office Suite](https://github.com/conz20/Brightdesk-suite)
+[Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite)
 
 ## Documentation freshness
 
@@ -85,9 +85,9 @@ The root README is maintained alongside the product, not as an end-of-project ta
 
 Once installed, this product uses the internet only to check for, download and install official Brightdesk updates. The product does not provide separate in-product installer downloads, customer accounts, passwords, profiles, subscriptions, cloud storage or online services. Normal product work remains local and available offline. Initial installer distribution takes place outside the running product. Spelling checks run locally. Already-installed, integrity-verified dictionaries remain available offline. Entries that are not included in this build are catalogue information only and cannot be downloaded in-product. Future dictionary pack discovery, download and updates must use verified official Brightdesk resources; automatic hybrid fallback and the complete pack catalogue are still pending for this product.
 
-## Private CI runner
+## GitHub-hosted CI
 
-Pull-request product tests and README checks run on Brightdesk's private macOS ARM64 runner. Routine pull-request verification does not use GitHub-hosted paid runners. Installer matrix builds and release publishing are separate manual workflow actions and are not run by pull-request checks.
+Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 24.22.3 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
 
 
 ## Installer and platform verification
@@ -112,17 +112,4 @@ The helper loads from the installed product before `src/app.js`. It does not dow
 ## Application identity
 
 The Electron main process validates the configured product ID against the shared ten-product catalogue exported by `src/desktop-downloads.js`. The startup import is covered by `tests/main-product-catalog.test.js`, which guards the approved product list so unsupported IDs cannot enter the product launch path.
-
-## Licence and project identity
-
-Brightdesk Planner source code is licensed under the standard MIT License in [LICENSE](LICENSE). MIT permits use, modification and redistribution of covered code, including commercial use and sale, provided the required notices are retained. Official Brightdesk downloads remain free of charge; that distribution policy does not narrow the MIT rights already granted.
-
-MIT does not grant a general right to present a modified build as an official Brightdesk release or to use Brightdesk branding misleadingly. Third-party dependencies, fonts and other bundled resources retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The portfolio-wide [licensing and brand standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/LICENSING_AND_BRAND_STANDARD.md) and [official release identity policy](https://github.com/conz20/Brightdesk-suite/blob/main/BRAND-AND-RELEASE-IDENTITY.md) explain those boundaries.
-
-## Canonical repository links
-
-This repository is maintained under the Brightdesk `conz20` GitHub organisation. Product previews, the shared Suite and the shared visual standard link to the canonical Brightdesk repositories.
-
-## Build toolchains
-
-This product uses Node.js **24.22.3 LTS** and Rust **1.100.1** for development, CI and release preparation. These exact pins match the Brightdesk Suite. Customer installation does not require a separate Node.js or Rust installation.
+This quality workflow does not use a private runner. GitHub-hosted Ubuntu is the only supported CI runner for this product's routine checks.
