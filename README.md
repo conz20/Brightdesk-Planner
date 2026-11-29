@@ -122,3 +122,7 @@ MIT does not grant a general right to present a modified build as an official Br
 ## Canonical repository links
 
 This repository is maintained under the Brightdesk `conz20` GitHub organisation. Product previews, the shared Suite and the shared visual standard link to the canonical Brightdesk repositories.
+
+## Build toolchains
+
+This product uses Node.js **24.22.3 LTS** and Rust **1.100.1** for development, CI and release preparation. These exact pins match the Brightdesk Suite. Customer installation does not require a separate Node.js or Rust installation.
