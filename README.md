@@ -121,3 +121,13 @@ Brightdesk is a desktop product for Windows, macOS and Linux. Its navigation use
 ## Local product icon assets
 
 The App Centre and cross-product navigation use original Brightdesk SVG artwork bundled under `src/assets/product-icons/`. The shared `src/app-icons.js` registry maps all ten customer product IDs to their matching icons, including `slides → decks.svg` and `loop → workspace.svg`. Icons load locally from the installed application; no CDN or remote icon service is used. The larger App Centre preview illustrations remain separate.
+
+
+## Hosted CI policy
+
+All engineering, test, documentation, installer verification and release-preparation checks use standard GitHub-hosted runners only. Personal computers and self-hosted runners are not used. Private repositories must stay within included GitHub Actions capacity. Paid overages and purchased runner usage are not permitted. Installer builds and release publication remain separate, manual, opt-in actions.
+
+
+## Brand mark and favicon
+
+The original Brightdesk mark is bundled locally at `src/assets/brand/brightdesk-mark.svg`. The application uses this same SVG for the sidebar brand mark and the browser/app favicon. It is included in the packaged source files and does not rely on a remote image host.
