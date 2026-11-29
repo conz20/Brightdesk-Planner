@@ -31,7 +31,7 @@ jobs:
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.99.1
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Add Cargo tools to PATH
