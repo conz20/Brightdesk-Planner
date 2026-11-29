@@ -38,5 +38,5 @@ test('Rust verification checks formatting without silently rewriting source', ()
   assert.match(pkg.scripts['rust:check'], /npm run rust:test/);
   assert.match(pkg.scripts['rust:check'], /npm run native:build/);
   const toolchain = fs.readFileSync(path.join(root, 'rust-toolchain.toml'), 'utf8');
-  assert.match(toolchain, /channel\s*=\s*"1\.99\.1"/);
+  assert.match(toolchain, /channel\s*=\s*"1\.100\.1"/);
 });
