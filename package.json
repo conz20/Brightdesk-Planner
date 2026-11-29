@@ -50,7 +50,7 @@
     "verify:app:linux": "npm run verify:desktop:linux"
   },
   "dependencies": {
-    "docx": "9.15.1",
+    "docx": "9.16.0",
     "electron-updater": "6.8.11",
     "exceljs": "4.4.0",
     "fast-xml-parser": "5.11.2",
