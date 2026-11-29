@@ -6,7 +6,7 @@ const fs = require('node:fs');
 
 const repository = 'Planner';
 const preview = 'planner';
-const readme = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+const readme = fs.readFileSync(require('node:path').join(__dirname, '..', 'README.md'), 'utf8');
 const legacyOwner = ['connor', 'molloy12'].join('');
 
 test('product README uses canonical Brightdesk repository links', () => {
