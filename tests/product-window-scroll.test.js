@@ -15,7 +15,7 @@ const scrollPanels = [
 ];
 
 test('long product work areas remain vertically reachable inside the product window', () => {
-  const normalizedCss = shellCss.replace(/\\s+/g, ' ').trim();
+  const normalizedCss = shellCss.replace(/\s+/g, ' ').trim();
   const selectorGroup = scrollPanels
     .map(panel => `html.is-product-window .${panel}`)
     .join(', ');
@@ -27,6 +27,6 @@ test('long product work areas remain vertically reachable inside the product win
   assert.ok(declarationsEnd > declarationsStart, 'the shared long-content scroll rule must be closed');
   const declarations = normalizedCss.slice(declarationsStart, declarationsEnd);
 
-  assert.match(declarations, /min-height:\\s*0/i, 'long-content panels must be able to shrink within the window');
-  assert.match(declarations, /overflow-y:\\s*auto/i, 'long-content panels must provide vertical scrolling');
+  assert.match(declarations, /min-height:\s*0/i, 'long-content panels must be able to shrink within the window');
+  assert.match(declarations, /overflow-y:\s*auto/i, 'long-content panels must provide vertical scrolling');
 });
