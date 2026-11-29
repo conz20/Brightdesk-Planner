@@ -77,8 +77,8 @@ const rustWorkflowSource = readFileSync(
   "utf8"
 );
 test("product quality workflow builds Rust before requiring the native engine in tests", () => {
-  assert.ok(rustWorkflowSource.includes("actions/checkout@v4"));
-  assert.ok(rustWorkflowSource.includes("actions/setup-node@v4"));
+  assert.match(rustWorkflowSource, /uses:\s*actions\/checkout@[0-9a-f]{40}/);
+  assert.match(rustWorkflowSource, /uses:\s*actions\/setup-node@[0-9a-f]{40}/);
   assert.ok(rustWorkflowSource.includes("toolchain: 1.100.1"));
   assert.ok(rustWorkflowSource.includes("npm run rust:check"));
   assert.ok(rustWorkflowSource.includes('BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"'));
