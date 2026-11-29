@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'quality.yml'), 'utf8');
+const readmeWorkflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'readme-freshness.yml'), 'utf8');
 
 test('product quality workflow uses GitHub-hosted Ubuntu only', () => {
   assert.match(workflow, /runs-on: ubuntu-latest/);
