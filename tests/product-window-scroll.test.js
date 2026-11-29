@@ -8,6 +8,7 @@ const path = require('node:path');
 const shellCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'product-window.css'), 'utf8');
 const scrollPanels = [
   'todo-content',
+  'lists-main',
   'forms-main',
   'planner-main',
   'database-main',
@@ -16,17 +17,15 @@ const scrollPanels = [
 
 test('long product work areas remain vertically reachable inside the product window', () => {
   const normalizedCss = shellCss.replace(/\s+/g, ' ').trim();
-  const selectorGroup = scrollPanels
-    .map(panel => `html.is-product-window .${panel}`)
-    .join(', ');
-  const ruleStart = normalizedCss.indexOf(`${selectorGroup} {`);
-  assert.ok(ruleStart >= 0, 'the product-window shell must define one scroll rule for all long work areas');
-
-  const declarationsStart = ruleStart + selectorGroup.length + 2;
-  const declarationsEnd = normalizedCss.indexOf('}', declarationsStart);
-  assert.ok(declarationsEnd > declarationsStart, 'the shared long-content scroll rule must be closed');
-  const declarations = normalizedCss.slice(declarationsStart, declarationsEnd);
-
-  assert.match(declarations, /min-height:\s*0/i, 'long-content panels must be able to shrink within the window');
-  assert.match(declarations, /overflow-y:\s*auto/i, 'long-content panels must provide vertical scrolling');
+  for (const panel of scrollPanels) {
+    const selector = `html.is-product-window .${panel} {`;
+    const start = normalizedCss.indexOf(selector);
+    assert.ok(start >= 0, `${panel} must have a bounded product-window scroll rule`);
+    const open = normalizedCss.indexOf('{', start);
+    const close = normalizedCss.indexOf('}', open);
+    assert.ok(close > open, `${panel} scroll rule must be closed`);
+    const declarations = normalizedCss.slice(open + 1, close);
+    assert.ok(declarations.includes('min-height: 0'), `${panel} must be able to shrink inside the product window`);
+    assert.ok(declarations.includes('overflow-y: auto'), `${panel} must provide vertical scrolling`);
+  }
 });
