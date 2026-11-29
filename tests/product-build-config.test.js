@@ -11,7 +11,7 @@ const id = pkg.brightdeskAppId;
 test('repository is pinned to its approved Brightdesk Planner identity and Node.js runtime', () => {
   assert.equal(id, 'planner');
   assert.equal(pkg.version, '0.1.0');
-  assert.equal(pkg.engines.node, '24.22.2');
+  assert.equal(pkg.engines.node, '24.22.3');
   assert.equal(pkg.build.appId, 'org.brightdesk.planner');
   assert.equal(pkg.build.productName, 'Brightdesk Planner');
 });
