@@ -11,7 +11,7 @@ const id = pkg.brightdeskAppId;
 test('repository is pinned to its approved Brightdesk Planner identity and Node.js runtime', () => {
   assert.equal(id, 'planner');
   assert.equal(pkg.version, '0.1.0');
-  assert.equal(pkg.engines.node, '24.22.2');
+  assert.equal(pkg.engines.node, '24.22.3');
   assert.equal(pkg.build.appId, 'org.brightdesk.planner');
   assert.equal(pkg.build.productName, 'Brightdesk Planner');
 });
@@ -38,5 +38,5 @@ test('Rust verification checks formatting without silently rewriting source', ()
   assert.match(pkg.scripts['rust:check'], /npm run rust:test/);
   assert.match(pkg.scripts['rust:check'], /npm run native:build/);
   const toolchain = fs.readFileSync(path.join(root, 'rust-toolchain.toml'), 'utf8');
-  assert.match(toolchain, /channel\s*=\s*"1\.99\.1"/);
+  assert.match(toolchain, /channel\s*=\s*"1\.100\.1"/);
 });
