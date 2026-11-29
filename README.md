@@ -113,3 +113,7 @@ The helper loads from the installed product before `src/app.js`. It does not dow
 
 The Electron main process validates the configured product ID against the shared ten-product catalogue exported by `src/desktop-downloads.js`. The startup import is covered by `tests/main-product-catalog.test.js`, which guards the approved product list so unsupported IDs cannot enter the product launch path.
 This quality workflow does not use a private runner. GitHub-hosted Ubuntu is the only supported CI runner for this product's routine checks.
+
+## Renderer brand asset
+
+The desktop renderer uses `src/assets/brand/brightdesk-mark.svg` for the sidebar brand image and SVG favicon. This local copy is taken from the existing `assets/branding/mark.svg` and is included in the packaged application by the existing `src/**/*` file rule. App Centre product preview artwork remains in `src/assets/apps/`. No remote image host or runtime asset download is used.
