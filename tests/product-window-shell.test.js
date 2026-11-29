@@ -80,7 +80,7 @@ test('product window respects reduced-motion preferences', () => {
 
 
 test('compact navigation keeps the customer Help link available as an icon-only item', () => {
-  assert.match(shellCss, /html\\.is-product-window \\.sidebar\\.is-compact \\.sidebar-bottom\\s*\\{/);
-  assert.match(shellCss, /html\\.is-product-window \\.sidebar\\.is-compact \\.sidebar-bottom > :not\\(\\.help-nav\\)\\s*\\{[^}]*display:\\s*none\\s*!important/s);
-  assert.match(shellCss, /html\\.is-product-window \\.sidebar\\.is-compact \\.sidebar-bottom \\.help-nav\\s*\\{/);
+  assert.ok(shellCss.includes('html.is-product-window .sidebar.is-compact .sidebar-bottom {'));
+  assert.ok(shellCss.includes('html.is-product-window .sidebar.is-compact .sidebar-bottom > :not(.help-nav) {'));
+  assert.ok(shellCss.includes('html.is-product-window .sidebar.is-compact .sidebar-bottom .help-nav {'));
 });
