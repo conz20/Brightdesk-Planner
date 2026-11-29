@@ -117,3 +117,10 @@ This quality workflow does not use a private runner. GitHub-hosted Ubuntu is the
 ## Renderer brand asset
 
 The desktop renderer uses `src/assets/brand/brightdesk-mark.svg` for the sidebar brand image and SVG favicon. This local copy is taken from the existing `assets/branding/mark.svg` and is included in the packaged application by the existing `src/**/*` file rule. App Centre product preview artwork remains in `src/assets/apps/`. No remote image host or runtime asset download is used.
+
+
+## Local product icon assets
+
+The App Centre and product navigation use original Brightdesk SVG icons bundled under `src/assets/product-icons/`. The shared lookup in `src/app-icons.js` maps the ten customer products to their artwork, including `slides → decks.svg` and `loop → workspace.svg`. Icons load from the installed app and do not use a CDN or remote icon service.
+
+The files are covered by product-icon regression tests and included by the existing `src/**/*` desktop packaging rule.
