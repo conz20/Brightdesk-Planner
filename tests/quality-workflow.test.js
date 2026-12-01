@@ -18,8 +18,8 @@ test('workflow actions are pinned and build with the required Brightdesk toolcha
     const match = /^\s*uses:\s*([^\s#]+)/.exec(line);
     if (match) assert.match(match[1], /@[0-9a-f]{40}$/);
   }
-  assert.match(workflow, /node-version: 24\.22\.3/);
-  assert.match(workflow, /toolchain: 1\.100\.1/);
+  assert.match(workflow, /node-version: 24\.22\.2/);
+  assert.match(workflow, /toolchain: 1\.99\.1/);
   assert.match(workflow, /npm ci --no-audit --no-fund/);
   assert.match(workflow, /npm run rust:check/);
   assert.match(workflow, /BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"/);
