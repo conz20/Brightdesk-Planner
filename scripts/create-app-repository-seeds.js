@@ -146,7 +146,7 @@ The complete ten-app desktop suite remains available from [Brightdesk-suite](htt
 
 ## Run from source
 
-Use Node.js **26.14.0**.
+Use Node.js **24.22.2**.
 
 \`\`\`sh
 npm ci
@@ -212,7 +212,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 26.14.0
+          node-version: 24.22.2
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm test
@@ -236,7 +236,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 26.14.0
+          node-version: 24.22.2
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run dist:app:\${{ matrix.platform }}
