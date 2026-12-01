@@ -1,0 +1,129 @@
+{
+  "ready": false,
+  "version": "0.1.0",
+  "platform": "mac",
+  "checks": [
+    {
+      "name": "Node.js version",
+      "passed": true,
+      "detail": "Found 24.22.2; requires exactly 24.22.2.",
+      "blocking": true
+    },
+    {
+      "name": "Dependency lockfile",
+      "passed": false,
+      "detail": "Lockfile dependencies do not match package.json. Regenerate with npm run lock:prepare.",
+      "blocking": true
+    },
+    {
+      "name": "Installed dependencies",
+      "passed": false,
+      "detail": "Run npm ci after a lockfile is present.",
+      "blocking": true
+    },
+    {
+      "name": "Electron",
+      "passed": false,
+      "detail": "Electron must be installed from the locked dependency tree.",
+      "blocking": true
+    },
+    {
+      "name": "electron-builder",
+      "passed": false,
+      "detail": "electron-builder must be installed from the locked dependency tree.",
+      "blocking": true
+    },
+    {
+      "name": "Exact ten-app scope",
+      "passed": true,
+      "detail": "Catalogue IDs: pages, sheets, slides, notes, database, forms, lists, planner, todo, loop.",
+      "blocking": true
+    },
+    {
+      "name": "All ten approved apps available",
+      "passed": true,
+      "detail": "Available: pages, sheets, slides, notes, database, forms, lists, planner, todo, loop; 0 approved apps remain planned.",
+      "blocking": true
+    },
+    {
+      "name": "Excluded apps absent",
+      "passed": true,
+      "detail": "Excluded from the catalogue: Outlook, OneDrive, Teams.",
+      "blocking": true
+    },
+    {
+      "name": "Release metadata",
+      "passed": true,
+      "detail": "Version 0.1.0; app ID org.brightdesk.planner.",
+      "blocking": true
+    },
+    {
+      "name": "Terms and Conditions",
+      "passed": true,
+      "detail": "A readable Terms and Conditions document must ship with every installer.",
+      "blocking": true
+    },
+    {
+      "name": "Open-source licence bundle",
+      "passed": true,
+      "detail": "MIT source licence and dependency notices must ship with each installer.",
+      "blocking": true
+    },
+    {
+      "name": "Windows installer agreement",
+      "passed": true,
+      "detail": "NSIS must show the Terms and Conditions and require agreement.",
+      "blocking": true
+    },
+    {
+      "name": "macOS installer agreement",
+      "passed": true,
+      "detail": "macOS PKG must show the Terms and Conditions and require agreement.",
+      "blocking": true
+    },
+    {
+      "name": "Linux consent installer",
+      "passed": true,
+      "detail": "Linux must include the yes/no agreement installer alongside the package formats.",
+      "blocking": true
+    },
+    {
+      "name": "First-launch agreement gate",
+      "passed": true,
+      "detail": "The application must request agreement on first launch and when Terms change.",
+      "blocking": true
+    },
+    {
+      "name": "Native build host",
+      "passed": true,
+      "detail": "Detected darwin; supported native build hosts are Windows, macOS and Linux.",
+      "blocking": true
+    }
+  ],
+  "blockers": [
+    {
+      "name": "Dependency lockfile",
+      "passed": false,
+      "detail": "Lockfile dependencies do not match package.json. Regenerate with npm run lock:prepare.",
+      "blocking": true
+    },
+    {
+      "name": "Installed dependencies",
+      "passed": false,
+      "detail": "Run npm ci after a lockfile is present.",
+      "blocking": true
+    },
+    {
+      "name": "Electron",
+      "passed": false,
+      "detail": "Electron must be installed from the locked dependency tree.",
+      "blocking": true
+    },
+    {
+      "name": "electron-builder",
+      "passed": false,
+      "detail": "electron-builder must be installed from the locked dependency tree.",
+      "blocking": true
+    }
+  ]
+}
