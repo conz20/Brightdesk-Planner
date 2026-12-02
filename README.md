@@ -87,7 +87,7 @@ Once installed, this product uses the internet only to check for, download and i
 
 ## GitHub-hosted CI
 
-Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.13.1 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
+Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.14.0 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
 
 
 ## Installer and platform verification
