@@ -1,0 +1,53 @@
+name: Refresh dependency lockfile
+
+on:
+  push:
+    branches:
+      - maintenance/node26-rust110-stable-2026-12-02
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brightdesk-lockfile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js 26.13.1
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+
+      - name: Regenerate lockfile from the package manifest
+        run: npm run lock:prepare
+
+      - name: Apply safe semver-compatible security fixes
+        shell: bash
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || npm audit --audit-level=high
+
+      - name: Block remaining high or critical advisories
+        run: npm audit --audit-level=high
+
+      - name: Verify the generated lockfile
+        run: npm run lock:verify
+
+      - name: Commit the updated lockfile to this branch
+        shell: bash
+        run: |
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Dependency lockfile is already current."
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: refresh dependency lockfile"
+            git push
+          fi

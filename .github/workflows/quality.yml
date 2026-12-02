@@ -37,6 +37,9 @@ jobs:
       - name: Add Cargo tools to PATH
         run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
 
+      - name: Regenerate lockfile from the pinned package manifest
+        run: npm run lock:prepare
+
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
 
