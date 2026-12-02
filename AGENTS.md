@@ -1,7 +1,7 @@
 # Brightdesk Planner project instructions
 
 ## Runtime
-Use exactly Node.js **26.13.1 LTS**. Keep the version aligned across package.json, package-lock.json, .node-version, .nvmrc, .npmrc, the dev container and CI.
+Use exactly Node.js **26.14.0 LTS**. Keep the version aligned across package.json, package-lock.json, .node-version, .nvmrc, .npmrc, the dev container and CI.
 
 ## Product identity
 This repository builds **Brightdesk Planner** only. Use this exact name in customer-facing text, desktop installer names, release titles and documentation. The product opens directly into its own workspace; product switching is disabled.
