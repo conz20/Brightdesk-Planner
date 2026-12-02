@@ -59,3 +59,29 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
     assert.ok(workflows.some(source => /toolchain:\s*1\.100\.1/.test(source)), 'Rust projects must use Rust 1.100.1');
   }
 });
+
+test('all Node.js setup helpers and installation guidance use the exact current stable runtime', () => {
+  const root = path.resolve(__dirname, '..');
+  const files = [
+    '.node-version',
+    '.nvmrc',
+    'scripts/activate-node24.sh',
+    'scripts/use-node24.sh',
+    'scripts/install-node24.sh',
+    'scripts/install-node24.ps1',
+    'scripts/check-node24.js',
+    'scripts/release-preflight.js',
+    'scripts/verify-lockfile.js',
+    'scripts/setup/bootstrap-dev.js',
+    'scripts/setup/install-dependencies.sh',
+    'scripts/setup/install-dependencies.ps1',
+    'docs/INSTALLATION.md'
+  ];
+  for (const relative of files) {
+    const absolute = path.join(root, relative);
+    if (!fs.existsSync(absolute)) continue;
+    const source = fs.readFileSync(absolute, 'utf8');
+    assert.ok(source.includes('26.14.0'), relative + ' must state Node.js 26.14.0');
+    assert.doesNotMatch(source, /26\.13\.1|24\.22\.2|24\.22\.3/, relative + ' must not retain an older Node.js pin');
+  }
+});
