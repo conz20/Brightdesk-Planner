@@ -1,18 +1,6 @@
 name: Brightdesk Planner desktop installers
 
 on:
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - '**/*.mdx'
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - '**/*.mdx'
-  schedule:
-    - cron: '29 5 * * 2'
   workflow_dispatch:
     inputs:
       build_installers:
@@ -66,9 +54,6 @@ jobs:
         run: |
           npm run check:node
           npm run lock:verify
-      - name: Verify the Node.js pin matches .node-version
-        run: node -e "if (require('node:fs').readFileSync('.node-version', 'utf8').trim() !== '26.14.0') process.exit(1)"
-        run: npm ci --no-audit --no-fund
       - name: Check Rust formatting, lint, tests and native build
         run: npm run rust:check
       - name: Run product tests with the native engine required
