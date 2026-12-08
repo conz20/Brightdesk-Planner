@@ -1,17 +1,39 @@
-# Brightdesk desktop installers
+# Brightdesk Planner desktop installers
 
-This repository prepares the desktop installers for **Brightdesk Pages**.
+This repository builds desktop installers for **Brightdesk Planner** only. It does not build another Brightdesk product.
 
-The wider Brightdesk Office Suite contains the approved product range: Pages, Sheets, Decks, Notes, Database, Forms, Lists, Planner, To Do and Workspace.
+## Customer installation
 
-## Build and verification
+Customers install Brightdesk Planner using the installer for their operating system. Node.js and Rust are development tools only; customers do not need either installed.
 
-Use Node.js 24.22.3. Build on the operating system for which the installer is intended:
+## Development and build tools
+
+Use the exact Node.js version recorded in the repository's `.node-version` file. Keep it aligned with `package.json` under `engines.node`. The automated workflow reads `.node-version` and checks the exact runtime with `npm run check:node`.
+
+## Installer commands
+
+Build on the operating system for which the installer is intended:
 
 - Windows: `npm run dist:desktop:win`
 - macOS: `npm run dist:desktop:mac`
 - Linux: `npm run dist:desktop:linux`
 
-Run the matching `verify:desktop` command after each build. The checks confirm that the expected installer files and release metadata are present.
+After each build, run the matching verification command:
 
-A GitHub Release is published only after the build and verification steps pass and the release is explicitly approved.
+- Windows: `npm run verify:desktop:win`
+- macOS: `npm run verify:desktop:mac`
+- Linux: `npm run verify:desktop:linux`
+
+The verification checks confirm the expected product-specific installer files are present, non-empty and have SHA-256 checksums.
+
+## GitHub Actions
+
+The `Brightdesk Planner desktop installers` workflow runs the quality checks on GitHub-hosted Ubuntu for pull requests, main-branch changes and its scheduled check. A separate, explicitly requested build creates the six approved formats on GitHub-hosted Windows, macOS and Linux runners:
+
+- Windows NSIS installer: `.exe`
+- macOS: `.dmg`, `.pkg` and `.zip`
+- Linux: `.AppImage` and `.deb`
+
+Installer builds upload as temporary GitHub Actions artifacts. They are not automatically published as customer releases. Publishing is a separate owner-only action restricted to the `main` branch and requires the explicit release approval input after all three platform builds and verifications pass.
+
+No self-hosted runner, personal computer, automatic release or paid runner is required by this workflow.
