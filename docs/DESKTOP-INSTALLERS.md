@@ -1,6 +1,6 @@
 # Brightdesk Planner desktop installers
 
-This repository builds desktop installers for **Brightdesk Planner** only.
+This repository builds desktop installers for **Brightdesk Planner** only. It does not build another Brightdesk product.
 
 ## Customer installation
 
@@ -8,26 +8,32 @@ Customers install Brightdesk Planner using the installer for their operating sys
 
 ## Development and build tools
 
-Use Node.js **26.14.0** and Rust **1.100.1** for development and automated checks. These versions are pinned in the package and the GitHub-hosted workflow.
+Use the exact Node.js version recorded in the repository's `.node-version` file. Keep it aligned with `package.json` under `engines.node`. The automated workflow pins the same Node.js version shown in `.node-version`. A workflow check verifies that this file matches the pin, and `npm run check:node` confirms the running version matches `package.json` under `engines.node`.
 
 ## Installer commands
 
-Build on the GitHub-hosted runner for the intended operating system:
+Build on the operating system for which the installer is intended:
 
-- Windows: `npm run dist:desktop:win` (NSIS `.exe`)
-- macOS: `npm run dist:desktop:mac` (`.dmg`, `.pkg`, `.zip`)
-- Linux: `npm run dist:desktop:linux` (`.AppImage`, `.deb`)
+- Windows: `npm run dist:desktop:win`
+- macOS: `npm run dist:desktop:mac`
+- Linux: `npm run dist:desktop:linux`
 
-Run the matching verification command after each build:
+After each build, run the matching verification command:
 
 - Windows: `npm run verify:desktop:win`
 - macOS: `npm run verify:desktop:mac`
 - Linux: `npm run verify:desktop:linux`
 
-Verification checks require all expected product-specific files to exist, be non-empty and have SHA-256 checksums.
+The verification checks confirm the expected product-specific installer files are present, non-empty and have SHA-256 checksums.
 
 ## GitHub Actions
 
-Pull requests and main-branch changes run quality checks on GitHub-hosted Ubuntu. Installer builds run only after an owner manually requests them from the Actions workflow on `main`. Windows, macOS and Linux are built on their matching GitHub-hosted runners. The completed installers are uploaded as temporary workflow artifacts.
+The normal product quality workflow handles pull-request and main-branch checks. The separate desktop installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every job. It runs quality checks on GitHub-hosted Ubuntu before the platform builds. A separate, explicitly requested build creates the six approved formats on GitHub-hosted Windows, macOS and Linux runners:
 
-Customer release publishing is separate, disabled by default and restricted to an owner-triggered run on `main`. It requires the explicit release approval input and all three platform builds to pass. No self-hosted runner or personal computer is required.
+- Windows NSIS installer: `.exe`
+- macOS: `.dmg`, `.pkg` and `.zip`
+- Linux: `.AppImage` and `.deb`
+
+Installer builds upload as temporary GitHub Actions artifacts. They are not automatically published as customer releases. Publishing is a separate owner-only action restricted to the `main` branch and requires the explicit release approval input after all three platform builds and verifications pass.
+
+No self-hosted runner, personal computer, automatic release or paid runner is required by this workflow.
