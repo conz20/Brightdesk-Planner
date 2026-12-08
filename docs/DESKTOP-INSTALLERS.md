@@ -8,7 +8,7 @@ Customers install Brightdesk Planner using the installer for their operating sys
 
 ## Development and build tools
 
-Use the exact Node.js version recorded in the repository's `.node-version` file. Keep it aligned with `package.json` under `engines.node`. The automated workflow reads `.node-version` and checks the exact runtime with `npm run check:node`.
+Use the exact Node.js version recorded in the repository's `.node-version` file. Keep it aligned with `package.json` under `engines.node`. The automated workflow pins the same Node.js version shown in `.node-version`. A workflow check verifies that this file matches the pin, and `npm run check:node` confirms the running version matches `package.json` under `engines.node`.
 
 ## Installer commands
 
