@@ -28,7 +28,7 @@ The verification checks confirm the expected product-specific installer files ar
 
 ## GitHub Actions
 
-The normal product quality workflow handles pull-request and main-branch checks. The separate desktop installer workflow starts only when explicitly requested from GitHub Actions. It first runs quality checks on GitHub-hosted Ubuntu. A separate, explicitly requested build creates the six approved formats on GitHub-hosted Windows, macOS and Linux runners:
+The normal product quality workflow handles pull-request and main-branch checks. The separate desktop installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every job. It runs quality checks on GitHub-hosted Ubuntu before the platform builds. A separate, explicitly requested build creates the six approved formats on GitHub-hosted Windows, macOS and Linux runners:
 
 - Windows NSIS installer: `.exe`
 - macOS: `.dmg`, `.pkg` and `.zip`
