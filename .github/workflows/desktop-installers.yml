@@ -1,0 +1,153 @@
+name: Brightdesk Planner desktop installers
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.mdx'
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.mdx'
+  schedule:
+    - cron: '29 5 * * 2'
+  workflow_dispatch:
+    inputs:
+      build_installers:
+        description: Build the Windows, macOS and Linux desktop installers
+        type: boolean
+        required: true
+        default: false
+      publish_release:
+        description: Publish a GitHub Release after every installer has passed verification
+        type: boolean
+        required: true
+        default: false
+      release_tag:
+        description: Approved release tag
+        type: string
+        required: true
+        default: v0.1.0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brightdesk-planner-installers-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+jobs:
+  test:
+    name: Test Brightdesk Planner
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up the repository-pinned Node.js runtime
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Set up the pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - name: Add Cargo tools to PATH
+        run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+      - name: Verify the runtime and lockfile
+        run: |
+          npm run check:node
+          npm run lock:verify
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check Rust formatting, lint, tests and native build
+        run: npm run rust:check
+      - name: Run product tests with the native engine required
+        env:
+          BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"
+        run: npm test
+      - name: Verify licences and release configuration
+        run: |
+          npm run verify:licenses
+          npm run release:preflight
+      - name: Check for high or critical dependency advisories
+        run: npm audit --audit-level=high
+
+  build:
+    name: Build ${{ matrix.platform }} desktop installer
+    if: github.event_name == 'workflow_dispatch' && inputs.build_installers == true
+    needs: test
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: win
+            runner: windows-latest
+          - platform: mac
+            runner: macos-latest
+          - platform: linux
+            runner: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up the repository-pinned Node.js runtime
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Set up the pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: 1.100.1
+      - name: Add Cargo tools to PATH
+        run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the product installer
+        run: npm run dist:desktop:${{ matrix.platform }}
+      - name: Verify the product installer
+        run: npm run verify:desktop:${{ matrix.platform }}
+      - name: Upload verified installer files and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Brightdesk-planner-${{ matrix.platform }}
+          path: release/apps/planner/**
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish approved Brightdesk Planner release
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      inputs.build_installers == true &&
+      inputs.publish_release == true
+    needs: build
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    steps:
+      - name: Download all three verified platform artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Brightdesk-planner-*
+          path: release
+          merge-multiple: true
+      - name: Publish the owner-approved release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Brightdesk Planner ${{ inputs.release_tag }}
+          generate_release_notes: true
+          files: release/**
