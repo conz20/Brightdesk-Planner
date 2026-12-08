@@ -28,7 +28,7 @@ The verification checks confirm the expected product-specific installer files ar
 
 ## GitHub Actions
 
-The `Brightdesk Planner desktop installers` workflow runs the quality checks on GitHub-hosted Ubuntu for pull requests, main-branch changes and its scheduled check. A separate, explicitly requested build creates the six approved formats on GitHub-hosted Windows, macOS and Linux runners:
+The normal product quality workflow handles pull-request and main-branch checks. The separate desktop installer workflow starts only when explicitly requested from GitHub Actions. It first runs quality checks on GitHub-hosted Ubuntu. A separate, explicitly requested build creates the six approved formats on GitHub-hosted Windows, macOS and Linux runners:
 
 - Windows NSIS installer: `.exe`
 - macOS: `.dmg`, `.pkg` and `.zip`
