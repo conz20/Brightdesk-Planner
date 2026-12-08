@@ -62,6 +62,8 @@ jobs:
         run: npm test
       - name: Verify release configuration
         run: npm run release:preflight
+      - name: Audit dependencies for high-severity vulnerabilities
+        run: npm audit --audit-level=high
 
   build:
     name: Build ${{ matrix.platform }} installer
