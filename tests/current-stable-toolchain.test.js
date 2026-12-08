@@ -23,12 +23,16 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   const lockedRoot = packages[''];
 
   assert.equal(manifest.engines.node, '26.14.0');
-  assert.equal(manifest.devDependencies.electron, '45.6.0');
+  assert.equal(manifest.devDependencies.electron, '45.6.1');
   assert.equal(manifest.devDependencies['electron-builder'], '26.18.1');
   assert.equal(manifest.dependencies['fast-xml-parser'], '5.12.1');
   assert.equal(manifest.dependencies.mammoth, '1.13.0');
   assert.equal(manifest.overrides['cross-spawn'], '7.1.2');
   assert.equal(manifest.overrides.exceljs.uuid, '11.1.1');
+  assert.equal(manifest.overrides.exceljs.unzipper, '0.12.5');
+  assert.equal(packages['node_modules/exceljs/node_modules/unzipper'].version, '0.12.5');
+  assert.equal(packages['node_modules/exceljs/node_modules/unzipper/node_modules/bluebird'].version, '3.7.2');
+  assert.equal(packages['node_modules/exceljs/node_modules/unzipper/node_modules/fs-extra'].version, '11.3.1');
   assert.equal(manifest.overrides['minimatch@^10.2.5'], '11.0.10');
   assert.equal(manifest.overrides['minimatch@^9.0.3'], '11.0.10');
   assert.equal(manifest.overrides.tar, '8.0.4');
@@ -37,7 +41,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   assert.equal(lockedRoot.engines.node, manifest.engines.node);
   assert.equal(lockedRoot.devDependencies.electron, manifest.devDependencies.electron);
   assert.equal(lockedRoot.devDependencies['electron-builder'], manifest.devDependencies['electron-builder']);
-  assert.equal(packages['node_modules/electron'].version, '45.6.0');
+  assert.equal(packages['node_modules/electron'].version, '45.6.1');
   assert.equal(packages['node_modules/electron-builder'].version, '26.18.1');
   assert.equal(packages['node_modules/cross-spawn'].version, '7.1.2');
   assert.equal(packages['node_modules/fast-xml-parser'].version, '5.12.1');
