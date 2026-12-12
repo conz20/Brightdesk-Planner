@@ -1,4 +1,4 @@
-import date_utils from './date_utils.js;
+import date_utils from './date_utils';
 
 function getDecade(d) {
     const year = d.getFullYear();
