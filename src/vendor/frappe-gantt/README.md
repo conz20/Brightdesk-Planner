@@ -15,7 +15,7 @@ Frappe Gantt is a browser-side SVG Gantt chart component for drawing task timeli
 
 ## Brightdesk integration status
 
-**Source intake only — not connected to the Planner interface.** No Planner workspace code, task model, dependency, package manifest or runtime loader has been changed to load this library yet.
+**Source intake plus data-adapter groundwork — not connected to the Planner interface.** Planner now has optional validated schedule date fields and a copy-safe adapter in `src/planner-service.js`, covered by `tests/planner-service.test.js`. The Gantt library itself is not loaded by the renderer; the timeline UI, date-entry controls and local distribution remain outstanding.
 
 The upstream entry module uses extensionless relative JavaScript imports and imports CSS from JavaScript. It therefore needs a suitable local build/bundling integration before it can be loaded by Brightdesk's current Electron renderer. Do not load it from a CDN or another remote service.
 
