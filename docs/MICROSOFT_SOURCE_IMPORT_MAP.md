@@ -47,11 +47,11 @@ Microsoft Fluent UI Web Components is the most direct reusable Microsoft source 
 - Preserve upstream MIT copyright and licence notices with every copied source file.
 - Do not copy Microsoft's proprietary Word, Excel, PowerPoint, Access, OneNote or other unreleased application source. Microsoft's complete proprietary desktop application source is not publicly available.
 - Do not copy Microsoft trademarks, product icons, fonts or proprietary assets into Brightdesk branding.
-- The Fluent UI source copied in this branch is a preserved upstream snapshot only. It is not yet wired into the renderer. FAST dependencies, local bundling, Brightdesk theming, accessibility checks and tests must be completed before runtime use.
+- The Fluent UI source preserved on this repository's main branch is a preserved upstream snapshot only. It is not yet wired into the renderer. FAST dependencies, local bundling, Brightdesk theming, accessibility checks and tests must be completed before runtime use.
 - The Open XML SDK is a separate .NET codebase. It must not be added as an untested runtime dependency or bundled with these Electron products without a compatible local integration and full licence review.
 
 
-## Source files actually preserved in this branch
+## Source files preserved in this repository
 
 The following Microsoft Fluent UI Web Components source families are copied as original files under `src/vendor/microsoft/fluentui-web-components/`:
 
@@ -65,13 +65,9 @@ The following Microsoft Fluent UI Web Components source families are copied as o
 
 The Microsoft source search did not find a complete public source tree for the corresponding Microsoft application. The published samples and APIs are recorded above as references, not treated as offline application source.
 
-**Integration status:** These imported source files are not wired into Brightdesk's runtime. Fluent UI components require FAST and additional shared patterns/tokens. The selected Open XML classes require the rest of the .NET SDK and are not directly usable by the current Electron/JavaScript runtime. No cloud APIs, CDNs or Microsoft accounts were added. All imports remain on this review branch.
+**Integration status:** The Fluent UI source snapshot and selected button/checkbox pilot closure are committed to Planner `main` in commit [`f370668`](https://github.com/conz20/Brightdesk-Planner/commit/f370668b6ab2f22df63a2761faa02a97879970c1). They remain source acquisitions only. No runtime dependency, local FAST bundle, Brightdesk theme adapter or renderer wiring is present, and the selected closure test does not establish full packaged offline integration. No Open XML SDK or Power Fx source was imported into Planner.
 
 
 ## Fluent UI button/checkbox pilot source intake
 
-The existing Fluent UI source snapshot was extended on 12 December 2026 with 19 files from the same pinned upstream revision. These additions include the missing shared modules and the TypeScript definitions, styles, templates and registration entry points for the button and checkbox controls. All 19 Git blob hashes match the upstream revision, and the Microsoft MIT notice remains in the vendor folder.
-
-The new `tests/fluentui-source-closure.test.js` guards the local relative imports for these two selected controls. The only external import in that pilot source graph is `@microsoft/fast-element`.
-
-**Not yet integrated:** no runtime dependency has been added to `package.json` or `package-lock.json`; no local compilation/bundle has been produced; no Brightdesk theme adapter or renderer wiring exists; and no offline packaged-app test has been completed. The source and test changes remain on the draft import PR.
+The selected button and checkbox closure, including 19 files from the pinned upstream revision and its relative-import closure test, is included on Planner main. This remains source-only: no runtime dependency or local compiled bundle has been added, and the selected source has not been wired into the renderer. The closure test does not establish full offline packaged-app integration.
