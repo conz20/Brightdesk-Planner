@@ -1,13 +1,14 @@
-import date_utils from './date_utils.js';
-import { $, createSVG } from './svg_utils.js';
+import date_utils from './date_utils';
+import { $, createSVG } from './svg_utils';
 
-import Arrow from './arrow.js';
-import Bar from './bar.js';
-import Popup from './popup.js';
+import Arrow from './arrow';
+import Bar from './bar';
+import Popup from './popup';
 
-import { DEFAULT_OPTIONS, DEFAULT_VIEW_MODES } from './defaults.js';
+import { DEFAULT_OPTIONS, DEFAULT_VIEW_MODES } from './defaults';
 
 
+import './styles/gantt.css';
 
 export default class Gantt {
     constructor(wrapper, tasks, options) {
