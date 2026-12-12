@@ -48,5 +48,13 @@
       "upstreamPath": "license.txt",
       "gitBlobSha": "5eacdc3729d1c139b102dc2d73db737296cb8755"
     }
+  },
+  "distributionPackage": {
+    "packageName": "frappe-gantt",
+    "packageVersion": "1.2.2",
+    "resolved": "https://registry.npmjs.org/frappe-gantt/-/frappe-gantt-1.2.2.tgz",
+    "integrity": "sha512-1+uPNRa92LBIeKiZCVhJMiGIifJk5ONaoerXI8eBREXWRZGGoTJR5ATpMpsnAQcyBA6Gnq5wIht4eL+e4eHMBA==",
+    "license": "MIT",
+    "runtimeDependencies": []
   }
 }
