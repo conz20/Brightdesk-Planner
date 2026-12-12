@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const $=id=>document.getElementById(id);let plans=[],selected=null,query='',progress='',priority='',timelineVisible=false,ganttModulePromise=null,ganttInstance=null,timelineRenderToken=0;
+const $=id=>document.getElementById(id);let plans=[],selected=null,query='',progress='',priority='';
 try{const data=JSON.parse(localStorage.getItem('brightdesk-planner-v1')||'[]');if(Array.isArray(data))plans=data;}catch{}
 const current=()=>plans.find(p=>p.id===selected)||null;
 const save=()=>{localStorage.setItem('brightdesk-planner-v1',JSON.stringify(plans));$('planner-status').textContent='Saved on this device';};
@@ -100,134 +100,6 @@ function openTaskScheduleDialog(plan,task){
  dialog.showModal();
  inputs.startDate.focus();
 }
-function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
-function loadGantt(){
- if(!ganttModulePromise){
-  if(!document.querySelector('link[data-brightdesk-frappe-gantt]')){
-   const stylesheet=document.createElement('link');
-   stylesheet.rel='stylesheet';
-   stylesheet.href='vendor/frappe-gantt/styles/gantt.css';
-   stylesheet.dataset.brightdeskFrappeGantt='true';
-   document.head.append(stylesheet);
-  }
-  ganttModulePromise=import('./vendor/frappe-gantt/index.js').then(module=>{
-   if(typeof module.default!=='function')throw new Error('The local Gantt module did not export its chart constructor.');
-   return module.default;
-  }).catch(error=>{ganttModulePromise=null;throw error;});
- }
- return ganttModulePromise;
-}
-function ensureTimelineUI(){
- const board=$('planner-board');
- if(!board||$('planner-timeline-panel'))return;
- const toolbar=document.createElement('div');
- toolbar.className='planner-timeline-toolbar';
- toolbar.style.display='flex';
- toolbar.style.alignItems='center';
- toolbar.style.flexWrap='wrap';
- toolbar.style.gap='10px';
- toolbar.style.margin='14px 0';
- const toggle=document.createElement('button');
- toggle.type='button';
- toggle.id='planner-timeline-toggle';
- toggle.textContent='Show timeline';
- toggle.setAttribute('aria-expanded','false');
- const scaleLabel=document.createElement('label');
- scaleLabel.textContent='Timeline scale';
- scaleLabel.style.display='inline-flex';
- scaleLabel.style.alignItems='center';
- scaleLabel.style.gap='6px';
- const scale=document.createElement('select');
- scale.id='planner-timeline-scale';
- scale.setAttribute('aria-label','Timeline scale');
- for(const value of ['Day','Week','Month','Year']){
-  const option=document.createElement('option');
-  option.value=value;
-  option.textContent=value;
-  scale.append(option);
- }
- scale.value='Week';
- scaleLabel.append(scale);
- toolbar.append(toggle,scaleLabel);
- const panel=document.createElement('section');
- panel.id='planner-timeline-panel';
- panel.hidden=true;
- panel.setAttribute('aria-label','Project timeline');
- panel.style.margin='12px 0';
- panel.style.padding='16px';
- panel.style.border='1px solid var(--bd-border,#dfe2ea)';
- panel.style.borderRadius='12px';
- const heading=document.createElement('h2');
- heading.textContent='Project timeline';
- const host=document.createElement('div');
- host.id='planner-gantt-host';
- host.setAttribute('role','region');
- host.setAttribute('aria-label','Read-only project timeline chart');
- host.style.width='100%';
- host.style.minHeight='150px';
- host.style.overflowX='auto';
- const unscheduled=document.createElement('section');
- unscheduled.id='planner-timeline-unscheduled';
- unscheduled.hidden=true;
- const unscheduledHeading=document.createElement('h3');
- unscheduledHeading.textContent='Unscheduled tasks';
- const list=document.createElement('ul');
- list.id='planner-timeline-unscheduled-list';
- unscheduled.append(unscheduledHeading,list);
- panel.append(heading,host,unscheduled);
- board.after(toolbar);
- toolbar.after(panel);
- toggle.addEventListener('click',()=>{
-  timelineVisible=!timelineVisible;
-  panel.hidden=!timelineVisible;
-  toggle.textContent=timelineVisible?'Hide timeline':'Show timeline';
-  toggle.setAttribute('aria-expanded',String(timelineVisible));
-  if(timelineVisible){const plan=current();if(plan)renderTimeline(plan);}
-  else{timelineRenderToken++;ganttInstance=null;host.replaceChildren();}
- });
- scale.addEventListener('change',()=>{
-  if(ganttInstance)ganttInstance.change_view_mode(scale.value);
- });
-}
-async function renderTimeline(plan){
- const token=++timelineRenderToken;
- const host=$('planner-gantt-host');
- const list=$('planner-timeline-unscheduled-list');
- const unscheduledSection=$('planner-timeline-unscheduled');
- if(!host||!list||!unscheduledSection)return;
- const scheduledTasks=window.BrightdeskPlannerService.toGanttTasks(plan);
- const unscheduledTasks=plan.tasks.filter(task=>!task.startDate&&!task.endDate);
- list.replaceChildren();
- for(const task of unscheduledTasks){
-  const item=document.createElement('li');
-  item.textContent=task.title;
-  list.append(item);
- }
- unscheduledSection.hidden=unscheduledTasks.length===0;
- host.replaceChildren();
- if(!scheduledTasks.length){
-  host.textContent='No tasks have schedule dates yet. Use Set schedule on a task card to add them.';
-  ganttInstance=null;
-  return;
- }
- host.textContent='Loading the local timeline…';
- try{
-  const Gantt=await loadGantt();
-  if(token!==timelineRenderToken||!timelineVisible||current()?.id!==plan.id)return;
-  host.replaceChildren();
-  const safeTasks=scheduledTasks.map(task=>({...task,name:escapeHtml(task.name)}));
-  ganttInstance=new Gantt(host,safeTasks,{
-   view_mode:$('planner-timeline-scale').value||'Week',
-   readonly:true,
-   popup_on:'click',
-   scroll_to:'today'
-  });
- }catch(error){
-  if(token!==timelineRenderToken)return;
-  host.textContent='The local timeline could not be loaded. Your task data is still saved.';
-  $('planner-status').textContent='Timeline load failed: '+error.message;
- }
-}
 function render(){
  if(!selected||!plans.some(p=>p.id===selected))selected=plans[0]?.id||null;
  const side=$('planner-sidebar-items');side.innerHTML='';
@@ -236,7 +108,6 @@ function render(){
  $('planner-title').textContent=p.title;$('planner-description').textContent=p.description||'Organise work into buckets and tasks.';
  const bucketSelect=$('planner-task-bucket');bucketSelect.innerHTML='';p.buckets.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.name;bucketSelect.append(o);});
  const board=$('planner-board');board.innerHTML='';
- ensureTimelineUI();
  const scheduledTaskIds=new Set(window.BrightdeskPlannerService.toGanttTasks(p).map(task=>task.id));
  p.buckets.forEach(bucket=>{
   const column=document.createElement('section');column.className='planner-column';
@@ -252,7 +123,6 @@ function render(){
   if(!tasks.length){const empty=document.createElement('p');empty.className='planner-column-empty';empty.textContent=query||progress||priority?'No matching tasks':'No tasks yet';column.append(empty);}
   board.append(column);
  });
- if(timelineVisible)renderTimeline(p);
 }
 $('planner-new-plan').addEventListener('submit',e=>{e.preventDefault();try{const p=window.BrightdeskPlannerService.createPlan({title:$('planner-new-name').value});plans.push(p);selected=p.id;$('planner-new-plan').reset();save();render();}catch(err){$('planner-status').textContent=err.message;}});
 $('planner-rename').addEventListener('click',()=>{const p=current();if(!p)return;const title=prompt('Plan name',p.title);if(title===null)return;try{replace(window.BrightdeskPlannerService.updatePlan(p,{title}));}catch(e){$('planner-status').textContent=e.message;}});
