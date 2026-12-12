@@ -7,7 +7,6 @@ import Popup from './popup';
 
 import { DEFAULT_OPTIONS, DEFAULT_VIEW_MODES } from './defaults';
 
-
 import './styles/gantt.css';
 
 export default class Gantt {
