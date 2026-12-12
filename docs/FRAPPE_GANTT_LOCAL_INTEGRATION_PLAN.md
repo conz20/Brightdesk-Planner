@@ -4,7 +4,7 @@
 
 Use the pinned Frappe Gantt source as a local timeline visualisation for Brightdesk Planner. Frappe Gantt must remain a view layer. Brightdesk Planner continues to own plans, buckets, tasks, dates, progress and local persistence.
 
-The product has completed the data-model/adapter step and now exposes schedule-date entry and editing on the Planner board. The source library is still not loaded by the renderer and no user-visible timeline chart is claimed.
+The product has completed the schedule data-model/adapter step and exposes schedule-date entry and editing on the Planner board. The Gantt source is not loaded by the renderer and no user-visible timeline chart is claimed.
 
 ## Pinned upstream evidence
 
@@ -20,7 +20,7 @@ The package manifest at the pinned commit declares ESM as its package type and e
 - Browser/CommonJS distribution: \`dist/frappe-gantt.umd.js\`
 - Stylesheet: \`dist/frappe-gantt.css\`
 
-The manifest lists no runtime dependencies. The built distribution is a package artifact, not part of the source files currently preserved in this PR. The upstream source entry imports extensionless JavaScript modules and imports CSS from JavaScript, so the raw entry file cannot be loaded directly by the current classic-script renderer.
+The manifest lists no runtime dependencies. The built distribution is a package artifact, not part of the source files currently preserved in this PR. The upstream source entry uses extensionless relative JavaScript imports and imports CSS from JavaScript, so it needs a build/bundle step. In addition, Planner's Electron main process opens the renderer using `BrowserWindow.loadFile()` with `sandbox: true`, `nodeIntegration: false` and a restrictive Content Security Policy. Direct `import()` of separate local ESM files from this `file://` renderer has not been validated and must not be assumed to work.
 
 ## Planner schedule data contract
 
