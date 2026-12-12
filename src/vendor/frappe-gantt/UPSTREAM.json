@@ -48,5 +48,20 @@
       "upstreamPath": "license.txt",
       "gitBlobSha": "5eacdc3729d1c139b102dc2d73db737296cb8755"
     }
+  },
+  "localPatches": {
+    "src/vendor/frappe-gantt/index.js": [
+      "Changed relative JavaScript imports to include .js extensions for browser ESM loading.",
+      "Removed the JavaScript CSS import; Planner loads the pinned stylesheet locally."
+    ],
+    "src/vendor/frappe-gantt/arrow.js": [
+      "Changed the relative svg_utils import to include the .js extension."
+    ],
+    "src/vendor/frappe-gantt/bar.js": [
+      "Changed relative date_utils and svg_utils imports to include .js extensions."
+    ],
+    "src/vendor/frappe-gantt/defaults.js": [
+      "Changed the relative date_utils import to include the .js extension."
+    ]
   }
 }
