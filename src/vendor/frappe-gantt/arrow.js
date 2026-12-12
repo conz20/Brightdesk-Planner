@@ -1,4 +1,4 @@
-import { createSVG } from './svg_utils.js;
+import { createSVG } from './svg_utils';
 
 export default class Arrow {
     constructor(gantt, from_task, to_task) {
