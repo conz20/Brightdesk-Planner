@@ -66,3 +66,12 @@ The following Microsoft Fluent UI Web Components source families are copied as o
 The Microsoft source search did not find a complete public source tree for the corresponding Microsoft application. The published samples and APIs are recorded above as references, not treated as offline application source.
 
 **Integration status:** These imported source files are not wired into Brightdesk's runtime. Fluent UI components require FAST and additional shared patterns/tokens. The selected Open XML classes require the rest of the .NET SDK and are not directly usable by the current Electron/JavaScript runtime. No cloud APIs, CDNs or Microsoft accounts were added. All imports remain on this review branch.
+
+
+## Fluent UI button/checkbox pilot source intake
+
+The existing Fluent UI source snapshot was extended on 12 December 2026 with 19 files from the same pinned upstream revision. These additions include the missing shared modules and the TypeScript definitions, styles, templates and registration entry points for the button and checkbox controls. All 19 Git blob hashes match the upstream revision, and the Microsoft MIT notice remains in the vendor folder.
+
+The new `tests/fluentui-source-closure.test.js` guards the local relative imports for these two selected controls. The only external import in that pilot source graph is `@microsoft/fast-element`.
+
+**Not yet integrated:** no runtime dependency has been added to `package.json` or `package-lock.json`; no local compilation/bundle has been produced; no Brightdesk theme adapter or renderer wiring exists; and no offline packaged-app test has been completed. The source and test changes remain on the draft import PR.
