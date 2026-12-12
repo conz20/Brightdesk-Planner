@@ -58,7 +58,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Create and rename plans.
 - Create, rename and delete buckets; retain tasks when a bucket is removed by moving them to a remaining bucket.
 - Create, edit, move, filter and delete tasks.
-- Track task descriptions, priority, progress, due date, assignee text and labels.
+- Track task descriptions, priority, progress, due date, optional schedule start/end dates, assignee text and labels.
 - Search and filter tasks by progress, priority and other supported task fields.
 - Save plans locally on this device.
 
