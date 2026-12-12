@@ -27,3 +27,16 @@ test('Planner creates schedule controls and keeps unscheduled tasks distinct',()
  assert.match(workspace,/toGanttTasks/);
  assert.match(workspace,/No dates scheduled/);
 });
+
+test('timeline view loads the local Frappe ESM module and stylesheet only when requested',()=>{
+ assert.match(workspace,/import\('\.\/vendor\/frappe-gantt\/index\.js'\)/);
+ assert.match(workspace,/vendor\/frappe-gantt\/styles\/gantt\.css/);
+ assert.match(workspace,/new Gantt\(host/);
+ assert.match(workspace,/change_view_mode/);
+ assert.match(workspace,/readonly:true/);
+});
+
+test('timeline escapes user task titles before passing them to Gantt HTML rendering',()=>{
+ assert.match(workspace,/function escapeHtml\(/);
+ assert.match(workspace,/name:escapeHtml\(task\.name\)/);
+});
