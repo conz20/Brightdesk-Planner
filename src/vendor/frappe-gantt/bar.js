@@ -1,5 +1,5 @@
-import date_utils from './date_utils.js';
-import { $, createSVG, animateSVG } from './svg_utils.js';
+import date_utils from './date_utils';
+import { $, createSVG, animateSVG } from './svg_utils';
 
 export default class Bar {
     constructor(gantt, task) {
