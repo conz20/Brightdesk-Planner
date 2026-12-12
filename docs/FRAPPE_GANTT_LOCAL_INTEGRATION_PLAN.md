@@ -4,7 +4,7 @@
 
 Use the pinned Frappe Gantt source as a local timeline visualisation for Brightdesk Planner. Frappe Gantt must remain a view layer. Brightdesk Planner continues to own plans, buckets, tasks, dates, progress and local persistence.
 
-The product has completed the first data-model/adapter step described below. The source library is still not loaded by the renderer and no user-visible timeline feature is claimed.
+The product has completed the data-model/adapter step and now exposes schedule-date entry and editing on the Planner board. The source library is still not loaded by the renderer and no user-visible timeline chart is claimed.
 
 ## Pinned upstream evidence
 
