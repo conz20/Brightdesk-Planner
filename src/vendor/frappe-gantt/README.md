@@ -15,7 +15,7 @@ Frappe Gantt is a browser-side SVG Gantt chart component for drawing task timeli
 
 ## Brightdesk integration status
 
-**Source intake plus schedule-entry groundwork — Gantt itself is not connected to the Planner interface.** Planner now has optional validated schedule date fields and a copy-safe adapter in `src/planner-service.js`, with date-entry controls and a native schedule-edit dialog in `src/planner-workspace.js`. The Gantt library itself is not loaded by the renderer; the timeline view and local browser distribution remain outstanding.
+**The original source snapshot is preserved verbatim; the packaged UMD distribution is now connected by the Planner runtime.** The exact `frappe-gantt@1.2.2` npm package is pinned in `package.json` and `package-lock.json`, with its MIT licence and integrity hash recorded in `UPSTREAM.json`. Planner loads the UMD script and CSS from the installed app's local `node_modules` only when the user opens the read-only timeline. The schedule date model, adapter, inputs and edit dialog remain Brightdesk-owned. Packaged offline-runtime and native installer verification are still outstanding.
 
 The upstream entry module uses extensionless relative JavaScript imports and imports CSS from JavaScript. Planner's Electron main process uses `BrowserWindow.loadFile()` with a sandboxed renderer and restrictive Content Security Policy. Direct local ESM `import()` from that `file://` page has not been validated and is deliberately not used. The next integration must use the verified UMD browser distribution and local stylesheet as a classic script, or another equally secure tested local bundle. Do not load it from a CDN or weaken Electron security settings.
 
