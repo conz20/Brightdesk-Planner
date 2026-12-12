@@ -58,7 +58,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Create and rename plans.
 - Create, rename and delete buckets; retain tasks when a bucket is removed by moving them to a remaining bucket.
 - Create, edit, move, filter and delete tasks.
-- Track task descriptions, priority, progress, due date, assignee text and labels.
+- Track task descriptions, priority, progress, due date, optional schedule start/end dates, assignee text and labels.
 - Search and filter tasks by progress, priority and other supported task fields.
 - Save plans locally on this device.
 
@@ -130,3 +130,7 @@ The repository has a separate, owner-requested installer workflow for Brightdesk
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 
 See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specific build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully. The workflow does not request a self-hosted runner or personal computer.
+
+## Vendored source under review
+
+Planner now contains a pinned source snapshot of [Frappe Gantt](https://github.com/frappe/gantt) 1.2.2 under `src/vendor/frappe-gantt/`, with the original MIT licence and exact commit/file provenance. Planner supports optional, validated schedule start/end dates and a copy-safe adapter for Gantt task data. The board lets users enter/edit those dates and shows which tasks are scheduled. A read-only timeline view loads the pinned Frappe Gantt 1.2.2 UMD script and CSS from the installed app's local dependencies only when opened; it does not use a CDN. The timeline is in source and CI-tested, but actual packaged offline runtime and native installer checks remain outstanding. See [the local integration plan](docs/FRAPPE_GANTT_LOCAL_INTEGRATION_PLAN.md), the vendor folder's `README.md` and `UPSTREAM.json`.

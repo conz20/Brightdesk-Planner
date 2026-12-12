@@ -54,6 +54,7 @@
     "electron-updater": "6.8.12",
     "exceljs": "4.4.0",
     "fast-xml-parser": "5.12.1",
+    "frappe-gantt": "1.2.2",
     "jszip": "3.10.2",
     "mammoth": "1.13.0",
     "nspell": "2.1.5",
