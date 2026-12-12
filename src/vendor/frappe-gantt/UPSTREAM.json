@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "upstreamRepository": "frappe/gantt",
+  "upstreamUrl": "https://github.com/frappe/gantt",
+  "upstreamBranch": "master",
+  "upstreamCommit": "5c83708d300a99d9142edea0d4d52f421e3a2e68",
+  "packageName": "frappe-gantt",
+  "packageVersion": "1.2.2",
+  "license": "MIT",
+  "files": {
+    "index.js": {
+      "upstreamPath": "src/index.js",
+      "gitBlobSha": "53c463d8fb33d927401a03a57302ce13c7d6cbf6"
+    },
+    "arrow.js": {
+      "upstreamPath": "src/arrow.js",
+      "gitBlobSha": "da6925c6009300599046c0271ce184a621d7144d"
+    },
+    "bar.js": {
+      "upstreamPath": "src/bar.js",
+      "gitBlobSha": "0cfde186e786328294317191709ae551781a3f73"
+    },
+    "date_utils.js": {
+      "upstreamPath": "src/date_utils.js",
+      "gitBlobSha": "b57902bc1ea533e418b14ad4a04760c7620560b1"
+    },
+    "defaults.js": {
+      "upstreamPath": "src/defaults.js",
+      "gitBlobSha": "572042bd5727138f3de2f89599053afe4d026804"
+    },
+    "popup.js": {
+      "upstreamPath": "src/popup.js",
+      "gitBlobSha": "fe30a5be518dd0c77dd95db300963327f14eb5bd"
+    },
+    "svg_utils.js": {
+      "upstreamPath": "src/svg_utils.js",
+      "gitBlobSha": "f0f370b61e65bd4fa5b79963703668649284ba19"
+    },
+    "styles/gantt.css": {
+      "upstreamPath": "src/styles/gantt.css",
+      "gitBlobSha": "1b873929a1b7787d6c9b19a61fddc8b17801dcb9"
+    },
+    "styles/themes.css": {
+      "upstreamPath": "src/styles/themes.css",
+      "gitBlobSha": "27a216244c41a2b02593accce56b0bb98bd4309b"
+    },
+    "LICENSE.txt": {
+      "upstreamPath": "license.txt",
+      "gitBlobSha": "5eacdc3729d1c139b102dc2d73db737296cb8755"
+    }
+  }
+}

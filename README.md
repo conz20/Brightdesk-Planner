@@ -130,3 +130,7 @@ The repository has a separate, owner-requested installer workflow for Brightdesk
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 
 See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specific build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully. The workflow does not request a self-hosted runner or personal computer.
+
+## Vendored source under review
+
+Planner now contains a pinned source snapshot of [Frappe Gantt](https://github.com/frappe/gantt) 1.2.2 under `src/vendor/frappe-gantt/`. The upstream JavaScript and CSS files are accompanied by the original MIT licence and exact commit/file provenance. This is source intake only: the Gantt library is **not yet connected to the Planner interface**, and no user-visible timeline feature is claimed. See the vendor folder's `README.md` and `UPSTREAM.json`.

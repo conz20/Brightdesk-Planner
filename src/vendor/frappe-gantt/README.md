@@ -1,0 +1,29 @@
+# Frappe Gantt source snapshot
+
+This directory contains a verbatim source snapshot of [Frappe Gantt](https://github.com/frappe/gantt), version **1.2.2**.
+
+- Upstream repository: https://github.com/frappe/gantt
+- Upstream branch at intake: `master`
+- Upstream commit: `5c83708d300a99d9142edea0d4d52f421e3a2e68`
+- Licence: MIT; see [LICENSE.txt](LICENSE.txt).
+- Exact upstream source paths and Git blob hashes: [UPSTREAM.json](UPSTREAM.json).
+
+## What this code provides
+
+Frappe Gantt is a browser-side SVG Gantt chart component for drawing task timelines, progress bars, date scales and task dependencies. It is a visualisation component only. Brightdesk Planner continues to own its plan, bucket, task, date and persistence data models.
+
+## Brightdesk integration status
+
+**Source intake only — not connected to the Planner interface.** No Planner workspace code, task model, dependency, package manifest or runtime loader has been changed to load this library yet.
+
+The upstream entry module uses extensionless relative JavaScript imports and imports CSS from JavaScript. It therefore needs a suitable local build/bundling integration before it can be loaded by Brightdesk's current Electron renderer. Do not load it from a CDN or another remote service.
+
+The source snapshot is included in the product's existing `src/**/*` package file set. The original upstream licence is included alongside the source. Brightdesk's original names, icons, fonts and interface remain unchanged.
+
+## Import boundaries
+
+- Keep the upstream source files intact unless a later reviewed integration requires a documented patch.
+- Preserve the full MIT notice in `LICENSE.txt`.
+- Do not copy Frappe logos, promotional images, product artwork or brand marks.
+- Record any subsequent changes and the exact source-to-local mapping in `UPSTREAM.json`.
+- Run focused Planner tests, licence verification and offline package checks when the feature is integrated.
