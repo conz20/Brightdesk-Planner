@@ -7,6 +7,7 @@ This directory contains a verbatim source snapshot of [Frappe Gantt](https://git
 - Upstream commit: `5c83708d300a99d9142edea0d4d52f421e3a2e68`
 - Licence: MIT; see [LICENSE.txt](LICENSE.txt).
 - Exact upstream source paths and Git blob hashes: [UPSTREAM.json](UPSTREAM.json).
+- Brightdesk integration plan: [FRAPPE_GANTT_LOCAL_INTEGRATION_PLAN.md](../../../docs/FRAPPE_GANTT_LOCAL_INTEGRATION_PLAN.md).
 
 ## What this code provides
 
