@@ -86,8 +86,12 @@ test('Planner loads typography support and applies the saved family to the plan 
   assert.match(css, /\.planner-font-setting/);
 });
 
-test('Planner README documents saved plan typography and local-system Aptos', () => {
+test('Planner README documents saved plan typography and the Aptos local-only boundary', () => {
   const readme = read('README.md');
   assert.match(readme, /choose a font family for each plan/i);
   assert.match(readme, /Aptos is local-system only/i);
+  for (const family of ['Aptos', 'Aptos Display', 'Aptos Mono', 'Aptos Narrow', 'Aptos Serif']) {
+    assert.ok(readme.includes(family), 'README should name ' + family);
+  }
+  assert.match(readme, /does not copy, redistribute, embed or install/i);
 });
