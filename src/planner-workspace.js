@@ -1,6 +1,9 @@
 (function(){
 'use strict';
-const $=id=>document.getElementById(id);let plans=[],selected=null,query='',progress='',priority='';
+const $=id=>document.getElementById(id);
+const plannerTypography=window.BrightdeskPlannerTypography;
+if(!plannerTypography)throw new Error('Brightdesk Planner typography helper was not loaded.');
+let plans=[],selected=null,query='',progress='',priority='';
 try{const data=JSON.parse(localStorage.getItem('brightdesk-planner-v1')||'[]');if(Array.isArray(data))plans=data;}catch{}
 const current=()=>plans.find(p=>p.id===selected)||null;
 const save=()=>{localStorage.setItem('brightdesk-planner-v1',JSON.stringify(plans));$('planner-status').textContent='Saved on this device';};
@@ -11,6 +14,13 @@ function render(){
  plans.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='planner-side-item'+(p.id===selected?' active':'');b.textContent=p.title;b.onclick=()=>{selected=p.id;render();};side.append(b);});
  const p=current();$('planner-empty').hidden=!!p;$('planner-detail').hidden=!p;if(!p){$('planner-title').textContent='Your plans';return;}
  $('planner-title').textContent=p.title;$('planner-description').textContent=p.description||'Organise work into buckets and tasks.';
+ const main=$('planner-detail');
+ const fontSelect=$('planner-font-family');
+ fontSelect.replaceChildren();
+ const defaultFont=document.createElement('option');defaultFont.value='';defaultFont.textContent='Theme default (Inter)';fontSelect.append(defaultFont);
+ plannerTypography.FONT_FAMILIES.forEach(family=>{const option=document.createElement('option');option.value=family;option.textContent=plannerTypography.fontFamilyLabel(family);fontSelect.append(option);});
+ fontSelect.value=plannerTypography.getPlanFontFamily(p)||'';
+ main.style.fontFamily=plannerTypography.fontFamilyStack(fontSelect.value);
  const bucketSelect=$('planner-task-bucket');bucketSelect.innerHTML='';p.buckets.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.name;bucketSelect.append(o);});
  const board=$('planner-board');board.innerHTML='';
  p.buckets.forEach(bucket=>{
@@ -34,5 +44,6 @@ $('planner-new-task').addEventListener('submit',e=>{e.preventDefault();const p=c
 $('planner-search').addEventListener('input',e=>{query=e.target.value;render();});
 $('planner-progress-filter').addEventListener('change',e=>{progress=e.target.value;render();});
 $('planner-priority-filter').addEventListener('change',e=>{priority=e.target.value;render();});
+$('planner-font-family').addEventListener('change',()=>{const p=current();if(!p)return;try{replace(plannerTypography.setPlanFontFamily(p,$('planner-font-family').value));}catch(e){$('planner-status').textContent=e.message;}});
 window.BrightdeskPlannerUI={render};
 })();
