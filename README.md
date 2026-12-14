@@ -67,7 +67,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Track task descriptions, priority, progress, due date, assignee text and labels.
 - Search and filter tasks by progress, priority and other supported task fields.
 - Save plans locally on this device.
-- Choose and save a font family independently for each plan; the preference changes presentation only, not buckets or task data.
+- Choose a font family for each plan and save the preference locally; it changes presentation only, not buckets or task data.
 
 **Not included in this first version:** Connected user directories, automatic assignment, operating-system notifications, recurring reminders, cloud sync and shared plans.
 
