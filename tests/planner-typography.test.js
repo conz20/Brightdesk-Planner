@@ -7,6 +7,7 @@ const service = require('../src/planner-service');
 const {
   FONT_FAMILIES,
   normalizeFontFamily,
+  fontFamilyLabel,
   fontFamilyStack,
   setPlanFontFamily,
   getPlanFontFamily
@@ -30,6 +31,14 @@ test('rejects unapproved or unsafe CSS font-family values', () => {
   for (const value of ['Unknown Font', 'url(javascript:alert(1))', 'Inter; background:url(x)', '', null, 42]) {
     assert.equal(normalizeFontFamily(value), null);
   }
+});
+
+test('labels Aptos families as locally installed system fonts', () => {
+  for (const family of ['Aptos', 'Aptos Display', 'Aptos Mono', 'Aptos Narrow', 'Aptos Serif']) {
+    assert.equal(fontFamilyLabel(family), family + ' (system font, if installed)');
+  }
+  assert.equal(fontFamilyLabel('Inter'), 'Inter');
+  assert.equal(fontFamilyLabel('Unknown Font'), '');
 });
 
 test('builds safe local font stacks with Inter fallback', () => {
