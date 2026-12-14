@@ -55,7 +55,7 @@ These are configured build targets, not confirmation that a package has passed i
 
 ## Plan typography
 
-Each plan can save its own font-family preference. Brightdesk-approved catalogue families are offered with the normal local fallback stack. Aptos, Aptos Display, Aptos Mono, Aptos Narrow and Aptos Serif are labelled as **system fonts, if installed**: Brightdesk does not copy, redistribute, embed or install those Microsoft font files. When a selected family is unavailable on the device, the local renderer falls back to Inter and the system sans-serif fallback.
+Each plan can save its own font-family preference. Brightdesk-approved catalogue families are offered with the normal local fallback stack. Aptos is local-system only. Aptos, Aptos Display, Aptos Mono, Aptos Narrow and Aptos Serif are labelled as **system fonts, if installed**: Brightdesk does not copy, redistribute, embed or install those Microsoft font files. When a selected family is unavailable on the device, the local renderer falls back to Inter and the system sans-serif fallback.
 
 The preference is saved with the local plan and does not alter task titles, descriptions, buckets, due dates or other plan data. No network font request is made.
 
