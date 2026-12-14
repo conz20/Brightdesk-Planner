@@ -53,6 +53,12 @@ These are configured build targets, not confirmation that a package has passed i
 
 **Updates and removal:** The approved product version and feature scope must remain aligned across all operating systems. Update packages must come from the same tested release. Native installation and removal controls can differ by operating system, but the expected outcome is consistent: remove the product without silently deleting local project data. Do not claim update, upgrade or uninstall verification for an operating system until its native workflow has passed.
 
+## Plan typography
+
+Each plan can save its own font-family preference. Brightdesk-approved catalogue families are offered with the normal local fallback stack. Aptos is local-system only. Aptos, Aptos Display, Aptos Mono, Aptos Narrow and Aptos Serif are labelled as **system fonts, if installed**: Brightdesk does not copy, redistribute, embed or install those Microsoft font files. When a selected family is unavailable on the device, the local renderer falls back to Inter and the system sans-serif fallback.
+
+The preference is saved with the local plan and does not alter task titles, descriptions, buckets, due dates or other plan data. No network font request is made.
+
 ## Current first-use workflows
 
 - Create and rename plans.
@@ -61,6 +67,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Track task descriptions, priority, progress, due date, assignee text and labels.
 - Search and filter tasks by progress, priority and other supported task fields.
 - Save plans locally on this device.
+- Choose a font family for each plan and save the preference locally; it changes presentation only, not buckets or task data.
 
 **Not included in this first version:** Connected user directories, automatic assignment, operating-system notifications, recurring reminders, cloud sync and shared plans.
 
@@ -130,6 +137,18 @@ The repository has a separate, owner-requested installer workflow for Brightdesk
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 
 See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specific build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully. The workflow does not request a self-hosted runner or personal computer.
+
+
+## Imported Microsoft source code
+
+This repository preserves selected original source files from Microsoft's MIT-licensed Fluent UI Web Components library under `src/vendor/microsoft/fluentui-web-components/`. They are being held for engineering review and are not yet loaded by the Brightdesk runtime. Before use, the complete FAST and Fluent UI dependency set must be bundled locally, Brightdesk styling and accessibility reviewed, and product tests passed. See [the Microsoft source import map](docs/MICROSOFT_SOURCE_IMPORT_MAP.md).
+
+Brightdesk is an independent product; these source imports do not imply Microsoft affiliation.
+
+
+## Offline font families
+
+Brightdesk Planner includes eight font families for offline typography: Inter, Roboto, Open Sans, IBM Plex Sans, Playfair Display, Carter One, Archivo and Geist Mono. Original font files and full OFL 1.1 notices are stored under `src/assets/fonts/` and `src/licenses/fonts/`. Shared `src/fonts.css` exposes local family variables and utility classes. Aptos is a local-system reference only; Brightdesk does not redistribute or bundle Aptos font files.
 
 ## Project #4 activity notifications
 
