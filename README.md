@@ -1,5 +1,8 @@
 # Brightdesk Planner
 
+> **Portfolio contract:** This repository follows the [Brightdesk Portfolio Charter](https://github.com/conz20/Brightdesk-suite/blob/main/docs/architecture/BRIGHTDESK_PORTFOLIO_CHARTER.md) alongside its repository-specific requirements.
+
+
 <p align="center"><img src="assets/branding/mark.svg" width="82" height="82" alt="Brightdesk brand mark"><br><strong>Brightdesk</strong></p>
 <p align="center"><img src="assets/branding/icons/planner.svg" width="112" height="112" alt="Brightdesk Planner product icon"></p>
 
