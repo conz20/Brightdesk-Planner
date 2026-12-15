@@ -156,3 +156,7 @@ Brightdesk Planner includes eight font families for offline typography: Inter, R
 ## Brightdesk Suite launch registration
 
 The standalone installer uses the native identifiers expected by Brightdesk Suite: macOS bundle ID: `org.brightdesk.planner`, Windows Start Menu shortcut `Programs/Brightdesk/Brightdesk Planner.lnk`, and Linux desktop entry `org.brightdesk.planner.desktop`. Native installation and open/close verification is still required on each operating system; configuration alone does not prove an installed application is registered correctly.
+
+## Installer build script
+
+`scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
