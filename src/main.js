@@ -2,10 +2,13 @@ const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
 const { blockSpellCheckDownloads } = require('./spellcheck-network');
 const { keepOfficialLanguageCopy } = require('./language-pack-store');
 const { keepSavedWorkOnDisk } = require('./storage-durability');
+const { keepRecentWork, openOnlyOnce } = require('./recent-work');
 
 blockSpellCheckDownloads(app);
 keepSavedWorkOnDisk(app);
 const packageConfig = require('../package.json');
+openOnlyOnce(app, BrowserWindow);
+keepRecentWork(app, ipcMain, packageConfig.brightdeskAppId);
 const { PRODUCT_SLUGS } = require('./desktop-downloads');
 const nativeEngine = require('./rust-engine');
 const path = require('node:path');
