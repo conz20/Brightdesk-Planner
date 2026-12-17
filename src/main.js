@@ -1,7 +1,9 @@
 const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
 const { blockSpellCheckDownloads } = require('./spellcheck-network');
+const { keepSavedWorkOnDisk } = require('./storage-durability');
 
 blockSpellCheckDownloads(app);
+keepSavedWorkOnDisk(app);
 const packageConfig = require('../package.json');
 const { PRODUCT_SLUGS } = require('./desktop-downloads');
 const nativeEngine = require('./rust-engine');
