@@ -72,6 +72,8 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Email your work as text, or save a PDF to attach. Planner opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
+- Open Charts to see what is not started, in progress, late and completed for the whole plan, and for each bucket, priority and person.
+- Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
 
 `src/frame/` holds the window shared by the Brightdesk products, and `src/planner-window.js` holds the parts that belong to Planner. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, which `scripts/prepare-speech-model.js` fetches and checks when Planner is packaged; Planner itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
 

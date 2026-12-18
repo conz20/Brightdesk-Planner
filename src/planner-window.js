@@ -13,6 +13,7 @@
   };
   let pane = null;
   let view = 'board';
+  let month = '';
 
   const readDate = value =>
     new Date(`${value}T12:00:00`).toLocaleDateString(undefined, {
@@ -48,12 +49,13 @@
   }
 
   // One form adds a task, or changes the chosen one.
-  function openTask(task, bucketId) {
+  function openTask(task, bucketId, dueDate) {
     if (!ui().current()) return void newPlan();
     const form = $('planner-new-task');
     form.reset();
     form.dataset.taskId = task?.id || '';
     if (bucketId) $('planner-task-bucket').value = bucketId;
+    if (dueDate) $('planner-task-due').value = dueDate;
     if (task) {
       $('planner-task-title').value = task.title;
       $('planner-task-description').value = task.description || '';
@@ -149,9 +151,27 @@
     return make('div', { className: 'planner-grid-wrap' }, [table]);
   }
 
+  function openSchedule(plan) {
+    month ||= today().slice(0, 7);
+    const shown = new Set([...document.querySelectorAll('.planner-task-card')].map(card => card.dataset.taskId));
+    return window.BrightdeskPlannerViews.drawSchedule({
+      tasks: plan.tasks.filter(task => shown.has(task.id)),
+      today: today(),
+      month,
+      make,
+      openTask,
+      newTask: date => openTask(null, undefined, date),
+      moveTask: (id, dueDate) => plan.tasks.some(task => task.id === id) && ui().updateTask(id, { dueDate }),
+      showMonth: value => {
+        month = value;
+        ui().render();
+      }
+    });
+  }
+
   function arrange() {
     document.querySelectorAll('#planner-wrap .planner-side-item').forEach(item => item.classList.add('bd-side-item'));
-    document.querySelector('.planner-grid-wrap')?.remove();
+    document.querySelector(':is(.planner-grid-wrap, .planner-charts, .planner-schedule)')?.remove();
     document.querySelectorAll('[data-planner-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.plannerView === view)));
     const plan = ui().current();
     if (!plan) return;
@@ -174,7 +194,11 @@
       if (task) arrangeCard(card, task);
     });
     $('planner-board').hidden = view !== 'board';
+    // Charts count the whole plan, so the filters are put away.
+    document.querySelector('.planner-tools').hidden = view === 'charts';
     if (view === 'grid') $('planner-board').after(openGrid(plan));
+    if (view === 'charts') $('planner-board').after(window.BrightdeskPlannerViews.drawCharts(plan, today(), make));
+    if (view === 'schedule') $('planner-board').after(openSchedule(plan));
   }
 
   const taskRows = plan =>
@@ -200,7 +224,9 @@
     const views = make('div', { className: 'planner-views' });
     [
       ['board', 'board', 'Board'],
-      ['grid', 'table', 'Grid']
+      ['grid', 'table', 'Grid'],
+      ['schedule', 'calendar', 'Schedule'],
+      ['charts', 'database', 'Charts']
     ].forEach(([id, icon, caption]) => {
       const button = make('button', { type: 'button' }, [frame.icon(icon, 16), caption]);
       button.dataset.plannerView = id;
