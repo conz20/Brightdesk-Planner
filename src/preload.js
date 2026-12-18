@@ -15,6 +15,22 @@ contextBridge.exposeInMainWorld('brightdesk', {
   normalizeEmbedding: (values) => ipcRenderer.invoke('native:normalize-embedding', values),
   cosineSimilarity: (left, right) => ipcRenderer.invoke('native:cosine-similarity', left, right),
   rankEmbeddings: (query, candidates, limit) => ipcRenderer.invoke('native:rank-embeddings', query, candidates, limit),
+  setUnsavedChanges: unsaved => ipcRenderer.invoke('window:unsaved', unsaved === true),
+  setTitleBarDark: dark => ipcRenderer.invoke('window:title-bar-dark', dark === true),
+  onFinishClose: finish => ipcRenderer.on('window:finish-close', async (_event, choice) => {
+    let ready = false;
+    try { ready = await finish(choice) === true; } catch (error) { console.error('The file could not be saved before closing.', error); }
+    await ipcRenderer.invoke('window:close-ready', ready);
+  }),
+  useClipboard: command => ipcRenderer.invoke('window:clipboard', command),
+  composeEmail: message => ipcRenderer.invoke('email:compose', message),
+  armSpeechMicrophone: () => window.navigator?.userActivation?.isActive === true
+    ? ipcRenderer.invoke('speech:arm-microphone')
+    : Promise.reject(new Error('Start dictation from a direct user action.')),
+  disarmSpeechMicrophone: () => ipcRenderer.invoke('speech:disarm-microphone'),
+  startSpeech: () => ipcRenderer.invoke('speech:start'),
+  recogniseSpeech: samples => ipcRenderer.invoke('speech:recognise', samples),
+  stopSpeech: () => ipcRenderer.invoke('speech:stop'),
   openFile: () => ipcRenderer.invoke('file:open'),
   exportFile: (payload) => ipcRenderer.invoke('file:export', payload),
   saveProject: (project) => ipcRenderer.invoke('project:save', project),

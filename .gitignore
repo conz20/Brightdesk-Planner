@@ -4,3 +4,6 @@
 
 # Installed dependencies
 /node_modules/
+
+# Packaged builds and the files fetched for them
+/release/

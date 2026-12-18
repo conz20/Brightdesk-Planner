@@ -63,6 +63,18 @@ Each plan can save its own font-family preference. Brightdesk-approved catalogue
 
 The preference is saved with the local plan and does not alter task titles, descriptions, buckets, due dates or other plan data. No network font request is made.
 
+## The Planner window
+
+- Work in the Planner window: one command row, your plans at the side, a board with Add task in every bucket, a grid, and a side pane for all the details of a task. Drag tasks between buckets and tick them off.
+- Every part of a task can now be changed after it is made, not only its title. Plans can be saved as a CSV file.
+- Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
+- Undo and Redo take back any change, one step at a time.
+- Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
+- Email your work as text, or save a PDF to attach. Planner opens your own email program; you choose who it goes to and press Send.
+- Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
+
+`src/frame/` holds the window shared by the Brightdesk products, and `src/planner-window.js` holds the parts that belong to Planner. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, which `scripts/prepare-speech-model.js` fetches and checks when Planner is packaged; Planner itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
+
 ## Current first-use workflows
 
 - Create and rename plans.
