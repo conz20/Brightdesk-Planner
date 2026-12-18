@@ -1,0 +1,49 @@
+/* Brightdesk Planner: plans, board, grid and task pane */
+html.bd-planner :is(#planner-new-plan, #planner-new-bucket, #planner-status, #planner-rename, #planner-new-task h3) { display: none; }
+html.bd-planner .planner-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0; background: var(--bd-field); overflow: hidden; }
+html.bd-planner.bd-dark .planner-main { background: var(--bd-desk); }
+html.bd-planner #planner-detail:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 14px 20px 0; }
+html.bd-planner .planner-heading { display: flex; align-items: center; gap: 18px; margin: 0; padding: 0; border: 0; }
+html.bd-planner #planner-title { margin: 0; font-size: 21px; font-weight: 600; }
+html.bd-planner #planner-description { display: none; }
+html.bd-planner .planner-views { display: flex; flex: 1; }
+html.bd-planner .planner-views button { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; color: var(--bd-ink2); background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: inherit; font-size: 13px; cursor: pointer; }
+html.bd-planner .planner-views button[aria-pressed="true"] { border-bottom-color: var(--bd-accent2); font-weight: 600; }
+html.bd-planner .planner-font-setting { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--bd-quiet); font-size: 12.5px; }
+html.bd-planner .planner-font-setting select { max-width: 150px; }
+html.bd-planner .planner-tools { display: flex; gap: 8px; margin: 12px 0; padding: 0; background: none; border: 0; }
+html.bd-planner .planner-tools select { width: auto; }
+html.bd-planner .planner-board:not([hidden]) { display: flex; flex: 1; align-items: flex-start; gap: 14px; min-height: 0; margin: 0; padding: 0 0 16px; overflow: auto; }
+html.bd-planner .planner-board[hidden] { display: none; }
+html.bd-planner .planner-column { flex: 0 0 248px; width: 248px; min-width: 0; min-height: 120px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+html.bd-planner .planner-column header { display: flex; align-items: center; gap: 8px; min-height: 30px; margin: 0 0 7px; padding: 0 2px; background: none; border: 0; }
+html.bd-planner .planner-column header b { font-size: 14px; font-weight: 600; }
+html.bd-planner .planner-column header span { flex: 1; padding: 0; color: var(--bd-quiet); background: none; font-size: 12.5px; }
+html.bd-planner .planner-bucket-delete { width: 24px; height: 24px; padding: 0; color: var(--bd-quiet); background: none; border: 0; border-radius: 4px; font-size: 16px; cursor: pointer; opacity: 0; }
+html.bd-planner :is(.planner-column:hover .planner-bucket-delete, .planner-bucket-delete:focus-visible) { opacity: 1; }
+html.bd-planner .planner-add { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; margin: 0 0 9px; padding: 0 12px; color: var(--bd-accent2); background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 5px; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); font: inherit; font-size: 13px; cursor: pointer; }
+html.bd-planner .planner-add:hover { background: var(--bd-tint); }
+html.bd-planner .planner-task-card { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 5px 9px; margin: 0 0 9px; padding: 11px 12px 0; color: var(--bd-ink2); background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 6px; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); cursor: pointer; }
+html.bd-planner .planner-task-card:hover { border-color: var(--bd-accent2); }
+html.bd-planner .planner-task-card > .bd-pill { grid-column: 1 / -1; justify-self: start; }
+html.bd-planner .planner-task-card > b { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+html.bd-planner .planner-task-card > p { grid-column: 2; margin: 0; font-size: 12.5px; }
+html.bd-planner .planner-task-card.is-done > b { color: var(--bd-quiet); text-decoration: line-through; }
+html.bd-planner .planner-check { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; color: #fff; background: none; border: 1.5px solid var(--bd-track); border-radius: 50%; cursor: pointer; }
+html.bd-planner .planner-check[aria-pressed="true"] { background: var(--bd-fill); border-color: var(--bd-fill); }
+html.bd-planner .planner-check .icon-accent { stroke: #fff; }
+html.bd-planner .planner-task-card > small { display: flex; grid-column: 1 / -1; align-items: center; gap: 10px; min-height: 34px; margin: 5px -12px 0; padding: 0 12px; border-top: 1px solid var(--bd-rule); font-size: 12.5px; }
+html.bd-planner .planner-task-card .is-late { color: #b3261e; font-weight: 600; }
+html.bd-planner.bd-dark .planner-task-card .is-late { color: #ff9c93; }
+html.bd-planner .planner-face { display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; color: #fff; background: var(--bd-fill); border-radius: 50%; font-size: 10.5px; font-weight: 600; }
+html.bd-planner .planner-task-controls { display: none; grid-column: 1 / -1; gap: 5px; margin: 0 0 10px; }
+html.bd-planner .planner-task-card:is(:hover, :focus-within) .planner-task-controls { display: flex; }
+html.bd-planner .planner-task-controls :is(button, select) { min-height: 26px; height: 26px; padding: 0 7px; color: var(--bd-ink2); background: var(--bd-bar); border: 1px solid var(--bd-rule); border-radius: 4px; font: inherit; font-size: 12px; cursor: pointer; }
+html.bd-planner .planner-task-controls select { flex: 1; min-width: 0; }
+html.bd-planner .planner-column-empty { margin: 8px 2px; font-size: 12.5px; text-align: left; }
+html.bd-planner #planner-empty:not([hidden]) { margin: auto; padding: 24px; background: none; border: 0; text-align: center; }
+html.bd-planner .planner-grid-wrap { flex: 1; min-height: 0; border: 1px solid var(--bd-rule); border-radius: 5px 5px 0 0; overflow: auto; }
+html.bd-planner .planner-grid { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bd-field); font-size: 13.5px; }
+html.bd-planner .planner-grid th { position: sticky; top: 0; height: 36px; padding: 0 13px; background: var(--bd-bar); border-bottom: 1px solid var(--bd-rule); font-size: 13px; font-weight: 600; text-align: left; }
+html.bd-planner .planner-grid td { height: 38px; padding: 0 13px; border-bottom: 1px solid var(--bd-rule); cursor: pointer; }
+html.bd-planner .planner-grid tr:hover td { background: var(--bd-tint); }

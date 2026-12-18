@@ -43,6 +43,8 @@ module.exports = {
   files: ['src/**/*', 'native/brightdesk_engine.node', 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
   asarUnpack: ['native/brightdesk_engine.node'],
   directories: { output: path.join('release', 'apps', appId) },
+  beforePack: async () => { await require('./scripts/prepare-speech-model').prepareSpeechModel(); },
+  extraResources: [{ from: 'release/speech-model', to: 'speech-model', filter: ['**/*'] }],
   publish: [],
   win: {
     icon: 'assets/branding/icons/planner.svg',
@@ -62,6 +64,7 @@ module.exports = {
     icon: 'assets/branding/icons/planner.svg',
     target: ['dmg', 'pkg', 'zip'],
     category: 'public.app-category.productivity',
+    extendInfo: { NSMicrophoneUsageDescription: 'Brightdesk uses the microphone only when you press Dictate.' },
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
   },
   pkg: {
