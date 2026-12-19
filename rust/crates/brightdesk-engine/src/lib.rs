@@ -5,6 +5,7 @@ const MAX_SOURCE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_EMBEDDING_DIMENSIONS: usize = 16_384;
 const MAX_VECTOR_CANDIDATES: usize = 10_000;
 const MAX_TOTAL_VECTOR_VALUES: usize = 1_000_000;
+const MAX_SEARCH_FIELDS: usize = 10_000;
 
 fn invalid(message: &str) -> Error {
     Error::from_reason(message.to_owned())
@@ -61,6 +62,7 @@ pub fn engine_info() -> EngineInfo {
             "cosine-similarity".to_owned(),
             "vector-ranking".to_owned(),
             "provider-neutral".to_owned(),
+            "local-task-search".to_owned(),
         ],
     }
 }
@@ -133,6 +135,37 @@ pub fn rank_embeddings(
     Ok(ranked)
 }
 
+#[napi(js_name = "searchTextMatches")]
+pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec<u32>> {
+    if query.len() > 256 || !query.is_ascii() {
+        return Err(invalid("The local task-search query must be ASCII and no longer than 256 bytes."));
+    }
+    if candidates.len() > MAX_SEARCH_FIELDS {
+        return Err(invalid("The local task-search request contains too many fields."));
+    }
+    let mut total_bytes = 0usize;
+    for candidate in &candidates {
+        if !candidate.is_ascii() {
+            return Err(invalid("The local task-search fields must contain ASCII text."));
+        }
+        total_bytes = total_bytes.saturating_add(candidate.len());
+        if total_bytes > MAX_SOURCE_BYTES {
+            return Err(invalid("The local task-search request exceeds 8 MiB."));
+        }
+    }
+    let needle = query.trim().to_ascii_lowercase();
+    if needle.is_empty() {
+        return Ok(Vec::new());
+    }
+    Ok(candidates
+        .iter()
+        .enumerate()
+        .filter_map(|(index, candidate)| {
+            candidate.to_ascii_lowercase().contains(&needle).then_some(index as u32)
+        })
+        .collect())
+}
+
 #[napi(js_name = "chunkSource")]
 pub fn chunk_source(source: String, max_bytes: Option<u32>) -> Result<Vec<String>> {
     if source.len() > MAX_SOURCE_BYTES {
@@ -186,6 +219,19 @@ pub fn analyze_source(source: String) -> Result<SourceStats> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn searches_local_task_fields_with_bounded_case_insensitive_matching() {
+        let matches = search_text_matches(
+            "report".to_owned(),
+            vec!["Prepare REPORT".to_owned(), "review notes".to_owned(), "report due".to_owned()],
+        ).unwrap();
+        assert_eq!(matches, vec![0, 2]);
+        assert!(search_text_matches("é".to_owned(), vec!["report".to_owned()]).is_err());
+        assert!(search_text_matches("x".repeat(257), vec![]).is_err());
+        assert!(search_text_matches("x".to_owned(), vec!["é".to_owned()]).is_err());
+        assert!(search_text_matches("x".to_owned(), vec!["x".to_owned(); MAX_SEARCH_FIELDS + 1]).is_err());
+    }
 
     #[test]
     fn normalizes_vectors_without_changing_direction() {
