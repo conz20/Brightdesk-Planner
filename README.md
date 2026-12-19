@@ -93,6 +93,13 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Timeline**: every task with a date is a bar across the days, grouped by bucket, shown by days, weeks or months. Drag a bar to move the task, drag an end to make it longer or shorter, or use Left and Right, with Shift to change the end. The bar fills up as its checklist is ticked.
 - **Start dates**, so a task can last several days. Moving it to another day in Schedule keeps its length.
 - **Checklist, attachments and comments** in the details of every task, counted on its card. Attached files stay on this device and can be up to 25 MB each.
+- **Labels**: twelve colours with names of your own for each plan. Search for them or filter by them.
+- **Repeating tasks**: every day, weekday, week, month or year, or every few of them. Finishing one makes the next.
+- **Tasks that wait for other tasks**: the timeline draws a line between them, and a task that would begin too early moves along by itself.
+- **Milestones** are diamonds on the timeline. **Critical path** shows the tasks that cannot be late without moving the end of the plan, and how late the others can be.
+- **Sprints**: a backlog and sprints beside each other, with the days left and what is done. Unfinished tasks can go to the next sprint in one click.
+- **Fields of your own**: text, number, date, choice, or yes and no. They are in the details of every task, in Grid and in the CSV file.
+- **Ready-made plans**: eight templates to start from, on the day you choose. Any plan can be kept as a template of your own.
 - Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
 
 The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. Printing has been checked up to the point where the job is handed to the computer. It has not been tried with a real printer on Windows, macOS or Linux. On a Mac, separate page ranges are sent as separate jobs, because macOS takes one range per job.
