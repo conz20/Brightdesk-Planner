@@ -99,7 +99,7 @@ test("local task search is exported and wired through the preload", () => {
 });
 
 test("packed Rust task search preserves field indexes with a single native string argument", () => {
-  assert.deepEqual(exportedSearchTextMatchesPacked("report", "Prepare REPORT\\0review notes\\0report due"), [0, 2]);
+  assert.deepEqual(exportedSearchTextMatchesPacked("report", "Prepare REPORT\0review notes\0report due"), [0, 2]);
   assert.throws(() => exportedSearchTextMatchesPacked("é", "report"), /ASCII/i);
   assert.throws(() => exportedSearchTextMatchesPacked("report", "é"), /ASCII/i);
 });
