@@ -10,7 +10,8 @@ const REQUIRED_EXPORTS = [
   'rankEmbeddings',
   'chunkSource',
   'analyzeSource',
-  'searchTextMatches'
+  'searchTextMatches',
+  'searchTextMatchesPacked'
 ];
 
 let nativeEngine = null;
@@ -53,5 +54,6 @@ module.exports = Object.freeze({
   rankEmbeddings: activeEngine.rankEmbeddings,
   chunkSource: activeEngine.chunkSource,
   analyzeSource: activeEngine.analyzeSource,
-  searchTextMatches: activeEngine.searchTextMatches
+  searchTextMatches: activeEngine.searchTextMatches,
+  searchTextMatchesPacked: activeEngine.searchTextMatchesPacked
 });
