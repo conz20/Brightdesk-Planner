@@ -188,7 +188,7 @@ pub fn search_text_matches_packed(query: String, candidates: String) -> Result<V
             "The packed local task-search text must be ASCII and no larger than 8 MiB.",
         ));
     }
-    let needle = query.trim().as_bytes();
+    let needle = query.trim().to_ascii_lowercase();
     if needle.is_empty() {
         return Ok(Vec::new());
     }
@@ -199,11 +199,7 @@ pub fn search_text_matches_packed(query: String, candidates: String) -> Result<V
                 "The packed local task-search request contains too many fields.",
             ));
         }
-        if candidate
-            .as_bytes()
-            .windows(needle.len())
-            .any(|window| window.eq_ignore_ascii_case(needle))
-        {
+        if candidate.to_ascii_lowercase().contains(&needle) {
             matches.push(index as u32);
         }
     }
