@@ -11,7 +11,8 @@ const CAPABILITIES = Object.freeze([
   'cosine-similarity',
   'vector-ranking',
   'provider-neutral',
-  'local-task-search'
+  'local-task-search',
+  'local-task-search-packed'
 ]);
 
 function assertSource(source) {
@@ -193,7 +194,8 @@ function createJavaScriptFallback() {
     rankEmbeddings,
     chunkSource,
     analyzeSource,
-    searchTextMatches
+    searchTextMatches,
+    searchTextMatchesPacked
   });
 }
 
