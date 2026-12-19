@@ -20,3 +20,7 @@ Keep product data local by default. Preserve existing tests and licence notices.
 Build Windows, macOS and Linux desktop installers with the product-specific commands in package.json. Keep publishing disabled in ordinary build jobs. Never claim a platform is ready until its build, native engine, checksums and verification tests pass.
 
 Do not publish a GitHub Release without explicit owner approval.
+
+## Offline-first and optional-online build requirement
+
+This is a mandatory acceptance requirement for Brightdesk Planner, not an optional enhancement. Before changing startup, persistence, resource loading or network behaviour, read `docs/OFFLINE_FIRST_OPTIONAL_ONLINE_REQUIREMENTS.md` in full and follow it. The everyday workflows listed for Brightdesk Planner must work with networking disabled. The only approved product-runtime network purposes are official Brightdesk update checks and customer-directed acquisition of approved official language resources. Keep customer content on the device, keep local data authoritative, and never introduce accounts, cloud sync, uploads, remote AI, telemetry, analytics or crash reporting. Connectivity loss may disable only the affected optional feature; it must not interrupt local work. Add and run the offline, connection-loss, reconnection and privacy/network-boundary tests in the local contract. Implement working behaviour rather than prototypes, and do not broaden this task into unrelated product changes.
