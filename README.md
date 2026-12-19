@@ -77,6 +77,9 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Email your work as text, or save a PDF to attach. Planner opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - Open Charts to see what is not started, in progress, late and completed for the whole plan, and for each bucket, priority and person.
+- **Timeline**: every task with a date is a bar across the days, grouped by bucket, shown by days, weeks or months. Drag a bar to move the task, drag an end to make it longer or shorter, or use Left and Right, with Shift to change the end. The bar fills up as its checklist is ticked.
+- **Start dates**, so a task can last several days. Moving it to another day in Schedule keeps its length.
+- **Checklist, attachments and comments** in the details of every task, counted on its card. Attached files stay on this device and can be up to 25 MB each.
 - Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
 
 The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. Printing has been checked up to the point where the job is handed to the computer. It has not been tried with a real printer on Windows, macOS or Linux. On a Mac, separate page ranges are sent as separate jobs, because macOS takes one range per job.

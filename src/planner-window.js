@@ -14,6 +14,8 @@
   let pane = null;
   let view = 'board';
   let month = '';
+  let scale = 'weeks';
+  let details = null;
 
   const readDate = value =>
     new Date(`${value}T12:00:00`).toLocaleDateString(undefined, {
@@ -62,10 +64,12 @@
       $('planner-task-bucket').value = task.bucketId;
       $('planner-task-priority').value = task.priority;
       $('planner-task-progress').value = task.progress;
+      $('planner-task-start').value = task.startDate || '';
       $('planner-task-due').value = task.dueDate || '';
       $('planner-task-assignee').value = task.assignedTo || '';
     }
     form.querySelector('[type="submit"]').textContent = task ? 'Save task' : 'Add task';
+    details.show(task?.id);
     pane.show('task', task ? 'Task details' : 'New task');
   }
 
@@ -102,9 +106,23 @@
     meta.replaceChildren(
       make('span', {
         className: task.dueDate && !done && task.dueDate < today() ? 'is-late' : '',
-        text: task.dueDate ? readDate(task.dueDate) : 'No date'
+        text:
+          task.startDate && task.dueDate && task.startDate !== task.dueDate
+            ? `${readDate(task.startDate)} – ${readDate(task.dueDate)}`
+            : task.dueDate
+              ? readDate(task.dueDate)
+              : task.startDate
+                ? `Starts ${readDate(task.startDate)}`
+                : 'No date'
       })
     );
+    const { done: ticked, all } = window.BrightdeskPlannerService.stepCount(task);
+    for (const [drawing, text, caption] of [
+      ['check', all ? `${ticked}/${all}` : '', 'Checklist'],
+      ['attach', task.files?.length || '', 'Attachments'],
+      ['comment', task.comments?.length || '', 'Comments']
+    ])
+      if (text) meta.append(make('span', { className: 'planner-mark', title: caption }, [frame.icon(drawing, 13), String(text)]));
     if (task.progress === 'in-progress') meta.append(make('span', { text: 'In progress' }));
     if (task.assignedTo) {
       const face = make('span', {
@@ -133,7 +151,7 @@
         make(
           'tr',
           {},
-          ['Task', 'Bucket', 'Progress', 'Priority', 'Due', 'Assigned to'].map(text => make('th', { text }))
+          ['Task', 'Bucket', 'Progress', 'Priority', 'Start', 'Due', 'Checklist', 'Assigned to'].map(text => make('th', { text }))
         )
       ])
     ]);
@@ -143,9 +161,17 @@
       .forEach(task => {
         const row = body.insertRow();
         const bucket = plan.buckets.find(item => item.id === task.bucketId)?.name || '';
-        [task.title, bucket, PROGRESS[task.progress], task.priority, task.dueDate ? readDate(task.dueDate) : '', task.assignedTo || ''].forEach(text =>
-          row.append(make('td', { text }))
-        );
+        const steps = window.BrightdeskPlannerService.stepCount(task);
+        [
+          task.title,
+          bucket,
+          PROGRESS[task.progress],
+          task.priority,
+          task.startDate ? readDate(task.startDate) : '',
+          task.dueDate ? readDate(task.dueDate) : '',
+          steps.all ? `${steps.done} of ${steps.all}` : '',
+          task.assignedTo || ''
+        ].forEach(text => row.append(make('td', { text })));
         row.addEventListener('click', () => openTask(task));
       });
     return make('div', { className: 'planner-grid-wrap' }, [table]);
@@ -161,7 +187,7 @@
       make,
       openTask,
       newTask: date => openTask(null, undefined, date),
-      moveTask: (id, dueDate) => plan.tasks.some(task => task.id === id) && ui().updateTask(id, { dueDate }),
+      moveTask: (id, dueDate) => plan.tasks.some(task => task.id === id) && ui().change((service, now) => service.moveTask(now, id, dueDate)),
       showMonth: value => {
         month = value;
         ui().render();
@@ -169,9 +195,52 @@
     });
   }
 
+  // Drawing again keeps the place on the timeline and the bar that is in use.
+  function openTimeline(plan) {
+    const before = document.querySelector('.planner-line-scroll');
+    const place =
+      before && before.dataset.scale === scale && before.dataset.plan === plan.id ? [before.scrollLeft, before.scrollTop, before.dataset.from] : null;
+    const focused = document.activeElement?.closest('.planner-line')?.dataset.taskId;
+    const shown = new Set([...document.querySelectorAll('.planner-task-card')].map(card => card.dataset.taskId));
+    const timeline = window.BrightdeskPlannerTimeline;
+    window.BrightdeskPlannerViews.addStyles();
+    const tasks = plan.tasks.filter(task => shown.has(task.id));
+    const { from } = timeline.rangeOf(timeline.barsOf(tasks).bars, today());
+    const { box, scroll, showToday } = timeline.draw({
+      plan,
+      tasks,
+      today: today(),
+      scale,
+      make,
+      stateOf: window.BrightdeskPlannerViews.stateOf,
+      readDate,
+      openTask,
+      changeTask: (id, dates) => ui().updateTask(id, dates),
+      setScale: id => {
+        scale = id;
+        ui().render();
+      }
+    });
+    Object.assign(scroll.dataset, { scale, plan: plan.id, from });
+    return {
+      box,
+      settle() {
+        if (!place) return showToday();
+        // New days at the start push everything along, so the view moves with them.
+        const width = timeline.SCALES.find(([id]) => id === scale)[2];
+        scroll.scrollTo(place[0] + timeline.daysBetween(from, place[2]) * width, place[1]);
+        if (focused) scroll.querySelector(`[data-task-id="${CSS.escape(focused)}"].planner-line`)?.focus({ preventScroll: true });
+        return undefined;
+      }
+    };
+  }
+
   function arrange() {
     document.querySelectorAll('#planner-wrap .planner-side-item').forEach(item => item.classList.add('bd-side-item'));
-    document.querySelector(':is(.planner-grid-wrap, .planner-charts, .planner-schedule)')?.remove();
+    const planNow = ui().current();
+    if (details && !pane.isOpen('task')) details.show('');
+    const lines = view === 'timeline' && planNow ? openTimeline(planNow) : null;
+    document.querySelector(':is(.planner-grid-wrap, .planner-charts, .planner-schedule, .planner-timeline)')?.remove();
     document.querySelectorAll('[data-planner-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.plannerView === view)));
     const plan = ui().current();
     if (!plan) return;
@@ -199,6 +268,10 @@
     if (view === 'grid') $('planner-board').after(openGrid(plan));
     if (view === 'charts') $('planner-board').after(window.BrightdeskPlannerViews.drawCharts(plan, today(), make));
     if (view === 'schedule') $('planner-board').after(openSchedule(plan));
+    if (lines) {
+      $('planner-board').after(lines.box);
+      lines.settle();
+    }
   }
 
   const taskRows = plan =>
@@ -207,10 +280,12 @@
       plan.buckets.find(item => item.id === task.bucketId)?.name || '',
       PROGRESS[task.progress],
       task.priority,
+      task.startDate || '',
       task.dueDate || '',
+      (task.steps || []).map(step => `${step.done ? '[x]' : '[ ]'} ${step.text}`).join('\n'),
       task.assignedTo || ''
     ]);
-  const HEADINGS = ['Task', 'Bucket', 'Progress', 'Priority', 'Due', 'Assigned to'];
+  const HEADINGS = ['Task', 'Bucket', 'Progress', 'Priority', 'Start', 'Due', 'Checklist', 'Assigned to'];
   const saveCsv = () => ui().current() && frame.saveCsv(ui().current().title, [HEADINGS, ...taskRows(ui().current())]);
 
   function start() {
@@ -219,13 +294,15 @@
     panel.querySelector('.planner-sidebar').classList.add('bd-side');
     panel.querySelector('.planner-sidebar b').textContent = 'My plans';
     pane = frame.addPane(panel);
-    pane.add('task', $('planner-new-task'));
+    details = window.BrightdeskPlannerDetails.create({ frame, ui });
+    pane.add('task', make('div', {}, [$('planner-new-task'), details.part]));
     $('planner-new-task').addEventListener('submit', () => setTimeout(() => $('planner-task-title').value || pane.hide()));
     const views = make('div', { className: 'planner-views' });
     [
       ['board', 'board', 'Board'],
       ['grid', 'table', 'Grid'],
       ['schedule', 'calendar', 'Schedule'],
+      ['timeline', 'timeline', 'Timeline'],
       ['charts', 'database', 'Charts']
     ].forEach(([id, icon, caption]) => {
       const button = make('button', { type: 'button' }, [frame.icon(icon, 16), caption]);

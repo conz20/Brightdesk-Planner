@@ -13,10 +13,38 @@ function updatePlan(plan,patch={},opts={}){const n=clone(plan);if(Object.hasOwn(
 function addBucket(plan,input={},opts={}){const n=clone(plan),name=required(input.name,'bucket name');if(n.buckets.some(b=>b.name.toLowerCase()===name.toLowerCase()))throw new Error('A bucket with that name already exists.');n.buckets.push({id:opts.id||makeId('bucket'),name,order:n.buckets.length});n.updatedAt=stamp(opts.now);return n;}
 function renameBucket(plan,id,name,opts={}){const n=clone(plan),b=n.buckets.find(x=>x.id===id);if(!b)throw new Error('Bucket not found.');const next=required(name,'bucket name');if(n.buckets.some(x=>x.id!==id&&x.name.toLowerCase()===next.toLowerCase()))throw new Error('A bucket with that name already exists.');b.name=next;n.updatedAt=stamp(opts.now);return n;}
 function deleteBucket(plan,id,opts={}){const n=clone(plan);if(n.buckets.length===1)throw new Error('A plan must keep at least one bucket.');if(!n.buckets.some(b=>b.id===id))throw new Error('Bucket not found.');const fallback=n.buckets.find(b=>b.id!==id);n.tasks.forEach(t=>{if(t.bucketId===id)t.bucketId=fallback.id;});n.buckets=n.buckets.filter(b=>b.id!==id);n.updatedAt=stamp(opts.now);return n;}
-function normalizeTask(input,buckets){const title=required(input.title,'task title'),bucketId=input.bucketId||buckets[0]?.id;if(!buckets.some(b=>b.id===bucketId))throw new Error('Choose a bucket in this plan.');const priority=input.priority||'normal',progress=input.progress||'not-started';if(!PRIORITIES.has(priority))throw new Error('Choose low, normal or high priority.');if(!PROGRESS.has(progress))throw new Error('Choose a supported progress state.');return{title,bucketId,priority,progress,dueDate:date(input.dueDate),description:String(input.description??''),assignedTo:String(input.assignedTo??'').trim(),labels:Array.isArray(input.labels)?[...new Set(input.labels.map(String).map(v=>v.trim()).filter(Boolean))]:[]};}
+function normalizeTask(input,buckets){const title=required(input.title,'task title'),bucketId=input.bucketId||buckets[0]?.id;if(!buckets.some(b=>b.id===bucketId))throw new Error('Choose a bucket in this plan.');const priority=input.priority||'normal',progress=input.progress||'not-started';if(!PRIORITIES.has(priority))throw new Error('Choose low, normal or high priority.');if(!PROGRESS.has(progress))throw new Error('Choose a supported progress state.');const startDate=date(input.startDate),dueDate=date(input.dueDate);if(startDate&&dueDate&&startDate>dueDate)throw new Error('A task cannot start after it is due.');return{title,bucketId,priority,progress,startDate,dueDate,description:String(input.description??''),assignedTo:String(input.assignedTo??'').trim(),labels:Array.isArray(input.labels)?[...new Set(input.labels.map(String).map(v=>v.trim()).filter(Boolean))]:[]};}
 function addTask(plan,input={},opts={}){const n=clone(plan),now=stamp(opts.now);n.tasks.push({id:opts.id||makeId('task'),...normalizeTask(input,n.buckets),createdAt:now,updatedAt:now});n.updatedAt=now;return n;}
 function updateTask(plan,id,patch={},opts={}){const n=clone(plan),i=n.tasks.findIndex(t=>t.id===id);if(i<0)throw new Error('Task not found.');n.tasks[i]={...n.tasks[i],...normalizeTask({...n.tasks[i],...patch},n.buckets),updatedAt:stamp(opts.now)};n.updatedAt=stamp(opts.now);return n;}
 function deleteTask(plan,id,opts={}){const n=clone(plan);n.tasks=n.tasks.filter(t=>t.id!==id);n.updatedAt=stamp(opts.now);return n;}
-function filterTasks(plan,options={}){const q=String(options.query||'').toLowerCase().trim();return plan.tasks.filter(t=>(!options.bucketId||t.bucketId===options.bucketId)&&(!options.progress||t.progress===options.progress)&&(!options.priority||t.priority===options.priority)&&(!q||[t.title,t.description,t.assignedTo,...t.labels].join(' ').toLowerCase().includes(q)));}
-const api={createPlan,updatePlan,addBucket,renameBucket,deleteBucket,addTask,updateTask,deleteTask,filterTasks};if(typeof window!=='undefined')window.BrightdeskPlannerService=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+function filterTasks(plan,options={}){const q=String(options.query||'').toLowerCase().trim();return plan.tasks.filter(t=>(!options.bucketId||t.bucketId===options.bucketId)&&(!options.progress||t.progress===options.progress)&&(!options.priority||t.priority===options.priority)&&(!q||[t.title,t.description,t.assignedTo,...(t.labels||[]),...(t.steps||[]).map(s=>s.text),...(t.comments||[]).map(c=>c.text),...(t.files||[]).map(f=>f.name)].join(' ').toLowerCase().includes(q)));}
+// Another due day takes the start along, so a task keeps its length.
+function moveTask(plan,id,dueDate,opts={}){
+ const task=plan.tasks.find(t=>t.id===id);
+ if(!task)throw new Error('Task not found.');
+ if(!dueDate)return updateTask(plan,id,{startDate:'',dueDate:''},opts);
+ if(!task.startDate||!task.dueDate)return updateTask(plan,id,{startDate:'',dueDate},opts);
+ const day=v=>Date.parse(v+'T00:00:00Z');
+ const startDate=new Date(day(task.startDate)+day(date(dueDate))-day(task.dueDate)).toISOString().slice(0,10);
+ return updateTask(plan,id,{startDate,dueDate},opts);
+}
+function inTask(plan,id,opts,change){
+ const n=clone(plan),i=n.tasks.findIndex(t=>t.id===id);
+ if(i<0)throw new Error('Task not found.');
+ n.tasks[i]={...n.tasks[i],...change(n.tasks[i]),updatedAt:stamp(opts.now)};
+ n.updatedAt=stamp(opts.now);
+ return n;
+}
+const words=(value,what,most)=>{const text=String(value??'').trim().slice(0,most);if(!text)throw new Error('Write '+what+' first.');return text;};
+const addStep=(plan,id,text,opts={})=>inTask(plan,id,opts,t=>({steps:[...(t.steps||[]),{id:opts.id||makeId('step'),text:words(text,'the item',240),done:false}]}));
+const updateStep=(plan,id,stepId,patch,opts={})=>inTask(plan,id,opts,t=>({steps:(t.steps||[]).map(s=>s.id!==stepId?s:{...s,...(patch.text===undefined?{}:{text:words(patch.text,'the item',240)}),...(patch.done===undefined?{}:{done:patch.done===true})})}));
+const removeStep=(plan,id,stepId,opts={})=>inTask(plan,id,opts,t=>({steps:(t.steps||[]).filter(s=>s.id!==stepId)}));
+const moveStep=(plan,id,stepId,by,opts={})=>inTask(plan,id,opts,t=>{const steps=[...(t.steps||[])],from=steps.findIndex(s=>s.id===stepId);if(from>=0&&steps[from+by])steps.splice(from+by,0,...steps.splice(from,1));return{steps};});
+const stepCount=task=>({done:(task.steps||[]).filter(s=>s.done).length,all:(task.steps||[]).length});
+const addComment=(plan,id,text,opts={})=>inTask(plan,id,opts,t=>({comments:[...(t.comments||[]),{id:opts.id||makeId('comment'),text:words(text,'a comment',4000),at:stamp(opts.now)}]}));
+const deleteComment=(plan,id,commentId,opts={})=>inTask(plan,id,opts,t=>({comments:(t.comments||[]).filter(c=>c.id!==commentId)}));
+const addFiles=(plan,id,files,opts={})=>inTask(plan,id,opts,t=>({files:[...(t.files||[]),...files]}));
+const removeFile=(plan,id,fileId,opts={})=>inTask(plan,id,opts,t=>({files:(t.files||[]).filter(f=>f.id!==fileId)}));
+const filesIn=plans=>plans.flatMap(p=>p.tasks.flatMap(t=>(t.files||[]).map(f=>f.id)));
+const api={moveTask,addStep,updateStep,removeStep,moveStep,stepCount,addComment,deleteComment,addFiles,removeFile,filesIn,createPlan,updatePlan,addBucket,renameBucket,deleteBucket,addTask,updateTask,deleteTask,filterTasks};if(typeof window!=='undefined')window.BrightdeskPlannerService=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
