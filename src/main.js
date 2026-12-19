@@ -107,7 +107,7 @@ ipcMain.handle('native:search-text-matches-packed', (event, query, candidates) =
   if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
     throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
   }
-  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > 8 * 1024 * 1024 || Array.from(candidates).some(character => character.codePointAt(0) > 127)) {
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > 8 * 1024 * 1024) {
     throw new TypeError('The packed local task-search text must be ASCII and no larger than 8 MiB.');
   }
   return nativeEngine.searchTextMatchesPacked(query, candidates);
