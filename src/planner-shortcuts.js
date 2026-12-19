@@ -1,0 +1,78 @@
+// The keyboard shortcuts of Brightdesk Planner. They follow the keys people already know from similar programs.
+((root, factory) => {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else {
+    root.BrightdeskPlannerShortcuts = api;
+    root.BrightdeskShortcuts.begin({
+      name: 'Brightdesk Planner',
+      groups: api.groups,
+      window: { work: '#planner-wrap', say: words => root.BrightdeskFrame.showMessage(words) }
+    });
+  }
+})(typeof window === 'undefined' ? globalThis : window, () => {
+  'use strict';
+
+  const ui = () => window.BrightdeskPlannerUI;
+  const idOf = () => document.activeElement?.closest('[data-task-id]')?.dataset.taskId;
+  const onTask = () => Boolean(idOf());
+  const onCard = event => event.target.matches?.('[data-task-id]') === true;
+  const task = () =>
+    ui()
+      .current()
+      .tasks.find(item => item.id === idOf());
+  const focusTask = id => document.querySelector(`#planner-wrap [data-task-id="${CSS.escape(id)}"]`)?.focus();
+  const view = id => document.querySelector(`[data-planner-view="${id}"]`).click();
+  function change(patch) {
+    const { id } = task();
+    ui().updateTask(id, patch);
+    ui().render();
+    focusTask(id);
+  }
+  const details = () => document.activeElement.closest('[data-task-id]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  const done = () => change({ progress: task().progress === 'completed' ? 'not-started' : 'completed' });
+  function shift(by) {
+    const { buckets } = ui().current();
+    const next = buckets[buckets.findIndex(bucket => bucket.id === task().bucketId) + by];
+    if (next) change({ bucketId: next.id });
+  }
+  function step(by) {
+    const cards = [...document.querySelectorAll('#planner-wrap [data-task-id]')].filter(card => card.getClientRects().length);
+    cards[cards.indexOf(document.activeElement) + by]?.focus();
+  }
+
+  const groups = [
+    {
+      name: 'Tasks',
+      entries: [
+        { keys: 'Mod+N', does: 'Add task', press: 'Add task' },
+        { keys: 'Alt+I', does: 'Open the details of this task', run: details, when: onTask },
+        { keys: 'Mod+D', does: 'Mark as done or not done', run: done, when: onTask },
+        { keys: 'Mod+ArrowRight', does: 'Move to the next bucket', run: () => shift(1), when: onTask },
+        { keys: 'Mod+ArrowLeft', does: 'Move to the bucket before', run: () => shift(-1), when: onTask },
+        { keys: 'ArrowDown', does: 'Next task', run: () => step(1), when: onCard },
+        { keys: 'ArrowUp', does: 'Previous task', run: () => step(-1), when: onCard }
+      ]
+    },
+    {
+      name: 'Plans',
+      entries: [
+        { keys: 'Mod+Shift+N', does: 'New plan', press: 'New plan' },
+        { keys: 'Mod+Shift+B', does: 'Add bucket', press: 'Add bucket' },
+        { keys: 'F2', does: 'Rename this plan', press: 'Rename plan' },
+        { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' }
+      ]
+    },
+    {
+      name: 'View and find',
+      entries: [
+        { keys: 'Mod+1', does: 'Board', run: () => view('board') },
+        { keys: 'Mod+2', does: 'Grid', run: () => view('grid') },
+        { keys: 'Mod+3', does: 'Schedule', run: () => view('schedule') },
+        { keys: 'Mod+4', does: 'Charts', run: () => view('charts') },
+        { keys: 'Mod+F', does: 'Search this plan', run: () => document.querySelector('.bd-search').focus() }
+      ]
+    }
+  ];
+  return Object.freeze({ groups });
+});
