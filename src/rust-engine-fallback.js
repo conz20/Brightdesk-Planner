@@ -10,7 +10,8 @@ const CAPABILITIES = Object.freeze([
   'embedding-normalization',
   'cosine-similarity',
   'vector-ranking',
-  'provider-neutral'
+  'provider-neutral',
+  'local-task-search'
 ]);
 
 function assertSource(source) {
@@ -91,6 +92,30 @@ function rankEmbeddings(query, candidates, limit) {
   return ranked.slice(0, limit === undefined || limit === null ? ranked.length : limit);
 }
 
+function searchTextMatches(query, candidates) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || !/^[\\x00-\\x7F]*$/.test(query)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (!Array.isArray(candidates) || candidates.length > 10_000) {
+    throw new TypeError('The local task-search request contains too many fields.');
+  }
+  let totalBytes = 0;
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string' || !/^[\\x00-\\x7F]*$/.test(candidate)) {
+      throw new TypeError('The local task-search fields must contain ASCII text.');
+    }
+    totalBytes += Buffer.byteLength(candidate, 'utf8');
+    if (totalBytes > MAX_SOURCE_BYTES) throw new RangeError('The local task-search request exceeds 8 MiB.');
+  }
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  const matches = [];
+  candidates.forEach((candidate, index) => {
+    if (candidate.toLowerCase().includes(needle)) matches.push(index);
+  });
+  return matches;
+}
+
 function chunkSource(source, maxBytes = 2400) {
   assertSource(source);
   if (!Number.isInteger(maxBytes) || maxBytes < 128 || maxBytes > 16_000) {
@@ -151,7 +176,8 @@ function createJavaScriptFallback() {
     cosineSimilarity,
     rankEmbeddings,
     chunkSource,
-    analyzeSource
+    analyzeSource,
+    searchTextMatches
   });
 }
 
