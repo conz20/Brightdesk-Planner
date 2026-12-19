@@ -9,6 +9,9 @@ contextBridge.exposeInMainWorld('brightdesk', {
   platform: process.platform,
   version: process.env.npm_package_version || '0.1.0',
   getVersion: () => ipcRenderer.invoke('app:version'),
+  openVoiceConversionManager: () => window.navigator?.userActivation?.isActive === true
+    ? ipcRenderer.invoke('brightdesk:voice-conversion:open-manager')
+    : Promise.reject(new Error('Start voice conversion from a direct user action.')),
   getNativeEngineInfo: () => ipcRenderer.invoke('native:engine-info'),
   chunkSource: (source, maxBytes) => ipcRenderer.invoke('native:chunk-source', source, maxBytes),
   analyzeSource: (source) => ipcRenderer.invoke('native:analyze-source', source),
