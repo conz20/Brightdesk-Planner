@@ -95,7 +95,7 @@ test("local task search is exported and wired through the preload", () => {
   assert.deepEqual(exportedSearchTextMatches("report", ["Prepare REPORT", "review notes"]), [0]);
   assert.ok(plannerPreloadSource.includes("native:search-text-matches"));
   assert.ok(plannerWorkspaceSource.includes("nativeSearchCache"));
-  assert.ok(plannerWorkspaceSource.includes("searchTextMatches(searchQuery,candidateTexts)"));
+  assert.ok(plannerWorkspaceSource.includes("searchTextMatchesPacked(searchQuery,packedCandidates)"));
   assert.ok(plannerWorkspaceSource.includes("plan.tasks.length<100"));
   assert.ok(plannerWorkspaceSource.includes("totalBytes<64*1024"));
 });
