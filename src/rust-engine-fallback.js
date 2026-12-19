@@ -124,10 +124,12 @@ function searchTextMatchesPacked(query, candidates) {
   if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > MAX_SOURCE_BYTES || Array.from(candidates).some(character => character.codePointAt(0) > 127)) {
     throw new TypeError('The packed local task-search text must be ASCII and no larger than 8 MiB.');
   }
+  const fields = candidates.split('\0');
+  if (fields.length > MAX_CANDIDATES) throw new RangeError('The packed local task-search request contains too many fields.');
   const needle = query.trim().toLowerCase();
   if (!needle) return [];
   const matches = [];
-  candidates.split('\0').forEach((candidate, index) => {
+  fields.forEach((candidate, index) => {
     if (candidate.toLowerCase().includes(needle)) matches.push(index);
   });
   return matches;
