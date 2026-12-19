@@ -7,3 +7,4 @@ export const cosineSimilarity = engine.cosineSimilarity;
 export const rankEmbeddings = engine.rankEmbeddings;
 export const chunkSource = engine.chunkSource;
 export const analyzeSource = engine.analyzeSource;
+export const searchTextMatches = engine.searchTextMatches;
