@@ -41,6 +41,16 @@
     cards[cards.indexOf(document.activeElement) + by]?.focus();
   }
 
+  // The first task in the bucket beside this one, so every bucket can be reached without a mouse.
+  function bucket(by) {
+    const { buckets, tasks } = ui().current();
+    const now = buckets.findIndex(item => item.id === task().bucketId);
+    for (let at = now + by; buckets[at]; at += by) {
+      const first = tasks.find(item => item.bucketId === buckets[at].id && document.querySelector(`#planner-wrap [data-task-id="${CSS.escape(item.id)}"]`));
+      if (first) return focusTask(first.id);
+    }
+  }
+
   const groups = [
     {
       name: 'Tasks',
@@ -51,7 +61,9 @@
         { keys: 'Mod+ArrowRight', does: 'Move to the next bucket', run: () => shift(1), when: onTask },
         { keys: 'Mod+ArrowLeft', does: 'Move to the bucket before', run: () => shift(-1), when: onTask },
         { keys: 'ArrowDown', does: 'Next task', run: () => step(1), when: onCard },
-        { keys: 'ArrowUp', does: 'Previous task', run: () => step(-1), when: onCard }
+        { keys: 'ArrowUp', does: 'Previous task', run: () => step(-1), when: onCard },
+        { keys: 'ArrowRight', does: 'First task in the next bucket', run: () => bucket(1), when: onCard },
+        { keys: 'ArrowLeft', does: 'First task in the bucket before', run: () => bucket(-1), when: onCard }
       ]
     },
     {
@@ -70,7 +82,8 @@
         { keys: 'Mod+2', does: 'Grid', run: () => view('grid') },
         { keys: 'Mod+3', does: 'Schedule', run: () => view('schedule') },
         { keys: 'Mod+4', does: 'Charts', run: () => view('charts') },
-        { keys: 'Mod+F', does: 'Search this plan', run: () => document.querySelector('.bd-search').focus() }
+        { keys: 'Mod+F', does: 'Search this plan', run: () => document.querySelector('.bd-search').focus() },
+        { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]
     }
   ];
