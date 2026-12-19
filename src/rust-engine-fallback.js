@@ -127,7 +127,7 @@ function searchTextMatchesPacked(query, candidates) {
   const needle = query.trim().toLowerCase();
   if (!needle) return [];
   const matches = [];
-  candidates.split('\\0').forEach((candidate, index) => {
+  candidates.split('\0').forEach((candidate, index) => {
     if (candidate.toLowerCase().includes(needle)) matches.push(index);
   });
   return matches;
