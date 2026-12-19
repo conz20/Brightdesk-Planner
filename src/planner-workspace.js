@@ -67,7 +67,10 @@ async function runNativePlannerSearch(token, plan, searchQuery) {
       }
     }
     if(plan.tasks.length<100||totalBytes<64*1024||candidateTexts.length<100){fallback();return;}
-    const matches=await window.brightdesk.searchTextMatches(searchQuery,candidateTexts);
+    if(candidateTexts.some(field=>field.includes('\0'))){fallback();return;}
+    const packedCandidates=candidateTexts.join('\0');
+    if(new TextEncoder().encode(packedCandidates).length>8*1024*1024){fallback();return;}
+    const matches=await window.brightdesk.searchTextMatchesPacked(searchQuery,packedCandidates);
     if(token!==nativeSearchToken||current()?.id!==plan.id||query.trim()!==searchQuery)return;
     nativeSearchCache={planId:plan.id,query,taskIds:[...new Set(matches.map(index=>candidateTaskIds[index]).filter(Boolean))]};
     render();
