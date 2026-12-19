@@ -138,15 +138,21 @@ pub fn rank_embeddings(
 #[napi(js_name = "searchTextMatches")]
 pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec<u32>> {
     if query.len() > 256 || !query.is_ascii() {
-        return Err(invalid("The local task-search query must be ASCII and no longer than 256 bytes."));
+        return Err(invalid(
+            "The local task-search query must be ASCII and no longer than 256 bytes.",
+        ));
     }
     if candidates.len() > MAX_SEARCH_FIELDS {
-        return Err(invalid("The local task-search request contains too many fields."));
+        return Err(invalid(
+            "The local task-search request contains too many fields.",
+        ));
     }
     let mut total_bytes = 0usize;
     for candidate in &candidates {
         if !candidate.is_ascii() {
-            return Err(invalid("The local task-search fields must contain ASCII text."));
+            return Err(invalid(
+                "The local task-search fields must contain ASCII text.",
+            ));
         }
         total_bytes = total_bytes.saturating_add(candidate.len());
         if total_bytes > MAX_SOURCE_BYTES {
@@ -161,7 +167,10 @@ pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec
         .iter()
         .enumerate()
         .filter_map(|(index, candidate)| {
-            candidate.to_ascii_lowercase().contains(&needle).then_some(index as u32)
+            candidate
+                .to_ascii_lowercase()
+                .contains(&needle)
+                .then_some(index as u32)
         })
         .collect())
 }
