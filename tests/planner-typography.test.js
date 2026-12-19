@@ -27,8 +27,12 @@ test('allows eight bundled font families and five Aptos system-only families', (
   }
 });
 
-test('rejects unapproved or unsafe CSS font-family values', () => {
-  for (const value of ['Unknown Font', 'url(javascript:alert(1))', 'Inter; background:url(x)', '', null, 42]) {
+test('accepts any font on the computer or in the Brightdesk font list, in any language', () => {
+  for (const family of ['Calibri', 'Noto Sans JP', 'Khmer Busra', 'M PLUS 1p', 'メイリオ']) assert.equal(normalizeFontFamily(family), family);
+});
+
+test('rejects unsafe CSS font-family values', () => {
+  for (const value of ['Inter"; color: red', 'url(javascript:alert(1))', 'Inter; background:url(x)', '', null, 42]) {
     assert.equal(normalizeFontFamily(value), null);
   }
 });
@@ -38,13 +42,13 @@ test('labels Aptos families as locally installed system fonts', () => {
     assert.equal(fontFamilyLabel(family), family + ' (system font, if installed)');
   }
   assert.equal(fontFamilyLabel('Inter'), 'Inter');
-  assert.equal(fontFamilyLabel('Unknown Font'), '');
+  assert.equal(fontFamilyLabel('Inter"; color: red'), '');
 });
 
 test('builds safe local font stacks with Inter fallback', () => {
   assert.equal(fontFamilyStack('Roboto'), '"Roboto", "Inter", system-ui, sans-serif');
   assert.equal(fontFamilyStack('Aptos Display'), '"Aptos Display", "Inter", system-ui, sans-serif');
-  assert.equal(fontFamilyStack('bad value'), '"Inter", system-ui, sans-serif');
+  assert.equal(fontFamilyStack('bad;value'), '"Inter", system-ui, sans-serif');
 });
 
 test('saves a plan font preference without changing buckets or tasks', () => {
@@ -81,8 +85,7 @@ test('Planner loads typography support and applies the saved family to the plan 
   assert.ok(html.indexOf('planner-typography.js') < html.indexOf('planner-workspace.js'));
   assert.ok(html.includes('id="planner-font-family"'));
   assert.ok(workspace.includes('plannerTypography.setPlanFontFamily('));
-  assert.ok(workspace.includes('plannerTypography.fontFamilyStack('));
-  assert.ok(workspace.includes('main.style.fontFamily'));
+  assert.ok(workspace.includes('BrightdeskDocumentText.paint('));
   assert.match(css, /\.planner-font-setting/);
 });
 
