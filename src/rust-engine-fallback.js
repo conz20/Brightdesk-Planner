@@ -116,6 +116,22 @@ function searchTextMatches(query, candidates) {
   return matches;
 }
 
+function searchTextMatchesPacked(query, candidates) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > MAX_SOURCE_BYTES || Array.from(candidates).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The packed local task-search text must be ASCII and no larger than 8 MiB.');
+  }
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  const matches = [];
+  candidates.split('\\0').forEach((candidate, index) => {
+    if (candidate.toLowerCase().includes(needle)) matches.push(index);
+  });
+  return matches;
+}
+
 function chunkSource(source, maxBytes = 2400) {
   assertSource(source);
   if (!Number.isInteger(maxBytes) || maxBytes < 128 || maxBytes > 16_000) {
