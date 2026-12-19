@@ -9,6 +9,7 @@ test("loads the native engine or a compatible JavaScript fallback", () => {
     assert.equal(info.native, true);
     assert.equal(info.nodeApiVersion, 8);
     assert.ok(info.capabilities.includes("vector-ranking"));
+    assert.ok(info.capabilities.includes("local-task-search-packed"));
   }
 });
 test("normalizes vectors and rejects zero vectors",()=>{const v=normalizeEmbedding([3,4]);assert.ok(Math.abs(v[0]-0.6)<1e-10);assert.throws(()=>normalizeEmbedding([0,0]),/non-zero/i);});
@@ -38,6 +39,7 @@ test("JavaScript fallback matches the native engine's core contract", () => {
     tokenCount: 3
   });
   assert.deepEqual(fallback.normalizeEmbedding([3, 4]), [0.6, 0.8]);
+  assert.deepEqual(fallback.searchTextMatchesPacked("report", "Prepare REPORT\\0review notes\\0report due"), [0, 2]);
   assert.equal(fallback.cosineSimilarity([1, 0], [2, 0]), 1);
   assert.deepEqual(
     fallback.rankEmbeddings([1, 0], [[0, 1], [1, 0], [2, 0]]).map(item => item.index),
