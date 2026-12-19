@@ -11,7 +11,8 @@ const query = "customer-042";
 const fieldCount = 9000;
 const fields = Array.from({ length: fieldCount }, (_, index) => {
   const id = String(index).padStart(5, "0");
-  return `Customer ${id} has a local planning note, project status, due date and owner metadata.`;
+  const note = `Customer ${id} has a local planning note, project status, due date and owner metadata.`;
+  return note.repeat(7);
 });
 fields[420] += " CUSTOMER-042 follow-up";
 fields[421] += " CUSTOMER-042 follow-up";
