@@ -17,6 +17,18 @@ Required outcome:
 - Keep native calls deterministic, bounded, validated and crash-safe; if native loading fails, preserve core Planner work through the JS fallback.
 - Rust must remain local and network-free; no remote embedding provider or cloud dependency.
 
+## Rust local-search benchmark evidence
+
+- Workflow: [Planner native-engine quality run](https://github.com/conz20/Brightdesk-Planner/actions/runs/50516902376)
+- Commit: `c6a75a596babc866f102b9705413d5c4f3bf0f23`
+- Synthetic input: 9,000 fields, 5,418,046 bytes, two matching fields.
+- Exact Rust/JavaScript result parity: passed.
+- Median JavaScript search: 2.323 ms.
+- Median packed Rust search: 1.614 ms.
+- Measured Rust speed-up: 1.439× on the Ubuntu CI runner.
+- The UI therefore keeps JavaScript as the default for datasets below 5 MiB and only attempts Rust search above that measured workload size. Unsupported/non-ASCII input and native failures fall back to JavaScript.
+- This benchmark is a synthetic Ubuntu result, not a claim of identical speed-up on Windows or macOS. Packaged runtime checks for each OS remain separate requirements.
+
 ## Offline-first acceptance record
 
 | Requirement | Status | Evidence / commit |
