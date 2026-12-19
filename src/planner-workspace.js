@@ -53,14 +53,14 @@ async function runNativePlannerSearch(token, plan, searchQuery) {
   const fallback=()=>{if(token===nativeSearchToken){nativeSearchCache=null;render();}};
   try {
     const info=await window.brightdesk.getNativeEngineInfo();
-    if(token!==nativeSearchToken||current()?.id!==plan.id||query!==searchQuery)return;
-    if(info?.native!==true||searchQuery.length>256||/[^\\x00-\\x7F]/.test(searchQuery)){fallback();return;}
+    if(token!==nativeSearchToken||current()?.id!==plan.id||query.trim()!==searchQuery)return;
+    if(info?.native!==true||searchQuery.length>256||Array.from(searchQuery).some(character=>character.codePointAt(0)>127)){fallback();return;}
     const candidateTexts=[],candidateTaskIds=[];
     let totalBytes=0;
     for(const task of plan.tasks){
       for(const field of window.BrightdeskPlannerService.searchFields(task)){
-        if(/[^\\x00-\\x7F]/.test(field)){fallback();return;}
-        totalBytes+=Buffer.byteLength(field,'utf8');
+        if(Array.from(field).some(character=>character.codePointAt(0)>127)){fallback();return;}
+        totalBytes+=new TextEncoder().encode(field).length;
         if(candidateTexts.length>=10_000||totalBytes>8*1024*1024){fallback();return;}
         candidateTexts.push(field);
         candidateTaskIds.push(task.id);
@@ -68,7 +68,7 @@ async function runNativePlannerSearch(token, plan, searchQuery) {
     }
     if(plan.tasks.length<100||totalBytes<64*1024||candidateTexts.length<100){fallback();return;}
     const matches=await window.brightdesk.searchTextMatches(searchQuery,candidateTexts);
-    if(token!==nativeSearchToken||current()?.id!==plan.id||query!==searchQuery)return;
+    if(token!==nativeSearchToken||current()?.id!==plan.id||query.trim()!==searchQuery)return;
     nativeSearchCache={planId:plan.id,query,taskIds:[...new Set(matches.map(index=>candidateTaskIds[index]).filter(Boolean))]};
     render();
   } catch { fallback(); }
@@ -78,7 +78,7 @@ $('planner-search').addEventListener('input',e=>{
   invalidateNativeSearch();
   render();
   const plan=current(),searchQuery=query.trim();
-  if(!plan||!searchQuery||plan.tasks.length<100||searchQuery.length>256||/[^\\x00-\\x7F]/.test(searchQuery))return;
+  if(!plan||!searchQuery||plan.tasks.length<100||searchQuery.length>256||Array.from(searchQuery).some(character=>character.codePointAt(0)>127))return;
   const token=++nativeSearchToken;
   void runNativePlannerSearch(token,plan,searchQuery);
 });
