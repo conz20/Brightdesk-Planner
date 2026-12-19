@@ -93,7 +93,7 @@ function rankEmbeddings(query, candidates, limit) {
 }
 
 function searchTextMatches(query, candidates) {
-  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || !/^[\\x00-\\x7F]*$/.test(query)) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
     throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
   }
   if (!Array.isArray(candidates) || candidates.length > 10_000) {
@@ -101,7 +101,7 @@ function searchTextMatches(query, candidates) {
   }
   let totalBytes = 0;
   for (const candidate of candidates) {
-    if (typeof candidate !== 'string' || !/^[\\x00-\\x7F]*$/.test(candidate)) {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.codePointAt(0) > 127)) {
       throw new TypeError('The local task-search fields must contain ASCII text.');
     }
     totalBytes += Buffer.byteLength(candidate, 'utf8');
