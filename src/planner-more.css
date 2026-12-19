@@ -1,0 +1,65 @@
+/* Brightdesk Planner: the timeline, and the checklist, files and comments of a task */
+html.bd-planner .planner-mark { display: inline-flex; align-items: center; gap: 3px; color: var(--bd-quiet); }
+html.bd-planner .planner-task-card > small { flex-wrap: wrap; gap: 4px 10px; padding-block: 6px; }
+html.bd-planner .planner-task-card > small > span { flex: none; }
+html.bd-planner .bd-pane .planner-date { display: grid; gap: 4px; margin: 0; }
+html.bd-planner .planner-more:not([hidden]) { display: flex; flex-direction: column; gap: 7px; margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--bd-rule); }
+html.bd-planner .planner-more h3 { margin: 12px 0 2px; font-size: 13.5px; font-weight: 600; }
+html.bd-planner .planner-step { display: flex; align-items: center; gap: 6px; }
+html.bd-planner .bd-pane .planner-step input[type="text"] { flex: 1; width: auto; min-width: 0; }
+html.bd-planner .planner-step input[type="checkbox"] { flex: none; margin: 0; }
+html.bd-planner .planner-step.is-done input[type="text"] { color: var(--bd-quiet); text-decoration: line-through; }
+html.bd-planner .planner-x { display: inline-grid; flex: none; place-items: center; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; color: var(--bd-quiet); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+html.bd-planner .planner-x:hover:not(:disabled) { color: var(--bd-ink2); background: var(--bd-hover); }
+html.bd-planner .planner-x:disabled { opacity: .3; }
+html.bd-planner .planner-file { display: flex; flex: 1; align-items: center; gap: 7px; min-width: 0; height: 32px; min-height: 0; margin: 0; padding: 0 9px; color: var(--bd-ink2); background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 4px; font: inherit; font-size: 12.5px; cursor: pointer; }
+html.bd-planner .planner-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.bd-planner .planner-comment { position: relative; padding: 9px 32px 9px 11px; background: var(--bd-bar); border-radius: 6px; }
+html.bd-planner .planner-comment p { margin: 0 0 3px; color: var(--bd-ink2); font-size: 13px; overflow-wrap: anywhere; white-space: pre-line; }
+html.bd-planner .planner-comment .planner-x { position: absolute; top: 5px; right: 5px; }
+html.bd-planner .planner-more .secondary { align-self: flex-start; }
+
+html.bd-planner .planner-timeline { display: flex; flex: 1; flex-direction: column; min-height: 0; padding-bottom: 14px; }
+html.bd-planner .planner-scales { display: inline-flex; margin-left: 8px; }
+html.bd-planner .planner-scales button { margin-left: -1px; border-radius: 0; }
+html.bd-planner .planner-scales button:first-child { border-radius: 4px 0 0 4px; }
+html.bd-planner .planner-scales button:last-child { border-radius: 0 4px 4px 0; }
+html.bd-planner .planner-month-bar .planner-scales button[aria-pressed="true"] { color: #fff; background: var(--bd-fill); border-color: var(--bd-fill); }
+html.bd-planner .planner-line-scroll { display: flex; flex: 1; min-height: 0; overflow: auto; background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 5px; }
+html.bd-planner .planner-line-names { position: sticky; z-index: 4; left: 0; flex: 0 0 210px; height: max-content; min-height: 100%; background: var(--bd-field); border-right: 1px solid var(--bd-rule); }
+html.bd-planner .planner-line-corner { position: sticky; z-index: 1; top: 0; height: 52px; background: var(--bd-bar); border-bottom: 1px solid var(--bd-rule); }
+html.bd-planner .planner-line-names :is(h4, button) { display: block; box-sizing: border-box; width: 100%; height: 36px; min-height: 0; margin: 0; padding: 0 12px; overflow: hidden; color: var(--bd-ink2); background: none; border: 0; border-bottom: 1px solid var(--bd-rule); border-radius: 0; font: inherit; font-size: 13px; line-height: 35px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+html.bd-planner .planner-line-names h4 { background: var(--bd-bar); font-weight: 600; }
+html.bd-planner .planner-line-names button { padding-left: 22px; cursor: pointer; }
+html.bd-planner .planner-line-names button:hover { background: var(--bd-hover); }
+html.bd-planner .planner-line-head { position: sticky; z-index: 3; top: 0; height: 52px; background: var(--bd-bar); border-bottom: 1px solid var(--bd-rule); box-sizing: border-box; }
+html.bd-planner .planner-line-head > div { display: flex; height: 26px; }
+html.bd-planner .planner-line-head b { flex: none; box-sizing: border-box; padding: 0 8px; overflow: clip; border-left: 1px solid var(--bd-rule); font-size: 12.5px; font-weight: 600; line-height: 26px; white-space: nowrap; }
+html.bd-planner .planner-line-head em { position: sticky; left: 218px; font-style: normal; }
+html.bd-planner .planner-line-head .is-week { padding-left: 4px; text-align: left; }
+html.bd-planner .planner-line-head .is-days { position: relative; }
+html.bd-planner .planner-line-head span { position: absolute; box-sizing: border-box; color: var(--bd-quiet); font-size: 11.5px; line-height: 24px; text-align: center; }
+html.bd-planner .planner-line-head .is-today { color: var(--bd-accent2); font-weight: 700; }
+html.bd-planner .planner-line-body { position: relative; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--day) * 5), color-mix(in srgb, var(--bd-bar) 75%, transparent) calc(var(--day) * 5) var(--week)); }
+html.bd-planner .planner-line-row { position: relative; box-sizing: border-box; height: 36px; border-bottom: 1px solid var(--bd-rule); }
+html.bd-planner .planner-line-row.is-bucket { background: var(--bd-bar); }
+html.bd-planner .planner-line-today { position: absolute; z-index: 1; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--bd-accent2); pointer-events: none; }
+html.bd-planner .planner-line { position: absolute; z-index: 2; top: 6px; display: flex; align-items: center; box-sizing: border-box; height: 23px; color: var(--bd-ink2); background: color-mix(in srgb, var(--line) 24%, var(--bd-field)); border: 1px solid var(--line); border-radius: 4px; font-size: 12.5px; cursor: grab; touch-action: none; user-select: none; }
+html.bd-planner .planner-line.is-not-started { --line: var(--plan-not-started); }
+html.bd-planner .planner-line.is-in-progress { --line: var(--plan-in-progress); }
+html.bd-planner .planner-line.is-late { --line: var(--plan-late); }
+html.bd-planner .planner-line.is-completed { --line: var(--plan-completed); }
+html.bd-planner .planner-line:focus-visible { outline: 2px solid var(--bd-accent2); outline-offset: 2px; }
+html.bd-planner .planner-line > i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--line) 42%, transparent); border-radius: 3px 0 0 3px; pointer-events: none; }
+html.bd-planner .planner-line > span { position: relative; padding: 0 9px; pointer-events: none; white-space: nowrap; }
+html.bd-planner .planner-line > b { position: absolute; z-index: 1; top: 0; bottom: 0; width: 7px; cursor: ew-resize; }
+html.bd-planner .planner-line > .is-start { left: -1px; }
+html.bd-planner .planner-line > .is-end { right: -1px; }
+html.bd-planner .planner-line-rest { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; }
+html.bd-planner .planner-line-rest .planner-chip { width: auto; max-width: 220px; margin: 0; }
+
+/* The views and the font boxes do not fit on one line in a narrow window. */
+@media (max-width: 1180px) {
+  html.bd-planner .planner-heading { flex-wrap: wrap; row-gap: 8px; }
+  html.bd-planner .planner-font-setting { flex-wrap: nowrap; width: auto; }
+}

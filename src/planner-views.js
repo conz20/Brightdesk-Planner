@@ -302,6 +302,8 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
   }
 
   return {
+    stateOf,
+    addStyles,
     countProgress,
     chartData,
     monthWeeks,
