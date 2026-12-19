@@ -70,10 +70,14 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
+- Use File for New, Info, Save, Print, Share, Export and Options.
+- Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
 - Email your work as text, or save a PDF to attach. Planner opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - Open Charts to see what is not started, in progress, late and completed for the whole plan, and for each bucket, priority and person.
 - Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
+
+The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. Printing has been checked up to the point where the job is handed to the computer. It has not been tried with a real printer on Windows, macOS or Linux. On a Mac, separate page ranges are sent as separate jobs, because macOS takes one range per job.
 
 `src/frame/` holds the window shared by the Brightdesk products, and `src/planner-window.js` holds the parts that belong to Planner. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, which `scripts/prepare-speech-model.js` fetches and checks when Planner is packaged; Planner itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
 

@@ -244,6 +244,7 @@
       files: false,
       searchBox: 'planner-search',
       statusFrom: 'planner-status',
+      create: [{ caption: 'New plan', drawing: 'pages', pick: newPlan }],
       exportCaption: 'Save this plan as CSV…',
       exportFile: saveCsv,
       read: () => ui().read(),
