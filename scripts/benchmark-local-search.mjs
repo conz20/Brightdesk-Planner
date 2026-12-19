@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
-import { engineInfo, searchTextMatches } from "./rust-engine.mjs";
+import { engineInfo, searchTextMatchesPacked } from "./rust-engine.mjs";
 
 const info = engineInfo();
 if (info.native !== true) {
@@ -31,12 +31,12 @@ function median(values) {
 }
 
 const expected = javascriptSearch();
-const native = searchTextMatches(query, fields);
+const native = searchTextMatchesPacked(query, fields.join("\\0"));
 assert.deepEqual(native, expected, "Rust and JavaScript search results must match exactly.");
 
 for (let i = 0; i < 3; i += 1) {
   javascriptSearch();
-  searchTextMatches(query, fields);
+  searchTextMatchesPacked(query, fields.join("\\0"));
 }
 const jsTimes = [];
 const rustTimes = [];
@@ -46,7 +46,7 @@ for (let i = 0; i < 9; i += 1) {
   jsTimes.push(performance.now() - start);
 
   start = performance.now();
-  searchTextMatches(query, fields);
+  searchTextMatchesPacked(query, fields.join("\\0"));
   rustTimes.push(performance.now() - start);
 }
 const jsMedianMs = median(jsTimes);
