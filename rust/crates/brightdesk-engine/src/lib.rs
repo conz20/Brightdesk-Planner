@@ -194,6 +194,11 @@ pub fn search_text_matches_packed(query: String, candidates: String) -> Result<V
     }
     let mut matches = Vec::new();
     for (index, candidate) in candidates.split('\0').enumerate() {
+        if index >= MAX_SEARCH_FIELDS {
+            return Err(invalid(
+                "The packed local task-search request contains too many fields.",
+            ));
+        }
         if candidate
             .as_bytes()
             .windows(needle.len())
