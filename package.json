@@ -47,7 +47,8 @@
     "dist:app:linux": "npm run dist:linux",
     "verify:app:win": "npm run verify:desktop:win",
     "verify:app:mac": "npm run verify:desktop:mac",
-    "verify:app:linux": "npm run verify:desktop:linux"
+    "verify:app:linux": "npm run verify:desktop:linux",
+    "benchmark:local-search": "node scripts/benchmark-local-search.mjs"
   },
   "dependencies": {
     "docx": "9.16.2",
