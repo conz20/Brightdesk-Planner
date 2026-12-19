@@ -63,6 +63,7 @@ pub fn engine_info() -> EngineInfo {
             "vector-ranking".to_owned(),
             "provider-neutral".to_owned(),
             "local-task-search".to_owned(),
+            "local-task-search-packed".to_owned(),
         ],
     }
 }
