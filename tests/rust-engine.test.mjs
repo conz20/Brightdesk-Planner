@@ -84,3 +84,15 @@ test("product quality workflow builds Rust before requiring the native engine in
   assert.ok(rustWorkflowSource.includes('BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"'));
   assert.ok(rustWorkflowSource.includes("run: npm test"));
 });
+
+import { searchTextMatches as exportedSearchTextMatches } from "../scripts/rust-engine.mjs";
+const plannerPreloadSource = readFileSync(new URL("../src/preload.js", import.meta.url), "utf8");
+const plannerWorkspaceSource = readFileSync(new URL("../src/planner-workspace.js", import.meta.url), "utf8");
+test("local task search is exported and wired through the preload", () => {
+  assert.deepEqual(exportedSearchTextMatches("report", ["Prepare REPORT", "review notes"]), [0]);
+  assert.ok(plannerPreloadSource.includes("native:search-text-matches"));
+  assert.ok(plannerWorkspaceSource.includes("nativeSearchCache"));
+  assert.ok(plannerWorkspaceSource.includes("searchTextMatches(searchQuery,candidateTexts)"));
+  assert.ok(plannerWorkspaceSource.includes("plan.tasks.length<100"));
+  assert.ok(plannerWorkspaceSource.includes("totalBytes<64*1024"));
+});
