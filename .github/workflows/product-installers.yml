@@ -68,10 +68,11 @@ jobs:
   build:
     name: Build ${{ matrix.platform }} installer
     if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.actor == github.repository_owner &&
-      github.ref == 'refs/heads/main' &&
-      inputs.build_installers == true
+      (github.event_name == 'workflow_dispatch' &&
+       github.actor == github.repository_owner &&
+       github.ref == 'refs/heads/main' &&
+       inputs.build_installers == true) ||
+      github.event_name == 'pull_request'
     needs: quality
     timeout-minutes: 90
     strategy:
