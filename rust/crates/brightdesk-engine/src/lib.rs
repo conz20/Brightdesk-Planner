@@ -233,13 +233,21 @@ mod tests {
     fn searches_local_task_fields_with_bounded_case_insensitive_matching() {
         let matches = search_text_matches(
             "report".to_owned(),
-            vec!["Prepare REPORT".to_owned(), "review notes".to_owned(), "report due".to_owned()],
-        ).unwrap();
+            vec![
+                "Prepare REPORT".to_owned(),
+                "review notes".to_owned(),
+                "report due".to_owned(),
+            ],
+        )
+        .unwrap();
         assert_eq!(matches, vec![0, 2]);
         assert!(search_text_matches("é".to_owned(), vec!["report".to_owned()]).is_err());
         assert!(search_text_matches("x".repeat(257), vec![]).is_err());
         assert!(search_text_matches("x".to_owned(), vec!["é".to_owned()]).is_err());
-        assert!(search_text_matches("x".to_owned(), vec!["x".to_owned(); MAX_SEARCH_FIELDS + 1]).is_err());
+        assert!(
+            search_text_matches("x".to_owned(), vec!["x".to_owned(); MAX_SEARCH_FIELDS + 1])
+                .is_err()
+        );
     }
 
     #[test]
