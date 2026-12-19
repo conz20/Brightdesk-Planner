@@ -14,6 +14,12 @@
   let pane = null;
   let view = 'board';
   let month = '';
+  let scale = 'weeks';
+  let details = null;
+  let isCritical = false;
+  const work = window.BrightdeskPlannerWork;
+  const more = window.BrightdeskPlannerTaskMore;
+  const dialogs = window.BrightdeskPlannerDialogs;
 
   const readDate = value =>
     new Date(`${value}T12:00:00`).toLocaleDateString(undefined, {
@@ -29,17 +35,12 @@
       .map(word => word[0].toUpperCase())
       .join('');
 
-  async function newPlan() {
-    const name = await frame.ask('Name of the new plan', '', {
-      action: 'Create'
-    });
-    if (!name?.trim()) return;
-    $('planner-new-name').value = name;
-    $('planner-new-plan').requestSubmit();
-  }
+  const newPlan = () => dialogs.newPlan(plan => ui().add(plan));
+  // With a plan open: what needs one. Without one, a plan comes first.
+  const withPlan = action => () => (ui().current() ? action(ui().current()) : newPlan());
 
   async function newBucket() {
-    if (!ui().current()) return void newPlan();
+    if (!ui().current()) return newPlan();
     const name = await frame.ask('Name of the new bucket', '', {
       action: 'Add'
     });
@@ -50,7 +51,7 @@
 
   // One form adds a task, or changes the chosen one.
   function openTask(task, bucketId, dueDate) {
-    if (!ui().current()) return void newPlan();
+    if (!ui().current()) return newPlan();
     const form = $('planner-new-task');
     form.reset();
     form.dataset.taskId = task?.id || '';
@@ -62,10 +63,12 @@
       $('planner-task-bucket').value = task.bucketId;
       $('planner-task-priority').value = task.priority;
       $('planner-task-progress').value = task.progress;
+      $('planner-task-start').value = task.startDate || '';
       $('planner-task-due').value = task.dueDate || '';
       $('planner-task-assignee').value = task.assignedTo || '';
     }
     form.querySelector('[type="submit"]').textContent = task ? 'Save task' : 'Add task';
+    details.show(task?.id);
     pane.show('task', task ? 'Task details' : 'New task');
   }
 
@@ -90,6 +93,8 @@
     });
     const title = card.querySelector('b');
     title.before(check);
+    const labels = more.labels(ui().current(), task);
+    if (labels.length) card.prepend(make('div', { className: 'planner-labels' }, labels));
     card.classList.toggle('is-done', done);
     if (task.priority !== 'normal')
       card.prepend(
@@ -102,9 +107,24 @@
     meta.replaceChildren(
       make('span', {
         className: task.dueDate && !done && task.dueDate < today() ? 'is-late' : '',
-        text: task.dueDate ? readDate(task.dueDate) : 'No date'
+        text:
+          task.startDate && task.dueDate && task.startDate !== task.dueDate
+            ? `${readDate(task.startDate)} – ${readDate(task.dueDate)}`
+            : task.dueDate
+              ? readDate(task.dueDate)
+              : task.startDate
+                ? `Starts ${readDate(task.startDate)}`
+                : 'No date'
       })
     );
+    const { done: ticked, all } = window.BrightdeskPlannerService.stepCount(task);
+    for (const [drawing, text, caption] of [
+      ['check', all ? `${ticked}/${all}` : '', 'Checklist'],
+      ['attach', task.files?.length || '', 'Attachments'],
+      ['comment', task.comments?.length || '', 'Comments']
+    ])
+      if (text) meta.append(make('span', { className: 'planner-mark', title: caption }, [frame.icon(drawing, 13), String(text)]));
+    meta.append(...more.marks(ui().current(), task));
     if (task.progress === 'in-progress') meta.append(make('span', { text: 'In progress' }));
     if (task.assignedTo) {
       const face = make('span', {
@@ -133,7 +153,7 @@
         make(
           'tr',
           {},
-          ['Task', 'Bucket', 'Progress', 'Priority', 'Due', 'Assigned to'].map(text => make('th', { text }))
+          [...HEADINGS, ...moreHeadings(plan)].map(text => make('th', { text }))
         )
       ])
     ]);
@@ -143,12 +163,49 @@
       .forEach(task => {
         const row = body.insertRow();
         const bucket = plan.buckets.find(item => item.id === task.bucketId)?.name || '';
-        [task.title, bucket, PROGRESS[task.progress], task.priority, task.dueDate ? readDate(task.dueDate) : '', task.assignedTo || ''].forEach(text =>
-          row.append(make('td', { text }))
-        );
+        const steps = window.BrightdeskPlannerService.stepCount(task);
+        [
+          task.title,
+          bucket,
+          PROGRESS[task.progress],
+          task.priority,
+          task.startDate ? readDate(task.startDate) : '',
+          task.dueDate ? readDate(task.dueDate) : '',
+          steps.all ? `${steps.done} of ${steps.all}` : '',
+          task.assignedTo || ''
+        ].forEach(text => row.append(make('td', { text })));
+        moreCells(plan, task, readDate).forEach(text => row.append(make('td', { text })));
+        row.cells[0].append(...more.labels(plan, task));
         row.addEventListener('click', () => openTask(task));
       });
     return make('div', { className: 'planner-grid-wrap' }, [table]);
+  }
+
+  // Columns that are only there when the plan uses them.
+  const usesRepeat = plan => plan.tasks.some(task => task.repeat);
+  const usesWaits = plan => plan.tasks.some(task => task.waits);
+  const moreHeadings = plan => [
+    ...(usesRepeat(plan) ? ['Repeats'] : []),
+    ...(usesWaits(plan) ? ['Waits for'] : []),
+    ...(plan.sprints?.length ? ['Sprint'] : []),
+    ...(plan.fields || []).map(field => field.name)
+  ];
+  const moreCells = (plan, task, dateText) => [
+    ...(usesRepeat(plan) ? [task.repeat ? work.repeatText(task.repeat) : ''] : []),
+    ...(usesWaits(plan) ? [(task.waits || []).map(id => plan.tasks.find(other => other.id === id)?.title).join(', ')] : []),
+    ...(plan.sprints?.length ? [plan.sprints.find(sprint => sprint.id === task.sprintId)?.name || ''] : []),
+    ...(plan.fields || []).map(field => {
+      const value = task.fields?.[field.id];
+      return field.type === 'date' && value ? dateText(value) : work.fieldText(field, value);
+    })
+  ];
+  // Says why a task did not stay where it was put.
+  function changeDates(id, dates) {
+    ui().updateTask(id, dates);
+    const task = ui()
+      .current()
+      .tasks.find(item => item.id === id);
+    if (task && dates.dueDate && task.dueDate !== dates.dueDate) frame.showMessage('This task waits for another one, so it begins after it');
   }
 
   function openSchedule(plan) {
@@ -161,7 +218,7 @@
       make,
       openTask,
       newTask: date => openTask(null, undefined, date),
-      moveTask: (id, dueDate) => plan.tasks.some(task => task.id === id) && ui().updateTask(id, { dueDate }),
+      moveTask: (id, dueDate) => plan.tasks.some(task => task.id === id) && ui().change((service, now) => service.moveTask(now, id, dueDate)),
       showMonth: value => {
         month = value;
         ui().render();
@@ -169,9 +226,57 @@
     });
   }
 
+  // Drawing again keeps the place on the timeline and the bar that is in use.
+  function openTimeline(plan) {
+    const before = document.querySelector('.planner-line-scroll');
+    const place =
+      before && before.dataset.scale === scale && before.dataset.plan === plan.id ? [before.scrollLeft, before.scrollTop, before.dataset.from] : null;
+    const focused = document.activeElement?.closest('.planner-line')?.dataset.taskId;
+    const shown = new Set([...document.querySelectorAll('.planner-task-card')].map(card => card.dataset.taskId));
+    const timeline = window.BrightdeskPlannerTimeline;
+    window.BrightdeskPlannerViews.addStyles();
+    const tasks = plan.tasks.filter(task => shown.has(task.id));
+    const { from } = timeline.rangeOf(timeline.barsOf(tasks).bars, today());
+    const { box, scroll, showToday } = timeline.draw({
+      plan,
+      tasks,
+      today: today(),
+      scale,
+      make,
+      stateOf: window.BrightdeskPlannerViews.stateOf,
+      readDate,
+      openTask,
+      changeTask: changeDates,
+      slacks: isCritical ? work.slackOf(plan) : null,
+      showCritical: is => {
+        isCritical = is;
+        ui().render();
+      },
+      setScale: id => {
+        scale = id;
+        ui().render();
+      }
+    });
+    Object.assign(scroll.dataset, { scale, plan: plan.id, from });
+    return {
+      box,
+      settle() {
+        if (!place) return showToday();
+        // New days at the start push everything along, so the view moves with them.
+        const width = timeline.SCALES.find(([id]) => id === scale)[2];
+        scroll.scrollTo(place[0] + timeline.daysBetween(from, place[2]) * width, place[1]);
+        if (focused) scroll.querySelector(`[data-task-id="${CSS.escape(focused)}"].planner-line`)?.focus({ preventScroll: true });
+        return undefined;
+      }
+    };
+  }
+
   function arrange() {
     document.querySelectorAll('#planner-wrap .planner-side-item').forEach(item => item.classList.add('bd-side-item'));
-    document.querySelector(':is(.planner-grid-wrap, .planner-charts, .planner-schedule)')?.remove();
+    const planNow = ui().current();
+    if (details && !pane.isOpen('task')) details.show('');
+    const lines = view === 'timeline' && planNow ? openTimeline(planNow) : null;
+    document.querySelector(':is(.planner-grid-wrap, .planner-charts, .planner-schedule, .planner-timeline, .planner-sprints)')?.remove();
     document.querySelectorAll('[data-planner-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.plannerView === view)));
     const plan = ui().current();
     if (!plan) return;
@@ -198,7 +303,26 @@
     document.querySelector('.planner-tools').hidden = view === 'charts';
     if (view === 'grid') $('planner-board').after(openGrid(plan));
     if (view === 'charts') $('planner-board').after(window.BrightdeskPlannerViews.drawCharts(plan, today(), make));
+    if (view === 'sprints') {
+      const shown = new Set([...document.querySelectorAll('.planner-task-card')].map(card => card.dataset.taskId));
+      $('planner-board').after(
+        window.BrightdeskPlannerSprints.draw({
+          plan,
+          tasks: plan.tasks.filter(task => shown.has(task.id)),
+          today: today(),
+          frame,
+          readDate,
+          openTask,
+          ui: ui(),
+          editSprint: sprint => dialogs.editSprint(ui(), sprint)
+        })
+      );
+    }
     if (view === 'schedule') $('planner-board').after(openSchedule(plan));
+    if (lines) {
+      $('planner-board').after(lines.box);
+      lines.settle();
+    }
   }
 
   const taskRows = plan =>
@@ -207,11 +331,16 @@
       plan.buckets.find(item => item.id === task.bucketId)?.name || '',
       PROGRESS[task.progress],
       task.priority,
+      task.startDate || '',
       task.dueDate || '',
-      task.assignedTo || ''
+      (task.steps || []).map(step => `${step.done ? '[x]' : '[ ]'} ${step.text}`).join('\n'),
+      task.assignedTo || '',
+      (task.labels || []).map(id => work.labelName(plan, id)).join(', '),
+      ...moreCells(plan, task, date => date)
     ]);
-  const HEADINGS = ['Task', 'Bucket', 'Progress', 'Priority', 'Due', 'Assigned to'];
-  const saveCsv = () => ui().current() && frame.saveCsv(ui().current().title, [HEADINGS, ...taskRows(ui().current())]);
+  const HEADINGS = ['Task', 'Bucket', 'Progress', 'Priority', 'Start', 'Due', 'Checklist', 'Assigned to'];
+  const allHeadings = plan => [...HEADINGS, 'Labels', ...moreHeadings(plan)];
+  const saveCsv = () => ui().current() && frame.saveCsv(ui().current().title, [allHeadings(ui().current()), ...taskRows(ui().current())]);
 
   function start() {
     const panel = $('planner-wrap');
@@ -219,13 +348,27 @@
     panel.querySelector('.planner-sidebar').classList.add('bd-side');
     panel.querySelector('.planner-sidebar b').textContent = 'My plans';
     pane = frame.addPane(panel);
-    pane.add('task', $('planner-new-task'));
+    details = window.BrightdeskPlannerDetails.create({
+      frame,
+      ui,
+      openLabels: () => dialogs.nameLabels(ui()),
+      openFields: () => dialogs.editFields(ui()),
+      // Another task can move this one, so the boxes above follow.
+      onTask: task => {
+        if ($('planner-new-task').dataset.taskId !== task.id) return;
+        $('planner-task-start').value = task.startDate || '';
+        $('planner-task-due').value = task.dueDate || '';
+      }
+    });
+    pane.add('task', make('div', {}, [$('planner-new-task'), details.part]));
     $('planner-new-task').addEventListener('submit', () => setTimeout(() => $('planner-task-title').value || pane.hide()));
     const views = make('div', { className: 'planner-views' });
     [
       ['board', 'board', 'Board'],
       ['grid', 'table', 'Grid'],
       ['schedule', 'calendar', 'Schedule'],
+      ['timeline', 'timeline', 'Timeline'],
+      ['sprints', 'sprint', 'Sprints'],
       ['charts', 'database', 'Charts']
     ].forEach(([id, icon, caption]) => {
       const button = make('button', { type: 'button' }, [frame.icon(icon, 16), caption]);
@@ -270,7 +413,7 @@
       },
       printed: () => {
         const plan = ui().current();
-        return plan ? [make('h1', { text: plan.title }), frame.printTable(HEADINGS, taskRows(plan))] : [make('h1', { text: 'Plans' })];
+        return plan ? [make('h1', { text: plan.title }), frame.printTable(allHeadings(plan), taskRows(plan))] : [make('h1', { text: 'Plans' })];
       },
       tabs: () => window.BrightdeskProductWindow.tabs,
       currentTab: () => 'home',
@@ -286,8 +429,16 @@
     renderRibbon(toolbar) {
       bar(toolbar, 'plus', 'Add task', () => openTask()).classList.add('is-main');
       bar(toolbar, 'bucket', 'Add bucket', () => void newBucket());
-      bar(toolbar, 'board', 'New plan', () => void newPlan());
+      bar(toolbar, 'board', 'New plan', newPlan);
       bar(toolbar, 'rename', 'Rename plan', () => $('planner-rename').click());
+      bar(
+        toolbar,
+        'fields',
+        'Fields',
+        withPlan(() => dialogs.editFields(ui())),
+        { hint: 'Fields of your own for the tasks in this plan' }
+      );
+      bar(toolbar, 'template', 'Save as template', withPlan(dialogs.keepTemplate), { hint: 'Use this plan again as a template' });
       bar(toolbar, 'table', 'Export', saveCsv, {
         hint: 'Save this plan as a file that spreadsheets can open'
       });

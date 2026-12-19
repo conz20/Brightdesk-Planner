@@ -1,0 +1,389 @@
+// Ready-made plans to start from, and plans of your own that are kept as templates.
+((root, factory) => {
+  const work = typeof module === 'object' && module.exports ? require('./planner-work') : root.BrightdeskPlannerWork;
+  const api = factory(work);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.BrightdeskPlannerTemplates = api;
+})(typeof window === 'undefined' ? globalThis : window, work => {
+  'use strict';
+
+  const START = '2001-01-01';
+  const newId = () => globalThis.crypto.randomUUID();
+
+  // Each task: its name, the first day, how many days, and more. "after" names the tasks it waits for.
+  const READY = [
+    {
+      id: 'project',
+      name: 'Simple project',
+      about: 'From the first idea to handing it over',
+      labels: { blue: 'Decision', orange: 'Needs help' },
+      buckets: {
+        Start: [
+          ['Agree on the goal', 0, 2, { high: true, labels: ['blue'] }],
+          ['Choose the team', 2, 1],
+          ['Make a budget', 2, 3, { after: ['Agree on the goal'] }]
+        ],
+        Work: [
+          [
+            'Make the first version',
+            5,
+            8,
+            {
+              after: ['Make a budget'],
+              steps: ['List the parts', 'Share out the work', 'Put it together']
+            }
+          ],
+          ['Ask people to try it', 13, 4, { after: ['Make the first version'] }],
+          ['Improve it', 17, 5, { after: ['Ask people to try it'] }]
+        ],
+        Finish: [
+          ['Ready to hand over', 21, 1, { milestone: true, after: ['Improve it'] }],
+          ['Look back at what went well', 22, 1, { after: ['Ready to hand over'] }]
+        ]
+      }
+    },
+    {
+      id: 'launch',
+      name: 'Product launch',
+      about: 'Get something new ready and tell people about it',
+      labels: { purple: 'Marketing', green: 'Product', red: 'Must not slip' },
+      buckets: {
+        Product: [
+          ['Finish the product', 0, 14, { high: true, labels: ['green', 'red'] }],
+          ['Test everything', 14, 5, { after: ['Finish the product'], labels: ['green'] }]
+        ],
+        Message: [
+          ['Decide who it is for', 0, 3, { labels: ['purple'] }],
+          ['Write the web page', 3, 6, { after: ['Decide who it is for'], labels: ['purple'] }],
+          ['Take pictures', 5, 4, { labels: ['purple'] }],
+          ['Prepare the email', 9, 3, { after: ['Write the web page'], labels: ['purple'] }]
+        ],
+        Launch: [
+          [
+            'Launch day',
+            18,
+            1,
+            {
+              milestone: true,
+              high: true,
+              after: ['Test everything', 'Prepare the email']
+            }
+          ],
+          ['Answer questions', 19, 5, { after: ['Launch day'] }],
+          ['Count the results', 24, 2, { after: ['Answer questions'] }]
+        ]
+      }
+    },
+    {
+      id: 'event',
+      name: 'Event',
+      about: 'A party, a meeting or a fair',
+      labels: { orange: 'To pay', teal: 'Booked' },
+      buckets: {
+        'Before the event': [
+          ['Choose a day and a place', 0, 3, { high: true }],
+          ['Book the place', 3, 2, { after: ['Choose a day and a place'], labels: ['orange'] }],
+          ['Send the invitations', 5, 2, { after: ['Book the place'] }],
+          [
+            'Order food and drink',
+            14,
+            3,
+            {
+              labels: ['orange'],
+              steps: ['Ask about allergies', 'Count the guests', 'Place the order']
+            }
+          ]
+        ],
+        'On the day': [
+          [
+            'The event',
+            28,
+            1,
+            {
+              milestone: true,
+              after: ['Order food and drink', 'Send the invitations']
+            }
+          ],
+          ['Set up the room', 27, 1, { steps: ['Tables and chairs', 'Sound', 'Signs'] }]
+        ],
+        Afterwards: [
+          ['Clean up', 29, 1, { after: ['The event'] }],
+          ['Thank everyone', 30, 2, { after: ['The event'] }]
+        ]
+      }
+    },
+    {
+      id: 'sprints',
+      name: 'Software team',
+      about: 'A backlog and two sprints of two weeks',
+      labels: { red: 'Bug', green: 'New feature', grey: 'Upkeep' },
+      sprints: 2,
+      fields: [{ name: 'Points', type: 'number' }],
+      buckets: {
+        Ideas: [['Dark colours', null, 0, { labels: ['green'] }]],
+        Build: [
+          ['Sign-up page', null, 0, { labels: ['green'], sprint: 0, points: 5 }],
+          ['Search', null, 0, { labels: ['green'], sprint: 0, points: 8 }],
+          ['Slow start', null, 0, { labels: ['red'], high: true, sprint: 0, points: 3 }],
+          ['Settings page', null, 0, { labels: ['green'], sprint: 1, points: 5 }],
+          ['Update the libraries', null, 0, { labels: ['grey'], sprint: 1, points: 2 }]
+        ],
+        Test: [],
+        Done: []
+      }
+    },
+    {
+      id: 'welcome',
+      name: 'New team member',
+      about: 'The first month of someone new',
+      labels: { blue: 'To read', green: 'To meet' },
+      buckets: {
+        'Before day one': [
+          ['Order a computer', 0, 5, { high: true }],
+          ['Make accounts', 3, 2],
+          ['Tell the team', 4, 1]
+        ],
+        'First week': [
+          ['First day', 7, 1, { milestone: true, after: ['Order a computer', 'Make accounts'] }],
+          ['Meet everyone', 7, 5, { labels: ['green'] }],
+          ['Read the handbook', 8, 3, { labels: ['blue'] }]
+        ],
+        'First month': [
+          ['First own task', 14, 5],
+          ['Talk about how it is going', 28, 1, { labels: ['green'] }]
+        ]
+      }
+    },
+    {
+      id: 'moving',
+      name: 'Moving house',
+      about: 'Everything from boxes to new keys',
+      labels: { orange: 'To pay', red: 'Do not forget' },
+      buckets: {
+        'A month before': [
+          ['Choose a moving company', 0, 5, { labels: ['orange'] }],
+          ['Give away what you do not need', 0, 14],
+          [
+            'Change your address',
+            7,
+            7,
+            {
+              labels: ['red'],
+              steps: ['Bank', 'Work', 'Doctor', 'Electricity and internet']
+            }
+          ]
+        ],
+        'The week before': [
+          ['Pack the boxes', 21, 6, { steps: ['Books', 'Kitchen', 'Clothes'] }],
+          ['Pack a bag for the first night', 26, 1]
+        ],
+        'Moving day': [
+          [
+            'Moving day',
+            28,
+            1,
+            {
+              milestone: true,
+              after: ['Pack the boxes', 'Choose a moving company']
+            }
+          ],
+          ['Read the meters', 28, 1, { labels: ['red'] }],
+          ['Unpack', 29, 5, { after: ['Moving day'] }]
+        ]
+      }
+    },
+    {
+      id: 'week',
+      name: 'Work that comes back',
+      about: 'Tasks for every day, week and month',
+      labels: {},
+      buckets: {
+        'Every day': [['Look through messages', 0, 1, { repeat: { unit: 'weekday' } }]],
+        'Every week': [
+          ['Team meeting', 0, 1, { repeat: { unit: 'week' } }],
+          ['Plan next week', 4, 1, { repeat: { unit: 'week' } }]
+        ],
+        'Every month': [
+          ['Send invoices', 27, 1, { repeat: { unit: 'month' }, high: true }],
+          ['Check the budget', 28, 1, { repeat: { unit: 'month' } }]
+        ]
+      }
+    },
+    {
+      id: 'content',
+      name: 'Writing and posts',
+      about: 'Follow every text from idea to published',
+      labels: { pink: 'Social post', sky: 'Article', yellow: 'Newsletter' },
+      fields: [
+        {
+          name: 'Where',
+          type: 'choice',
+          options: ['Website', 'Email', 'Social media']
+        }
+      ],
+      buckets: {
+        Ideas: [['Five tips from customers', null, 0, { labels: ['sky'] }]],
+        Writing: [
+          ['Monthly newsletter', 0, 5, { labels: ['yellow'], repeat: { unit: 'month' } }],
+          ['Behind the scenes', 2, 3, { labels: ['pink'] }]
+        ],
+        'To check': [],
+        Published: []
+      }
+    }
+  ];
+
+  // A ready-made plan is written down as a plan that begins on one fixed day, just like your own templates.
+  function write({ name, labels, fields = [], sprints = 0, buckets }) {
+    const plan = {
+      title: name,
+      labelNames: labels,
+      fields: fields.map(field => ({ ...field, id: newId() })),
+      sprints: Array.from({ length: sprints }, (_, index) => ({
+        id: newId(),
+        name: `Sprint ${index + 1}`,
+        start: work.shiftDay(START, index * 14),
+        end: work.shiftDay(START, index * 14 + 13)
+      })),
+      buckets: Object.keys(buckets).map((title, order) => ({
+        id: newId(),
+        name: title,
+        order
+      })),
+      tasks: []
+    };
+    const ids = new Map();
+    Object.values(buckets).forEach((tasks, index) =>
+      tasks.forEach(([title, from, days, more = {}]) => {
+        const id = newId();
+        ids.set(title, id);
+        const dueDate = from === null ? '' : work.shiftDay(START, from + days - 1);
+        plan.tasks.push({
+          id,
+          title,
+          bucketId: plan.buckets[index].id,
+          priority: more.high ? 'high' : 'normal',
+          progress: 'not-started',
+          startDate: from === null || days === 1 ? '' : work.shiftDay(START, from),
+          dueDate,
+          description: '',
+          assignedTo: '',
+          labels: more.labels || [],
+          after: more.after || [],
+          ...(more.milestone ? { milestone: true } : {}),
+          ...(more.repeat ? { repeat: { every: 1, ...more.repeat } } : {}),
+          ...(more.sprint === undefined ? {} : { sprintId: plan.sprints[more.sprint].id }),
+          ...(more.points ? { fields: { [plan.fields[0].id]: more.points } } : {}),
+          ...(more.steps
+            ? {
+                steps: more.steps.map(text => ({
+                  id: newId(),
+                  text,
+                  done: false
+                }))
+              }
+            : {})
+        });
+      })
+    );
+    plan.tasks.forEach(task => {
+      const { after } = task;
+      delete task.after;
+      if (after.length) task.waits = after.map(title => ids.get(title));
+    });
+    return plan;
+  }
+
+  const daysIn = plan =>
+    [...plan.tasks.flatMap(task => [task.startDate, task.dueDate]), ...(plan.sprints || []).map(sprint => sprint.start)].filter(Boolean).sort();
+  const onMonday = date => work.shiftDay(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
+
+  // Makes a new plan. Dates move along with the first day, and everything gets names of its own.
+  function build(source, { title, start, now = new Date() }) {
+    const from = daysIn(source)[0];
+    // A plan made from another keeps its weekdays when it can: whole weeks are only added for repeats and sprints.
+    const by = from ? work.daysBetween(source.keepWeek ? onMonday(from) : from, start) : 0;
+    const move = date => (date ? work.shiftDay(date, by) : '');
+    const names = new Map();
+    const fresh = id => {
+      if (!names.has(id)) names.set(id, newId());
+      return names.get(id);
+    };
+    const name = String(title || '').trim();
+    if (!name) throw new Error('A plan name is required.');
+    const stamp = now.toISOString();
+    return {
+      id: newId(),
+      title: name.slice(0, 160),
+      description: source.description || '',
+      createdAt: stamp,
+      updatedAt: stamp,
+      ...(Object.keys(source.labelNames || {}).length ? { labelNames: { ...source.labelNames } } : {}),
+      ...(source.fields?.length
+        ? {
+            fields: source.fields.map(field => ({
+              ...field,
+              id: fresh(field.id)
+            }))
+          }
+        : {}),
+      ...(source.sprints?.length
+        ? {
+            sprints: source.sprints.map(sprint => ({
+              ...sprint,
+              id: fresh(sprint.id),
+              start: move(sprint.start),
+              end: move(sprint.end)
+            }))
+          }
+        : {}),
+      buckets: source.buckets.map(bucket => ({
+        ...bucket,
+        id: fresh(bucket.id)
+      })),
+      tasks: source.tasks.map(task => {
+        const { comments, files, ...rest } = task;
+        const next = {
+          ...rest,
+          id: fresh(task.id),
+          bucketId: fresh(task.bucketId),
+          progress: 'not-started',
+          startDate: move(task.startDate),
+          dueDate: move(task.dueDate),
+          labels: [...(task.labels || [])],
+          createdAt: stamp,
+          updatedAt: stamp
+        };
+        if (task.waits) next.waits = task.waits.map(fresh);
+        if (task.sprintId) next.sprintId = fresh(task.sprintId);
+        if (task.fields) next.fields = Object.fromEntries(Object.entries(task.fields).map(([id, value]) => [fresh(id), value]));
+        if (task.steps)
+          next.steps = task.steps.map(step => ({
+            ...step,
+            id: newId(),
+            done: false
+          }));
+        // The day of the month belongs to the new date.
+        if (next.repeat?.day)
+          next.repeat = {
+            ...next.repeat,
+            day: Number((next.dueDate || next.startDate).slice(8))
+          };
+        return next;
+      })
+    };
+  }
+  const ready = id => {
+    const found = READY.find(item => item.id === id);
+    if (!found) throw new Error('This template was not found.');
+    return write(found);
+  };
+  const LIST = READY.map(({ id, name, about, buckets }) => ({
+    id,
+    name,
+    about,
+    buckets: Object.values(buckets).map(tasks => tasks.length)
+  }));
+
+  return Object.freeze({ LIST, ready, build });
+});

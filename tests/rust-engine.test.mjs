@@ -95,9 +95,9 @@ test("local task search is exported and wired through the preload", () => {
   assert.deepEqual(exportedSearchTextMatches("report", ["Prepare REPORT", "review notes"]), [0]);
   assert.ok(plannerPreloadSource.includes("native:search-text-matches"));
   assert.ok(plannerWorkspaceSource.includes("nativeSearchCache"));
-  assert.ok(plannerWorkspaceSource.includes("searchTextMatchesPacked(searchQuery,packedCandidates)"));
-  assert.ok(plannerWorkspaceSource.includes("plan.tasks.length<100"));
-  assert.ok(plannerWorkspaceSource.includes("totalBytes<64*1024"));
+  assert.ok(plannerWorkspaceSource.includes("searchTextMatchesPacked(searched.trim(), texts.join('\\0'))"));
+  assert.ok(plannerWorkspaceSource.includes("plan.tasks.length < 100"));
+  assert.ok(plannerWorkspaceSource.includes("bytes < 5 * 1024 * 1024 || bytes > 8 * 1024 * 1024 || texts.length > 10_000"));
 });
 
 test("packed Rust task search preserves field indexes with a single native string argument", () => {

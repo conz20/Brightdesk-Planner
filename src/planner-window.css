@@ -47,3 +47,7 @@ html.bd-planner .planner-grid { width: 100%; border-collapse: separate; border-s
 html.bd-planner .planner-grid th { position: sticky; top: 0; height: 36px; padding: 0 13px; background: var(--bd-bar); border-bottom: 1px solid var(--bd-rule); font-size: 13px; font-weight: 600; text-align: left; }
 html.bd-planner .planner-grid td { height: 38px; padding: 0 13px; border-bottom: 1px solid var(--bd-rule); cursor: pointer; }
 html.bd-planner .planner-grid tr:hover td { background: var(--bd-tint); }
+
+/* Text size chosen for the whole document. Headings keep their proportion to it. */
+html.bd-planner [data-text-size] :is(.planner-task-card > b, .planner-grid td) { font-size: var(--text-size) !important; }
+html.bd-planner [data-text-size] .planner-task-card > :is(p, small) { font-size: calc(var(--text-size) * .9) !important; }

@@ -16,7 +16,12 @@ test('uses precomputed local Rust search matches without bypassing Planner filte
  p=planner.addBucket(p,{name:'Doing'},{id:'doing'});
  p=planner.addTask(p,{title:'Prepare report',description:'Q4 numbers',bucketId:'bucket-1',priority:'high',progress:'in-progress'},{id:'a'});
  p=planner.addTask(p,{title:'Review design',description:'UI refresh',bucketId:'doing',priority:'normal',progress:'not-started'},{id:'b'});
- assert.deepEqual(planner.searchFields(p.tasks[0]),['Prepare report','Q4 numbers','']);
+ assert.equal(planner.searchText(p,p.tasks[0]),'Prepare report Q4 numbers ');
+ // Rust receives searchText, so both searches must look through the same words.
+ for(const query of ['report','q4 numbers','design','nothing here']){
+  const matched=p.tasks.filter(t=>planner.searchText(p,t).toLowerCase().includes(query)).map(t=>t.id);
+  assert.deepEqual(planner.filterTasks(p,{query},matched).map(t=>t.id),planner.filterTasks(p,{query}).map(t=>t.id),query);
+ }
  assert.deepEqual(planner.filterTasks(p,{query:'report'},['a']).map(t=>t.id),['a']);
  assert.deepEqual(planner.filterTasks(p,{query:'report',bucketId:'doing'},['a']).map(t=>t.id),[]);
  assert.deepEqual(planner.filterTasks(p,{query:'report',priority:'high'},['a']).map(t=>t.id),['a']);

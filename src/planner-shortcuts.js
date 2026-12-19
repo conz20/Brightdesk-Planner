@@ -16,12 +16,13 @@
   const ui = () => window.BrightdeskPlannerUI;
   const idOf = () => document.activeElement?.closest('[data-task-id]')?.dataset.taskId;
   const onTask = () => Boolean(idOf());
-  const onCard = event => event.target.matches?.('[data-task-id]') === true;
+  const onCard = event => event.target.matches?.('.planner-task-card') === true;
   const task = () =>
     ui()
       .current()
       .tasks.find(item => item.id === idOf());
-  const focusTask = id => document.querySelector(`#planner-wrap [data-task-id="${CSS.escape(id)}"]`)?.focus();
+  const focusTask = id =>
+    [...document.querySelectorAll(`#planner-wrap [data-task-id="${CSS.escape(id)}"]`)].find(item => item.getClientRects().length)?.focus();
   const view = id => document.querySelector(`[data-planner-view="${id}"]`).click();
   function change(patch) {
     const { id } = task();
@@ -37,7 +38,7 @@
     if (next) change({ bucketId: next.id });
   }
   function step(by) {
-    const cards = [...document.querySelectorAll('#planner-wrap [data-task-id]')].filter(card => card.getClientRects().length);
+    const cards = [...document.querySelectorAll('#planner-wrap .planner-task-card')].filter(card => card.getClientRects().length);
     cards[cards.indexOf(document.activeElement) + by]?.focus();
   }
 
@@ -72,6 +73,7 @@
         { keys: 'Mod+Shift+N', does: 'New plan', press: 'New plan' },
         { keys: 'Mod+Shift+B', does: 'Add bucket', press: 'Add bucket' },
         { keys: 'F2', does: 'Rename this plan', press: 'Rename plan' },
+        { keys: 'Mod+Shift+F', does: 'Fields of this plan', press: 'Fields' },
         { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' }
       ]
     },
@@ -82,6 +84,8 @@
         { keys: 'Mod+2', does: 'Grid', run: () => view('grid') },
         { keys: 'Mod+3', does: 'Schedule', run: () => view('schedule') },
         { keys: 'Mod+4', does: 'Charts', run: () => view('charts') },
+        { keys: 'Mod+5', does: 'Timeline', run: () => view('timeline') },
+        { keys: 'Mod+6', does: 'Sprints', run: () => view('sprints') },
         { keys: 'Mod+F', does: 'Search this plan', run: () => document.querySelector('.bd-search').focus() },
         { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]
