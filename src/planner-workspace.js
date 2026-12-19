@@ -25,8 +25,9 @@ function render(){
  fontSelect.replaceChildren();
  const defaultFont=document.createElement('option');defaultFont.value='';defaultFont.textContent='Theme default (Inter)';fontSelect.append(defaultFont);
  plannerTypography.FONT_FAMILIES.forEach(family=>{const option=document.createElement('option');option.value=family;option.textContent=plannerTypography.fontFamilyLabel(family);fontSelect.append(option);});
- fontSelect.value=plannerTypography.getPlanFontFamily(p)||'';
- main.style.fontFamily=plannerTypography.fontFamilyStack(fontSelect.value);
+ plannerTypography.showFont(fontSelect,p.fontFamily);
+ window.BrightdeskDocumentText.paint(main,{...p,fontFamily:plannerTypography.getPlanFontFamily(p)});
+ window.BrightdeskDocumentText.showChoice($('planner-font-size'),p.fontSize);
  const bucketSelect=$('planner-task-bucket'),chosenBucket=bucketSelect.value;bucketSelect.innerHTML='';p.buckets.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.name;bucketSelect.append(o);});
  // An open task form keeps its bucket when the board is drawn again.
  if(p.buckets.some(b=>b.id===chosenBucket))bucketSelect.value=chosenBucket;
@@ -53,6 +54,7 @@ $('planner-new-task').addEventListener('submit',e=>{e.preventDefault();const p=c
 $('planner-search').addEventListener('input',e=>{query=e.target.value;render();});
 $('planner-progress-filter').addEventListener('change',e=>{progress=e.target.value;render();});
 $('planner-priority-filter').addEventListener('change',e=>{priority=e.target.value;render();});
+window.BrightdeskDocumentText.setupSizeMenu($('planner-font-size'),10,size=>{const p=current();if(p)replace({...p,fontSize:size});});
 $('planner-font-family').addEventListener('change',()=>{const p=current();if(!p)return;try{replace(plannerTypography.setPlanFontFamily(p,$('planner-font-family').value));}catch(e){$('planner-status').textContent=e.message;}});
 const updateTask=(id,change)=>{try{replace(window.BrightdeskPlannerService.updateTask(current(),id,change));}catch(e){$('planner-status').textContent=e.message;}};
 const change=action=>{try{replace(action(window.BrightdeskPlannerService,current()));return true;}catch(e){$('planner-status').textContent=e.message;return false;}};
