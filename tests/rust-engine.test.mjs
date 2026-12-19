@@ -39,7 +39,7 @@ test("JavaScript fallback matches the native engine's core contract", () => {
     tokenCount: 3
   });
   assert.deepEqual(fallback.normalizeEmbedding([3, 4]), [0.6, 0.8]);
-  assert.deepEqual(fallback.searchTextMatchesPacked("report", "Prepare REPORT\\0review notes\\0report due"), [0, 2]);
+  assert.deepEqual(fallback.searchTextMatchesPacked("report", "Prepare REPORT\0review notes\0report due"), [0, 2]);
   assert.equal(fallback.cosineSimilarity([1, 0], [2, 0]), 1);
   assert.deepEqual(
     fallback.rankEmbeddings([1, 0], [[0, 1], [1, 0], [2, 0]]).map(item => item.index),
