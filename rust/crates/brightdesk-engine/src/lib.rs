@@ -175,6 +175,35 @@ pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec
         .collect())
 }
 
+#[napi(js_name = "searchTextMatchesPacked")]
+pub fn search_text_matches_packed(query: String, candidates: String) -> Result<Vec<u32>> {
+    if query.len() > 256 || !query.is_ascii() {
+        return Err(invalid(
+            "The local task-search query must be ASCII and no longer than 256 bytes.",
+        ));
+    }
+    if candidates.len() > MAX_SOURCE_BYTES || !candidates.is_ascii() {
+        return Err(invalid(
+            "The packed local task-search text must be ASCII and no larger than 8 MiB.",
+        ));
+    }
+    let needle = query.trim().as_bytes();
+    if needle.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut matches = Vec::new();
+    for (index, candidate) in candidates.split('\0').enumerate() {
+        if candidate
+            .as_bytes()
+            .windows(needle.len())
+            .any(|window| window.eq_ignore_ascii_case(needle))
+        {
+            matches.push(index as u32);
+        }
+    }
+    Ok(matches)
+}
+
 #[napi(js_name = "chunkSource")]
 pub fn chunk_source(source: String, max_bytes: Option<u32>) -> Result<Vec<String>> {
     if source.len() > MAX_SOURCE_BYTES {
@@ -228,6 +257,20 @@ pub fn analyze_source(source: String) -> Result<SourceStats> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn packed_search_returns_the_original_field_indices_without_allocating_a_vector_of_strings() {
+        let matches = search_text_matches_packed(
+            "REPORT".to_owned(),
+            "Prepare report\0review notes\0report due".to_owned(),
+        )
+        .unwrap();
+        assert_eq!(matches, vec![0, 2]);
+        assert!(search_text_matches_packed("é".to_owned(), "report".to_owned()).is_err());
+        assert!(search_text_matches_packed("report".to_owned(), "é".to_owned()).is_err());
+        assert!(search_text_matches_packed("x".repeat(257), String::new()).is_err());
+        assert!(search_text_matches_packed("report".to_owned(), "x".repeat(MAX_SOURCE_BYTES + 1)).is_err());
+    }
 
     #[test]
     fn searches_local_task_fields_with_bounded_case_insensitive_matching() {
