@@ -270,7 +270,10 @@ mod tests {
         assert!(search_text_matches_packed("é".to_owned(), "report".to_owned()).is_err());
         assert!(search_text_matches_packed("report".to_owned(), "é".to_owned()).is_err());
         assert!(search_text_matches_packed("x".repeat(257), String::new()).is_err());
-        assert!(search_text_matches_packed("report".to_owned(), "x".repeat(MAX_SOURCE_BYTES + 1)).is_err());
+        assert!(
+            search_text_matches_packed("report".to_owned(), "x".repeat(MAX_SOURCE_BYTES + 1))
+                .is_err()
+        );
     }
 
     #[test]
