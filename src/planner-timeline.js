@@ -46,10 +46,10 @@
   }
 
   /* ---------- drawing ---------- */
-  function drawBar({ bar, range, width, make, stateOf, today, readDate, openTask, changeTask }) {
+  function drawBar({ bar, range, width, make, stateOf, today, readDate, openTask, changeTask, slack }) {
     const { task } = bar;
     const part = make('div', {
-      className: `planner-line is-${stateOf(task, today)}`,
+      className: `planner-line is-${stateOf(task, today)}${task.milestone ? ' is-milestone' : ''}${slack === 0 ? ' is-critical' : ''}`,
       tabIndex: 0
     });
     part.dataset.taskId = task.id;
@@ -58,7 +58,12 @@
     const place = (from, to) => {
       part.style.left = `${daysBetween(range.from, from) * width}px`;
       part.style.width = `${(daysBetween(from, to) + 1) * width - 2}px`;
-      part.title = `${task.title}: ${from === to ? readDate(from) : `${readDate(from)} – ${readDate(to)}`}`;
+      // A milestone is a diamond in the middle of its day.
+      if (task.milestone) {
+        part.style.left = `${(daysBetween(range.from, from) + 0.5) * width - 10}px`;
+        part.style.width = '20px';
+      }
+      part.title = `${task.title}: ${from === to ? readDate(from) : `${readDate(from)} – ${readDate(to)}`}${slack === undefined ? '' : slack ? `. It can be ${slack} ${slack === 1 ? 'day' : 'days'} late` : '. On the critical path: it cannot be late'}`;
     };
     place(bar.from, bar.to);
     const steps = task.steps || [];
@@ -74,7 +79,7 @@
       event.preventDefault();
       part.focus();
       part.setPointerCapture(event.pointerId);
-      const which = event.target.className === 'is-start' ? 'start' : event.target.className === 'is-end' ? 'end' : 'move';
+      const which = task.milestone ? 'move' : event.target.className === 'is-start' ? 'start' : event.target.className === 'is-end' ? 'end' : 'move';
       let by = 0;
       const move = now => {
         by = Math.round((now.clientX - event.clientX) / width);
@@ -104,9 +109,34 @@
       if (!by || event.ctrlKey || event.metaKey || event.altKey) return;
       event.preventDefault();
       event.stopPropagation();
-      changeTask(task.id, dragged(bar, event.shiftKey ? 'end' : 'move', by));
+      changeTask(task.id, dragged(bar, event.shiftKey && !task.milestone ? 'end' : 'move', by));
     });
     return part;
+  }
+
+  // Lines from the end of one task to the beginning of the next, round the corners.
+  function drawLinks({ plan, places, height, all, width, slacks }) {
+    const space = 'http://www.w3.org/2000/svg';
+    const picture = document.createElementNS(space, 'svg');
+    picture.setAttribute('class', 'planner-links');
+    picture.setAttribute('width', all * width);
+    picture.setAttribute('height', height);
+    picture.setAttribute('aria-hidden', 'true');
+    for (const task of plan.tasks)
+      for (const id of task.waits || []) {
+        const [from, to] = [places.get(id), places.get(task.id)];
+        if (!from || !to) continue;
+        const [x1, y1, x2, y2] = [from.end, from.y, to.start, to.y];
+        const line = x2 - x1 >= 14 ? `M${x1} ${y1}H${x2 - 8}V${y2}H${x2}` : `M${x1} ${y1}h7V${y1 + (y2 > y1 ? 18 : -18)}H${x2 - 9}V${y2}H${x2}`;
+        const part = document.createElementNS(space, 'path');
+        part.setAttribute('d', `${line}M${x2 - 5} ${y2 - 4}L${x2} ${y2}L${x2 - 5} ${y2 + 4}`);
+        const isCritical = slacks?.get(id) === 0 && slacks.get(task.id) === 0;
+        if (isCritical) part.setAttribute('class', 'is-critical');
+        // The critical path lies on top of the other lines.
+        if (isCritical) picture.append(part);
+        else picture.prepend(part);
+      }
+    return picture;
   }
 
   function heads(range, width, scale, today, make) {
@@ -141,7 +171,7 @@
     return { row, all };
   }
 
-  function draw({ plan, tasks, today, scale, make, stateOf, readDate, openTask, changeTask, setScale }) {
+  function draw({ plan, tasks, today, scale, make, stateOf, readDate, openTask, changeTask, setScale, slacks, showCritical }) {
     const width = SCALES.find(([id]) => id === scale)[2];
     const { bars, undated } = barsOf(tasks);
     const range = rangeOf(bars, today);
@@ -151,6 +181,7 @@
     const { row, all } = heads(range, width, scale, today, make);
     const names = [];
     const lines = [];
+    const places = new Map();
     for (const bucket of plan.buckets) {
       const own = bars.filter(bar => bar.task.bucketId === bucket.id).sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
       if (!own.length) continue;
@@ -164,6 +195,13 @@
         });
         name.addEventListener('click', () => openTask(bar.task));
         names.push(name);
+        const { id, milestone } = bar.task;
+        const middle = (daysBetween(range.from, bar.from) + 0.5) * width;
+        places.set(id, {
+          y: lines.length * HEIGHT + 17.5,
+          start: milestone ? middle - 12 : daysBetween(range.from, bar.from) * width,
+          end: milestone ? middle + 12 : (daysBetween(range.from, bar.to) + 1) * width - 2
+        });
         lines.push(
           make('div', { className: 'planner-line-row' }, [
             drawBar({
@@ -175,7 +213,8 @@
               today,
               readDate,
               openTask,
-              changeTask
+              changeTask,
+              slack: slacks?.get(bar.task.id)
             })
           ])
         );
@@ -187,7 +226,7 @@
     body.style.setProperty('--day', `${width}px`);
     const now = make('div', { className: 'planner-line-today' });
     now.style.left = `${(daysBetween(range.from, today) + 0.5) * width}px`;
-    body.append(now);
+    body.append(now, drawLinks({ plan, places, height: lines.length * HEIGHT, all, width, slacks }));
     const days = make('div', { className: 'planner-line-days' }, [row, body]);
     const side = make('div', { className: 'planner-line-names' }, [make('div', { className: 'planner-line-corner' }), ...names]);
     const scroll = make('div', { className: 'planner-line-scroll' }, [side, days]);
@@ -202,6 +241,14 @@
       scroll.scrollLeft = Math.max(0, daysBetween(range.from, today) * width - 220);
     };
     toToday.addEventListener('click', showToday);
+    const critical = make('button', {
+      type: 'button',
+      className: 'planner-critical',
+      text: 'Critical path',
+      title: 'Show the tasks that cannot be late without moving the end of the plan'
+    });
+    critical.setAttribute('aria-pressed', String(Boolean(slacks)));
+    critical.addEventListener('click', () => showCritical(!slacks));
     const rest = undated.map(task => {
       const chip = make('button', {
         type: 'button',
@@ -214,7 +261,7 @@
       return chip;
     });
     const box = make('div', { className: 'planner-timeline' }, [
-      make('div', { className: 'planner-month-bar' }, [toToday, make('span', { className: 'planner-scales' }, choose)]),
+      make('div', { className: 'planner-month-bar' }, [toToday, make('span', { className: 'planner-scales' }, choose), critical]),
       bars.length
         ? scroll
         : make('p', {

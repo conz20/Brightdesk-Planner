@@ -73,6 +73,7 @@
         { keys: 'Mod+Shift+N', does: 'New plan', press: 'New plan' },
         { keys: 'Mod+Shift+B', does: 'Add bucket', press: 'Add bucket' },
         { keys: 'F2', does: 'Rename this plan', press: 'Rename plan' },
+        { keys: 'Mod+Shift+F', does: 'Fields of this plan', press: 'Fields' },
         { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' }
       ]
     },
@@ -84,6 +85,7 @@
         { keys: 'Mod+3', does: 'Schedule', run: () => view('schedule') },
         { keys: 'Mod+4', does: 'Charts', run: () => view('charts') },
         { keys: 'Mod+5', does: 'Timeline', run: () => view('timeline') },
+        { keys: 'Mod+6', does: 'Sprints', run: () => view('sprints') },
         { keys: 'Mod+F', does: 'Search this plan', run: () => document.querySelector('.bd-search').focus() },
         { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]

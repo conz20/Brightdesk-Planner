@@ -5,7 +5,7 @@ window.BrightdeskPlannerDetails = (() => {
   const MOST = 25;
   const MEGABYTE = 1024 * 1024;
 
-  function create({ frame, ui }) {
+  function create({ frame, ui, openLabels, openFields, onTask }) {
     const { make, icon } = frame;
     const store = window.BrightdeskPlannerFiles;
     const part = make('div', { className: 'planner-more', hidden: true });
@@ -141,7 +141,9 @@ window.BrightdeskPlannerDetails = (() => {
     function draw() {
       const now = task();
       part.hidden = !now;
-      part.replaceChildren(...(now ? [...drawSteps(now), ...drawFiles(now), ...drawComments(now)] : []));
+      if (now) onTask(now);
+      const more = now ? window.BrightdeskPlannerTaskMore.draw({ plan: ui().current(), task: now, change, small, openLabels, openFields }) : [];
+      part.replaceChildren(...more, ...(now ? [...drawSteps(now), ...drawFiles(now), ...drawComments(now)] : []));
     }
     return {
       part,
