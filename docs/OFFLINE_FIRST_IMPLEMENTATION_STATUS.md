@@ -70,4 +70,19 @@ Commit `ed02f883469952b2bad54d4cbbf411b760675322`, Node.js 26.14.0, Rust 1.100.1
 
 Benchmark on Linux x64 (two cores): Local task search, 5.4 MB: JavaScript 2.70 ms, Rust 2.92 ms (0.93x). Same result. **Rust gives no benefit here**, and the JavaScript search has already drawn the answer when Rust runs. Changing one task in a chain of 5,000 linked tasks took 330 ms and takes 17 ms after a better method in JavaScript, so Rust is not needed there.
 
-**Not shown by these builds:** running the installer itself, upgrading, removing, and the offline and reconnection tests in section 8 of the contract.
+## Installed product evidence, 20 December 2026
+
+`node scripts/verify-installer.js <win|mac|linux> <installer folder>` installs the finished installer, makes work through the product's own window with the internet cut off, ends the program without warning, opens it again, loses and regains the connection, installs again over the top, checks the work is still there, and uninstalls. Node.js 26.14.0, Electron 45.8.0.
+
+| System | Result |
+| --- | --- |
+| Linux x64, deb and AppImage, built and run locally (Ubuntu 24.04) | Passed |
+| Windows Server 2025 x64, installer, GitHub job 156035703816, commit `ca03ae8` | Passed |
+| Linux x64, deb and AppImage, GitHub job 156035703773, commit `ca03ae8` | Passed |
+| macOS, disk image and package | Outstanding: waiting for a GitHub machine |
+
+The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
+
+A Rust module that was cut short ended the whole program on Linux. Its length is now checked before loading, and the JavaScript version takes over. Planner, Lists and Forms were opened with the module missing and made for another processor; Planner and Lists also with it cut short after the fix.
+
+**Still outstanding:** upgrading from an older version (no earlier release exists, so the same version was installed again), an internet connection that is slow or drops part-way through a font download, and import and export of files while offline.

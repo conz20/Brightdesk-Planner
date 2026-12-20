@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('node:path');
+const { assertWholeNativeFile } = require('./native-file-check');
 const { createJavaScriptFallback } = require('./rust-engine-fallback');
 
 const REQUIRED_EXPORTS = [
@@ -18,7 +19,9 @@ let nativeEngine = null;
 let nativeLoadFailure = null;
 
 try {
-  const candidate = require(path.resolve(__dirname, '..', 'native', 'brightdesk_engine.node'));
+  const file = path.resolve(__dirname, '..', 'native', 'brightdesk_engine.node');
+  assertWholeNativeFile(file);
+  const candidate = require(file);
   for (const name of REQUIRED_EXPORTS) {
     if (typeof candidate[name] !== 'function') {
       throw new Error('Missing native export: ' + name);
