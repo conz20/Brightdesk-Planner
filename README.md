@@ -100,6 +100,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Sprints**: a backlog and sprints beside each other, with the days left and what is done. Unfinished tasks can go to the next sprint in one click.
 - **Fields of your own**: text, number, date, choice, or yes and no. They are in the details of every task, in Grid and in the CSV file.
 - **Ready-made plans**: eight templates to start from, on the day you choose. Any plan can be kept as a template of your own.
+- **Templates with real pictures**: 8 ready-made plans (a simple project, a product launch, an event, a software team, a new team member, moving house, work that comes back, and writing and posts) on the Home and New pages. Search or choose a group, look at a large picture, then press Create. The pictures are taken from Brightdesk Planner itself, in light and dark, so they show what opens. They come with the product and work offline.
 - **Subtasks**: tasks inside tasks, up to ten deep. Dates, progress and hours of the large task come from its subtasks. Grid folds them, and the timeline draws a bracket over them.
 - **Effort and workload**: give tasks their hours, and People shows for each person and week how much work there is and how much fits. Too much is marked.
 - **People** (Ctrl+7): the tasks of each person beside each other. Drag a task to give it to somebody else. People who share a task are written with a comma between them.
