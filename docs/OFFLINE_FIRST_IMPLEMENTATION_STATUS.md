@@ -76,12 +76,15 @@ Benchmark on Linux x64 (two cores): Local task search, 5.4 MB: JavaScript 2.70 m
 
 | System | Result |
 | --- | --- |
-| Windows Server 2025 x64, installer, commit `80ad7dd`, GitHub job 156049291122 | Passed |
-| Linux x64, deb and AppImage, commit `80ad7dd`, GitHub job 156049291141 | Passed |
-| macOS arm64, disk image and package, commit `80ad7dd`, GitHub job 156049291103 | Passed |
+| Windows Server 2025 x64, installer, commit `d5d66d0`, [GitHub job 156116851282](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156116851282) | Passed |
+| Linux x64, deb and AppImage, commit `d5d66d0`, [GitHub job 156116851267](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156116851267) | Passed |
+| macOS arm64, disk image and package, commit `d5d66d0`, [GitHub job 156116851265](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156116851265) | Passed |
+| Later merges of `main`, on Linux x64 from the source | Full test suite, required Rust and offline use passed; the installers are built and tested again in the pull request |
 
 The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
 
 A Rust module that was cut short ended the whole program on Linux. Its length is now checked before loading, and the JavaScript version takes over. Planner, Lists and Forms were opened with the module missing and made for another processor; Planner and Lists also with it cut short after the fix.
 
 **Still outstanding:** upgrading from an older version (no earlier release exists, so the same version was installed again), Intel Macs, and importing and exporting files through the installed window while offline. With every network connection removed from the test computer, the full test suite passes, including a font download that drops halfway.
+
+Linked tasks, measured on Linux x64 after `main` added subtasks: changing the first of 2,000 tasks in one chain took 141 seconds and now takes 0.02 seconds. 3,000 made-up plans with subtasks, milestones and working days give the same answers as before. This gain comes from JavaScript, not Rust.
