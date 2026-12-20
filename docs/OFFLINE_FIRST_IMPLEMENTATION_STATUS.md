@@ -57,3 +57,17 @@ Required outcome:
 Record repository, full commit SHA, build/version, OS/version/architecture, network isolation method, procedure, result, synthetic workload benchmark and CI/report links. Never include private plans or project contents in logs.
 
 An existing Rust crate or passing Cargo tests does not prove that Planner uses Rust in an actual local workflow.
+
+## Packaged Rust evidence, 20 December 2026
+
+Commit `ed02f883469952b2bad54d4cbbf411b760675322`, Node.js 26.14.0, Rust 1.100.1, Electron 45.8.0, GitHub-hosted runners.
+
+| Build | Result | Rust inside the packaged program |
+| --- | --- | --- |
+| [Build mac installer](https://github.com/conz20/Brightdesk-Planner/actions/runs/50561912110/job/156014613487) | success | Loaded and gave the right answer (darwin arm64) |
+| [Build linux installer](https://github.com/conz20/Brightdesk-Planner/actions/runs/50561912110/job/156014613467) | success | Loaded and gave the right answer (linux x64) |
+| [Build win installer](https://github.com/conz20/Brightdesk-Planner/actions/runs/50561912110/job/156014613429) | success | Loaded and gave the right answer (win32 x64) |
+
+Benchmark on Linux x64 (two cores): Local task search, 5.4 MB: JavaScript 2.70 ms, Rust 2.92 ms (0.93x). Same result. **Rust gives no benefit here**, and the JavaScript search has already drawn the answer when Rust runs. Changing one task in a chain of 5,000 linked tasks took 330 ms and takes 17 ms after a better method in JavaScript, so Rust is not needed there.
+
+**Not shown by these builds:** running the installer itself, upgrading, removing, and the offline and reconnection tests in section 8 of the contract.
