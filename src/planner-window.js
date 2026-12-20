@@ -531,6 +531,14 @@
       searchBox: 'planner-search',
       statusFrom: 'planner-status',
       create: [{ caption: 'New plan', drawing: 'pages', pick: newPlan }],
+      templates: {
+        items: window.BrightdeskPlannerTemplates.items,
+        open: id => ui().add(dialogs.readyPlan(id)),
+        note: 'The picture shows what opens. The first day is today, and you can change everything.',
+        shape: '16 / 9',
+        width: 250,
+        first: 4
+      },
       exportCaption: 'Save this plan as CSV…',
       exportFile: saveCsv,
       read: () => ui().read(),
