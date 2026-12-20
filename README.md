@@ -235,6 +235,14 @@ The Files page of the Brightdesk Suite lists what was worked on last. For that, 
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
 
+## Local voice conversion
+
+Brightdesk Planner opens the shared Brightdesk Voice conversion manager from its own Electron shell. The manager imports compatible local VFRM model packages, records the user's licence and source-voice permission confirmations on this device, selects input/output devices, and starts or stops the native local conversion session. Dictation remains a separate speech-to-text feature.
+
+The installer builds the pinned local RVC CPU host and matching oneDNN THREADPOOL runtime and packages them as native resources. No model weights or voice samples are bundled. Imported model assets have their own licences and consent requirements.
+
+**Rollout status:** this integration is on a draft feature branch and is not in a released installer. Exact native build, local-model test and Windows/macOS/Linux installer checks must pass before release. The shared engine is tracked in [Brightdesk Voice PR #68](https://github.com/conz20/Brightdesk-Voice/pull/68).
+
 ## Customer-controlled updates
 
 Planner can check for official Brightdesk updates when an internet connection is available. A detected update is **not** downloaded or installed automatically. Choose **Download update** to start the download, then choose **Restart to install** when you are ready. Update checks and downloads are optional and do not gate normal local work in Planner.
