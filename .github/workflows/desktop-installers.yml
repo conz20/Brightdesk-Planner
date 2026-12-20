@@ -110,6 +110,11 @@ jobs:
         run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Install Linux audio build headers
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends pkg-config libasound2-dev
       - name: Build the product installer
         run: npm run dist:desktop:${{ matrix.platform }}
       - name: Verify the product installer
