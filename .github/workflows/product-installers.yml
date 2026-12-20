@@ -104,6 +104,11 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify the pinned Node.js runtime
         run: npm run check:node
+      - name: Install Linux audio build headers
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends pkg-config libasound2-dev
       - name: Build Planner installer
         run: npm run dist:desktop:${{ matrix.platform }}
       - name: Verify Planner installer
