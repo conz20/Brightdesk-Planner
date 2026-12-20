@@ -1,4 +1,4 @@
-// Labels, repeats, milestones, own fields, tasks that wait for others, and sprints. Only the rules: nothing is drawn here.
+// Labels, repeats, milestones, own fields, working days, subtasks, tasks that wait for others, and sprints. Only the rules: nothing is drawn here.
 ((root, factory) => {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -25,6 +25,141 @@
       .slice(0, 60);
     if (!name) throw new Error(`Give the ${what} a name.`);
     return name;
+  }
+
+  /* ---------- working days ---------- */
+  // Without a calendar of its own, every day counts in a plan.
+  const MOST_DAYS = 3660;
+  const weekday = date => new Date(at(date)).getUTCDay();
+  function isHoliday({ start, end: last, isYearly }, date) {
+    if (!isYearly) return date >= start && date <= last;
+    const [from, to, day] = [start, last, date].map(value => value.slice(5));
+    return from <= to ? day >= from && day <= to : day >= from || day <= to;
+  }
+  const holidayOn = (plan, date) => plan.calendar?.holidays.find(holiday => isHoliday(holiday, date));
+  const isWorkday = (plan, date) => !plan.calendar || (plan.calendar.days.includes(weekday(date)) && !holidayOn(plan, date));
+  function nearWorkday(plan, date, by = 1) {
+    let day = date;
+    for (let turn = 0; turn < MOST_DAYS && !isWorkday(plan, day); turn += 1) day = shiftDay(day, by);
+    return day;
+  }
+  function addWorkdays(plan, date, count) {
+    const by = count < 0 ? -1 : 1;
+    let day = nearWorkday(plan, date, by);
+    for (let turn = 0; turn < Math.abs(count); turn += 1) day = nearWorkday(plan, shiftDay(day, by), by);
+    return day;
+  }
+  function workdays(plan, from, to) {
+    if (from > to) return 0;
+    if (!plan.calendar) return daysBetween(from, to) + 1;
+    let count = 0;
+    for (let day = from; day <= to; day = shiftDay(day, 1)) if (isWorkday(plan, day)) count += 1;
+    return count;
+  }
+  function setCalendar(plan, { days, holidays = [] }) {
+    const kept = [...new Set(days.map(Number))].filter(day => day >= 0 && day <= 6).sort();
+    if (!kept.length) throw new Error('Choose at least one working day.');
+    const free = holidays.map(({ name, start, end: last, isYearly }) => {
+      if (!isDay(start) || !isDay(last || start)) throw new Error('A holiday needs a date.');
+      if (last && last < start) throw new Error('A holiday cannot end before it begins.');
+      return { name: nameOf(name, 'holiday'), start, end: last || start, ...(isYearly ? { isYearly: true } : {}) };
+    });
+    const { calendar, ...next } = copy(plan);
+    if (kept.length === 7 && !free.length) return next;
+    return { ...next, calendar: { days: kept, holidays: free.sort((one, two) => one.start.localeCompare(two.start)) } };
+  }
+
+  /* ---------- how tasks belong together ---------- */
+  // Everything that links tasks, found in one pass, so a long plan is not searched again for every task.
+  function linksOf(plan) {
+    const byId = new Map();
+    const children = new Map();
+    const after = new Map();
+    const add = (map, id, task) => (map.has(id) ? map.get(id).push(task) : map.set(id, [task]));
+    for (const task of plan.tasks) {
+      if (!byId.has(task.id)) byId.set(task.id, task);
+      if (task.parent !== undefined) add(children, task.parent, task);
+      for (const id of new Set(task.waits || [])) add(after, id, task);
+    }
+    const links = {
+      byId,
+      children: id => children.get(id) || [],
+      after: id => after.get(id) || [],
+      above(task) {
+        const found = [];
+        for (let next = byId.get(task.parent); next; next = byId.get(next.parent)) found.push(next);
+        return found;
+      },
+      leaves(task) {
+        const inside = [];
+        const walk = id => links.children(id).forEach(other => (children.has(other.id) ? walk(other.id) : inside.push(other)));
+        walk(task.id);
+        return inside.length ? inside : [task];
+      }
+    };
+    // The deepest parents come first, because the ones above them are made from them.
+    links.parents = plan.tasks
+      .filter(task => children.has(task.id))
+      .map(task => [task, links.above(task).length])
+      .sort(([, one], [, two]) => two - one)
+      .map(([task]) => task);
+    return links;
+  }
+
+  /* ---------- subtasks ---------- */
+  const isDoneTask = task => task.progress === 'completed';
+  const childrenOf = (plan, id) => plan.tasks.filter(task => task.parent === id);
+  const isParent = (plan, id) => plan.tasks.some(task => task.parent === id);
+  const insideOf = (plan, id) => childrenOf(plan, id).flatMap(task => [task, ...insideOf(plan, task.id)]);
+  // The tasks that are really done one by one: the subtasks at the very bottom, or the task itself.
+  const leavesOf = (plan, task) => {
+    const inside = insideOf(plan, task.id).filter(other => !isParent(plan, other.id));
+    return inside.length ? inside : [task];
+  };
+  function above(plan, task) {
+    const found = plan.tasks.find(other => other.id === task.parent);
+    return found ? [found, ...above(plan, found)] : [];
+  }
+  function cleanParent(parent, plan, id) {
+    const found = plan.tasks.find(task => task.id === parent);
+    if (!found) return undefined;
+    if (parent === id || above(plan, found).some(task => task.id === id)) throw new Error('A task cannot be inside itself.');
+    if (above(plan, found).length >= 9) throw new Error('Subtasks go at most ten deep.');
+    return parent;
+  }
+  // Every task with its subtasks right under it, and how deep it is.
+  function outline(plan, tasks = plan.tasks) {
+    const shown = new Set(tasks.map(task => task.id));
+    const top = task => !above(plan, task).some(other => shown.has(other.id));
+    const walk = (task, depth) => [
+      { task, depth, hasInside: isParent(plan, task.id) },
+      ...tasks.filter(other => other !== task && above(plan, other).find(item => shown.has(item.id))?.id === task.id).flatMap(other => walk(other, depth + 1))
+    ];
+    return tasks.filter(top).flatMap(task => walk(task, 0));
+  }
+  // Dates, progress and hours of a task come from its subtasks. Gives the tasks that got another last day.
+  function rollUp(plan, links = linksOf(plan), parents = links.parents) {
+    const moved = [];
+    for (const task of parents) {
+      const inside = links.children(task.id);
+      const last = end(task);
+      const dated = inside.filter(end);
+      if (dated.length) {
+        task.startDate = dated.map(begin).sort()[0];
+        task.dueDate = dated.map(end).sort().at(-1);
+      }
+      task.progress = inside.every(isDoneTask) ? 'completed' : inside.every(other => other.progress === 'not-started') ? 'not-started' : 'in-progress';
+      const hours = inside.reduce((sum, other) => sum + (other.effort || 0), 0);
+      if (hours) task.effort = hours;
+      if (end(task) !== last) moved.push(task.id);
+    }
+    return moved;
+  }
+  function cleanEffort(value) {
+    if (value === undefined || value === null || String(value).trim() === '') return undefined;
+    const hours = Number(value);
+    if (!Number.isFinite(hours) || hours < 0 || hours > 100000) throw new Error('Write the effort in hours, such as 4 or 2.5.');
+    return hours || undefined;
   }
 
   /* ---------- labels ---------- */
@@ -80,11 +215,12 @@
       ...(unit === 'month' || unit === 'year' ? { day } : {})
     };
   }
-  function nextDate(date, { unit, every = 1, day }) {
+  function nextDate(date, { unit, every = 1, day }, plan = {}) {
     if (unit === 'day') return shiftDay(date, every);
     if (unit === 'week') return shiftDay(date, every * 7);
     if (unit === 'weekday') {
       let next = shiftDay(date, 1);
+      if (plan.calendar) return nearWorkday(plan, next);
       while ([0, 6].includes(new Date(at(next)).getUTCDay())) next = shiftDay(next, 1);
       return next;
     }
@@ -94,11 +230,11 @@
     return textOf(Date.UTC(year, to, Math.min(day || number, last)));
   }
   // The next one of a finished task: the first date after it that is not already over.
-  function nextTask(task, today) {
-    let due = nextDate(end(task), task.repeat);
-    while (due < today) due = nextDate(due, task.repeat);
+  function nextTask(task, today, plan) {
+    let due = nextDate(end(task), task.repeat, plan);
+    while (due < today) due = nextDate(due, task.repeat, plan);
     const by = daysBetween(end(task), due);
-    const { comments, waits, ...rest } = task;
+    const { comments, waits, history, doneAt, ...rest } = task;
     return {
       ...rest,
       id: newId(),
@@ -175,30 +311,60 @@
 
   /* ---------- tasks that wait for other tasks ---------- */
   const followers = (plan, id) => plan.tasks.filter(task => task.waits?.includes(id));
-  // Who waits for each task, found in one pass, so long plans are not searched again for every task.
-  function followersOf(plan) {
-    const after = new Map();
-    for (const task of plan.tasks) {
-      for (const id of new Set(task.waits || [])) {
-        if (after.has(id)) after.get(id).push(task);
-        else after.set(id, [task]);
-      }
+  // What follows when the beginning or the end of a task moves. A task with subtasks begins with all of them and ends
+  // with the last one.
+  function movesOf(links, id, side) {
+    if (side === 'begin') {
+      const inside = links.children(id);
+      return inside.length ? inside.map(task => [task.id, 'begin']) : [[id, 'end']];
     }
-    return id => after.get(id) || [];
+    const parent = links.byId.get(id)?.parent;
+    return [...links.after(id).map(task => [task.id, 'begin']), ...(parent ? [[parent, 'end']] : [])];
   }
-  function leadsTo(plan, from, to, after = followersOf(plan)) {
-    const seen = new Set([from]);
-    // The set grows while it is read, which visits every task that follows, however long the chain is.
-    for (const id of seen) {
-      if (id === to) return true;
-      for (const task of after(id)) seen.add(task.id);
+  // Whether moving the beginning of one task can move the end of another.
+  function leadsTo(plan, from, to, links = linksOf(plan)) {
+    if (from === to) return true;
+    const seen = new Set();
+    const waiting = [[from, 'begin']];
+    while (waiting.length) {
+      const [id, side] = waiting.pop();
+      const key = `${side} ${id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (side === 'end' && id === to) return true;
+      waiting.push(...movesOf(links, id, side));
+    }
+    return false;
+  }
+  // Whether any task would wait for itself. Every place is visited once, however many tasks wait.
+  function hasLoop(plan) {
+    const links = linksOf(plan);
+    const done = new Map();
+    for (const task of plan.tasks) {
+      const path = [];
+      const enter = (id, side) => {
+        const key = `${side} ${id}`;
+        if (done.has(key)) return done.get(key) === false;
+        done.set(key, false);
+        path.push({ key, next: movesOf(links, id, side) });
+        return false;
+      };
+      enter(task.id, 'begin');
+      while (path.length) {
+        const here = path.at(-1);
+        const step = here.next.pop();
+        if (!step) {
+          done.set(here.key, true);
+          path.pop();
+        } else if (enter(...step)) return true;
+      }
     }
     return false;
   }
   function cleanWaits(waits, plan, id) {
     const known = [...new Set(waits || [])].filter(other => plan.tasks.some(task => task.id === other));
-    const after = known.length ? followersOf(plan) : null;
-    if (known.some(other => leadsTo(plan, id, other, after))) throw new Error('These tasks would wait for each other.');
+    const links = known.length ? linksOf(plan) : null;
+    if (known.some(other => leadsTo(plan, id, other, links))) throw new Error('These tasks would wait for each other.');
     return known.length ? known : undefined;
   }
   // The day after the task before it. A milestone takes no time, so it can be on the last day of that task.
@@ -207,59 +373,89 @@
   const waitsFor = (plan, task) => plan.tasks.filter(other => task.waits?.includes(other.id) && isOpen(other));
   // Tasks that would begin too early move along and keep their length. Nothing is ever moved forward by itself.
   function settle(plan, ids) {
-    const waiting = [...ids];
-    const byId = new Map(plan.tasks.map(task => [task.id, task]));
-    const afterTask = followersOf(plan);
-    for (let at = 0; at < waiting.length; at += 1) {
-      const before = byId.get(waiting[at]);
+    const links = linksOf(plan);
+    const place = new Map(links.parents.map((task, index) => [task, index]));
+    const waiting = [...ids, ...rollUp(plan, links)];
+    const openOf = task => links.leaves(task).filter(other => isOpen(other) && begin(other));
+    for (let turn = 0; turn < waiting.length; turn += 1) {
+      const before = links.byId.get(waiting[turn]);
       if (!before || !end(before)) continue;
-      for (const after of afterTask(before.id)) {
-        if (!isOpen(after) || !begin(after)) continue;
+      for (const after of links.after(before.id)) {
+        const moving = openOf(after);
+        if (!moving.length) continue;
+        const now = moving.map(begin).sort()[0];
         const first = shiftDay(end(before), gap(before, after));
-        if (begin(after) >= first) continue;
-        const by = daysBetween(begin(after), first);
-        if (after.startDate) after.startDate = shiftDay(after.startDate, by);
-        if (after.dueDate) after.dueDate = shiftDay(after.dueDate, by);
-        waiting.push(after.id);
+        if (now >= first) continue;
+        const by = daysBetween(now, first);
+        for (const task of moving) {
+          // It begins on a working day and takes as many of them as before.
+          const length = Math.max(1, workdays(plan, begin(task), end(task)));
+          const day = shiftDay(begin(task), by);
+          const start = task.milestone ? day : nearWorkday(plan, day);
+          const last = task.milestone ? day : addWorkdays(plan, start, length - 1);
+          if (task.startDate) task.startDate = start;
+          if (task.dueDate) task.dueDate = last;
+          waiting.push(task.id);
+        }
+        // Only what is above the moved tasks can have changed.
+        const changed = [...new Set(moving.flatMap(links.above))].sort((one, two) => place.get(one) - place.get(two));
+        waiting.push(after.id, ...rollUp(plan, links, changed));
       }
     }
     return plan;
   }
   // How many days each unfinished task can be late before the whole plan ends later. None: it is on the critical path.
   function slackOf(plan) {
-    const tasks = plan.tasks.filter(task => isOpen(task) && end(task));
-    const last = tasks.reduce((late, task) => (end(task) > late ? end(task) : late), '');
+    const links = linksOf(plan);
+    const parents = new Set(links.parents);
+    const tasks = plan.tasks.filter(task => isOpen(task) && end(task) && !parents.has(task));
     const counted = new Set(tasks);
-    const after = followersOf(plan);
-    const next = new Map(tasks.map(task => [task.id, after(task.id).filter(other => counted.has(other))]));
-    const known = new Map();
-    const open = new Set();
+    const last = tasks.reduce((late, task) => (end(task) > late ? end(task) : late), '');
+    const rooms = new Map();
+    const followed = new Map();
+    const nextOf = task => {
+      if (!followed.has(task)) {
+        const groups = [task, ...links.above(task)]
+          .flatMap(item => links.after(item.id))
+          .map(after => ({ after, inside: links.leaves(after).filter(other => counted.has(other)) }));
+        followed.set(
+          task,
+          groups.filter(({ inside }) => inside.length)
+        );
+      }
+      return followed.get(task);
+    };
+    function roomOf(task) {
+      const limits = nextOf(task).map(({ after, inside }) => {
+        // All subtasks move together, so the one with the least room decides. In a damaged plan that goes in a circle there is none.
+        const least = inside.reduce((room, other) => Math.min(room, rooms.get(other.id) ?? 0), Infinity);
+        const first = addWorkdays(plan, inside.map(begin).sort()[0], least);
+        return nearWorkday(plan, gap(task, after) ? addWorkdays(plan, shiftDay(first, -1), -0) : first, -1);
+      });
+      const day = [last, ...limits].sort()[0];
+      return day > end(task) ? workdays(plan, shiftDay(end(task), 1), day) : 0;
+    }
+    // The tasks that follow are worked out first. A list instead of calls inside calls, so a long chain fits.
+    const begun = new Set();
     for (const task of tasks) {
       const path = [task];
       while (path.length) {
-        const now = path[path.length - 1];
-        if (known.has(now.id)) {
+        const here = path.at(-1);
+        const open = begun.has(here) ? [] : nextOf(here).flatMap(({ inside }) => inside.filter(other => !begun.has(other)));
+        begun.add(here);
+        if (open.length) path.push(...open);
+        else {
           path.pop();
-          continue;
+          if (!rooms.has(here.id)) rooms.set(here.id, roomOf(here));
         }
-        // Everything after a task comes first. A damaged plan that goes in a circle is not followed twice.
-        const missing = open.has(now.id) ? [] : next.get(now.id).filter(other => !known.has(other.id) && !open.has(other.id));
-        open.add(now.id);
-        if (missing.length) {
-          path.push(...missing);
-          continue;
-        }
-        let day = last;
-        for (const other of next.get(now.id)) {
-          if (!known.has(other.id)) continue;
-          const limit = shiftDay(known.get(other.id), -daysBetween(begin(other), end(other)) - gap(now, other));
-          if (limit < day) day = limit;
-        }
-        known.set(now.id, day);
-        path.pop();
       }
     }
-    return new Map(tasks.map(task => [task.id, Math.max(0, daysBetween(end(task), known.get(task.id)))]));
+    const inOrderOfPlan = new Map(tasks.map(task => [task.id, rooms.get(task.id)]));
+    for (const task of plan.tasks) {
+      if (inOrderOfPlan.has(task.id) || !isOpen(task) || !end(task)) continue;
+      inOrderOfPlan.set(task.id, Math.min(...links.leaves(task).map(other => inOrderOfPlan.get(other.id) ?? Infinity)));
+    }
+    return inOrderOfPlan;
   }
 
   /* ---------- sprints ---------- */
@@ -319,7 +515,7 @@
     if (value === undefined || value === '') delete task[name];
     else task[name] = value;
   }
-  const KEYS = ['milestone', 'repeat', 'fields', 'waits', 'sprintId'];
+  const KEYS = ['milestone', 'repeat', 'fields', 'waits', 'sprintId', 'effort', 'parent', 'goals'];
   const pick = patch => Object.fromEntries(KEYS.filter(key => Object.hasOwn(patch, key)).map(key => [key, patch[key]]));
   function tidy(task, plan) {
     put(task, 'milestone', task.milestone === true ? true : undefined);
@@ -329,6 +525,11 @@
       task.startDate = '';
     }
     put(task, 'repeat', cleanRepeat(task.repeat, task));
+    if (task.repeat && isParent(plan, task.id)) throw new Error('A task with subtasks cannot repeat. Let its subtasks repeat instead.');
+    put(task, 'effort', cleanEffort(task.effort));
+    put(task, 'parent', cleanParent(task.parent, plan, task.id));
+    const goals = (task.goals || []).filter(id => plan.goals?.some(goal => goal.id === id));
+    put(task, 'goals', goals.length ? goals : undefined);
     put(task, 'fields', cleanValues(task.fields, plan.fields));
     put(task, 'waits', cleanWaits(task.waits, plan, task.id));
     put(task, 'sprintId', plan.sprints?.some(sprint => sprint.id === task.sprintId) ? task.sprintId : undefined);
@@ -338,11 +539,12 @@
   function afterChange(plan, before, task, today) {
     if (task.repeat && end(before) !== end(task) && task.repeat.day) task.repeat = { ...task.repeat, day: Number(end(task).slice(8)) };
     if (task.repeat && isOpen(before) && !isOpen(task)) {
-      const next = nextTask(task, today);
+      const next = nextTask(task, today, plan);
       delete task.repeat;
       plan.tasks.push(next);
     }
-    return settle(plan, [...(task.waits || []), task.id]);
+    if (hasLoop(plan)) throw new Error('These tasks would wait for each other.');
+    return settle(plan, [...(task.waits || []), ...above(plan, task).flatMap(item => item.waits || []), task.id]);
   }
 
   return Object.freeze({
@@ -369,8 +571,20 @@
     carryOver,
     shiftDay,
     daysBetween,
+    isDay,
     begin,
     end,
+    isWorkday,
+    holidayOn,
+    workdays,
+    setCalendar,
+    childrenOf,
+    isParent,
+    leavesOf,
+    insideOf,
+    above,
+    outline,
+    rollUp,
     pick,
     tidy,
     afterChange

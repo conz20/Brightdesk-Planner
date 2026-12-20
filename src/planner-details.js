@@ -5,7 +5,7 @@ window.BrightdeskPlannerDetails = (() => {
   const MOST = 25;
   const MEGABYTE = 1024 * 1024;
 
-  function create({ frame, ui, openLabels, openFields, onTask }) {
+  function create({ frame, ui, openLabels, openFields, onTask, openTask }) {
     const { make, icon } = frame;
     const store = window.BrightdeskPlannerFiles;
     const part = make('div', { className: 'planner-more', hidden: true });
@@ -143,7 +143,15 @@ window.BrightdeskPlannerDetails = (() => {
       part.hidden = !now;
       if (now) onTask(now);
       const more = now ? window.BrightdeskPlannerTaskMore.draw({ plan: ui().current(), task: now, change, small, openLabels, openFields }) : [];
-      part.replaceChildren(...more, ...(now ? [...drawSteps(now), ...drawFiles(now), ...drawComments(now)] : []));
+      const parts = window.BrightdeskPlannerParts;
+      const isOpen = part.querySelector('.planner-history')?.open;
+      const context = { plan: ui().current(), task: now, change, openTask };
+      part.replaceChildren(
+        ...(now ? parts.structure(context) : []),
+        ...more,
+        ...(now ? [...drawSteps(now), ...drawFiles(now), ...drawComments(now), ...parts.history(context)] : [])
+      );
+      if (isOpen && now) part.querySelector('.planner-history').open = true;
     }
     return {
       part,

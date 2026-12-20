@@ -36,25 +36,19 @@ function slack(plan) {
   const end = (task) => task.dueDate || task.startDate;
   const begin = (task) => task.startDate || task.dueDate;
   const last = open.map(end).sort().at(-1);
-  const latest = (task) =>
-    [
+  // A task that is late already has no room, and never less than none.
+  const room = (task) => {
+    const latest = [
       last,
       ...after(plan, task.id)
         .filter((next) => open.includes(next))
         .map((next) =>
-          work.shiftDay(
-            latest(next),
-            -work.daysBetween(begin(next), end(next)) -
-              (next.milestone ? 0 : 1),
-          ),
+          work.shiftDay(begin(next), room(next) - (next.milestone ? 0 : 1)),
         ),
     ].sort()[0];
-  return new Map(
-    open.map((task) => [
-      task.id,
-      Math.max(0, work.daysBetween(end(task), latest(task))),
-    ]),
-  );
+    return Math.max(0, work.daysBetween(end(task), latest));
+  };
+  return new Map(open.map((task) => [task.id, room(task)]));
 }
 
 // Repeatable made-up numbers, so a failure can be looked at again.
@@ -126,6 +120,39 @@ test("a chain of 20,000 linked tasks can be changed, checked and measured", () =
   );
   assert.throws(
     () => planner.updateTask(plan, "t0", { waits: [`t${count - 1}`] }),
+    /wait for each other/,
+  );
+});
+
+test("a chain of 20,000 linked subtasks moves as fast and ends on the same day", () => {
+  const count = 20_000;
+  const each = 10;
+  const tasks = [];
+  for (let i = 0; i < count; i += 1) {
+    if (i % each === 0)
+      tasks.push({ id: `g${i / each}`, startDate: day(i), dueDate: day(i) });
+    tasks.push({
+      id: `t${i}`,
+      startDate: day(i),
+      dueDate: day(i),
+      parent: `g${Math.floor(i / each)}`,
+      ...(i ? { waits: [`t${i - 1}`] } : {}),
+    });
+  }
+  const moved = planner.updateTask(
+    planOf(tasks),
+    "t0",
+    { dueDate: day(2) },
+    { now: "2026-01-01T00:00:00.000Z" },
+  );
+  const of = (id) => moved.tasks.find((task) => task.id === id);
+  assert.equal(of(`t${count - 1}`).dueDate, day(count + 1));
+  assert.equal(of("g0").startDate, day(0));
+  assert.equal(of("g0").dueDate, day(each + 1));
+  assert.equal(of(`g${count / each - 1}`).dueDate, day(count + 1));
+  assert.equal(work.slackOf(moved).get("g0"), 0);
+  assert.throws(
+    () => planner.updateTask(moved, "t0", { waits: [`g${count / each - 1}`] }),
     /wait for each other/,
   );
 });

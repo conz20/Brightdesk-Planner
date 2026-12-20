@@ -196,7 +196,8 @@
         del.type = 'button';
         del.textContent = 'Delete';
         del.onclick = () => {
-          if (confirm('Delete this task?')) replace(window.BrightdeskPlannerService.deleteTask(p, task.id));
+          if (confirm(window.BrightdeskPlannerWork.isParent(p, task.id) ? 'Delete this task? Its subtasks are kept.' : 'Delete this task?'))
+            replace(window.BrightdeskPlannerService.deleteTask(p, task.id));
         };
         controls.append(del);
         card.append(controls);
@@ -349,6 +350,16 @@
     current,
     updateTask,
     change,
+    plans: () => plans,
+    open: id => {
+      selected = id;
+      window.BrightdeskProductWindow.showPortfolio('');
+    },
+    replaceAll: next => {
+      plans = next;
+      save();
+      render();
+    },
     add: plan => {
       plans.push(plan);
       selected = plan.id;

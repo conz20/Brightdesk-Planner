@@ -23,6 +23,7 @@
       .tasks.find(item => item.id === idOf());
   const focusTask = id =>
     [...document.querySelectorAll(`#planner-wrap [data-task-id="${CSS.escape(id)}"]`)].find(item => item.getClientRects().length)?.focus();
+  const tool = id => BrightdeskProductWindow.tool(id);
   const view = id => document.querySelector(`[data-planner-view="${id}"]`).click();
   function change(patch) {
     const { id } = task();
@@ -74,7 +75,14 @@
         { keys: 'Mod+Shift+B', does: 'Add bucket', press: 'Add bucket' },
         { keys: 'F2', does: 'Rename this plan', press: 'Rename plan' },
         { keys: 'Mod+Shift+F', does: 'Fields of this plan', press: 'Fields' },
-        { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' }
+        { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' },
+        { keys: 'Mod+Shift+M', does: 'Change the chosen tasks', run: () => tool('change') },
+        { keys: 'Mod+Delete', does: 'Delete the chosen tasks', run: () => tool('delete') },
+        { keys: 'Mod+Shift+H', does: 'Working days and holidays', run: () => tool('days') },
+        { keys: 'Mod+Shift+R', does: 'Colour rules', run: () => tool('colours') },
+        { keys: 'Mod+Shift+L', does: 'Baselines', run: () => tool('baselines') },
+        { keys: 'Mod+Shift+P', does: 'New portfolio', run: () => tool('portfolio') },
+        { keys: 'Mod+Shift+O', does: 'Open a Microsoft Project file', run: () => tool('project') }
       ]
     },
     {
@@ -86,6 +94,8 @@
         { keys: 'Mod+4', does: 'Charts', run: () => view('charts') },
         { keys: 'Mod+5', does: 'Timeline', run: () => view('timeline') },
         { keys: 'Mod+6', does: 'Sprints', run: () => view('sprints') },
+        { keys: 'Mod+7', does: 'People and workload', run: () => view('people') },
+        { keys: 'Mod+8', does: 'Goals', run: () => view('goals') },
         { keys: 'Mod+F', does: 'Search this plan', run: () => document.querySelector('.bd-search').focus() },
         { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]

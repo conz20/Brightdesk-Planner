@@ -46,10 +46,10 @@
   }
 
   /* ---------- drawing ---------- */
-  function drawBar({ bar, range, width, make, stateOf, today, readDate, openTask, changeTask, slack }) {
+  function drawBar({ bar, range, width, make, stateOf, today, readDate, openTask, changeTask, slack, colour }) {
     const { task } = bar;
     const part = make('div', {
-      className: `planner-line is-${stateOf(task, today)}${task.milestone ? ' is-milestone' : ''}${slack === 0 ? ' is-critical' : ''}`,
+      className: `planner-line is-${stateOf(task, today)}${task.milestone ? ' is-milestone' : ''}${slack === 0 ? ' is-critical' : ''}${bar.isGroup ? ' is-group' : ''}${colour ? ` is-tinted is-${colour}` : ''}`,
       tabIndex: 0
     });
     part.dataset.taskId = task.id;
@@ -79,7 +79,8 @@
       event.preventDefault();
       part.focus();
       part.setPointerCapture(event.pointerId);
-      const which = task.milestone ? 'move' : event.target.className === 'is-start' ? 'start' : event.target.className === 'is-end' ? 'end' : 'move';
+      const which =
+        task.milestone || bar.isGroup ? 'move' : event.target.className === 'is-start' ? 'start' : event.target.className === 'is-end' ? 'end' : 'move';
       let by = 0;
       const move = now => {
         by = Math.round((now.clientX - event.clientX) / width);
@@ -109,7 +110,7 @@
       if (!by || event.ctrlKey || event.metaKey || event.altKey) return;
       event.preventDefault();
       event.stopPropagation();
-      changeTask(task.id, dragged(bar, event.shiftKey && !task.milestone ? 'end' : 'move', by));
+      changeTask(task.id, dragged(bar, event.shiftKey && !task.milestone && !bar.isGroup ? 'end' : 'move', by));
     });
     return part;
   }
@@ -171,11 +172,31 @@
     return { row, all };
   }
 
-  function draw({ plan, tasks, today, scale, make, stateOf, readDate, openTask, changeTask, setScale, slacks, showCritical }) {
+  function draw({
+    plan,
+    tasks,
+    today,
+    scale,
+    make,
+    stateOf,
+    readDate,
+    openTask,
+    changeTask,
+    setScale,
+    slacks,
+    showCritical,
+    rowsOf,
+    colourOf = () => '',
+    isFree,
+    ghosts = new Map(),
+    tools = []
+  }) {
     const width = SCALES.find(([id]) => id === scale)[2];
     const { bars, undated } = barsOf(tasks);
     const range = rangeOf(bars, today);
     // The days fill a wide window, however little work there is.
+    for (const ghost of ghosts.values())
+      if (ghost.start && ghost.start < range.from) range.from = shiftDay(range.from, -7 * Math.ceil(daysBetween(ghost.start, range.from) / 7));
     const least = shiftDay(range.from, Math.ceil(1800 / width));
     if (range.to < least) range.to = least;
     const { row, all } = heads(range, width, scale, today, make);
@@ -183,7 +204,8 @@
     const lines = [];
     const places = new Map();
     for (const bucket of plan.buckets) {
-      const own = bars.filter(bar => bar.task.bucketId === bucket.id).sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
+      const inside = bars.filter(bar => bar.task.bucketId === bucket.id).sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
+      const own = rowsOf ? rowsOf(inside) : inside;
       if (!own.length) continue;
       names.push(make('h4', { text: bucket.name }));
       lines.push(make('div', { className: 'planner-line-row is-bucket' }));
@@ -193,8 +215,18 @@
           text: bar.task.title,
           title: bar.task.title
         });
+        if (bar.depth) name.style.paddingLeft = `${22 + bar.depth * 14}px`;
+        name.classList.toggle('is-group', bar.isGroup === true);
         name.addEventListener('click', () => openTask(bar.task));
         names.push(name);
+        const before = ghosts.get(bar.task.id);
+        const ghost = before?.end
+          ? make('div', { className: 'planner-ghost', title: `In the baseline: ${readDate(before.start)} – ${readDate(before.end)}` })
+          : null;
+        if (ghost) {
+          ghost.style.left = `${daysBetween(range.from, before.start) * width}px`;
+          ghost.style.width = `${(daysBetween(before.start, before.end) + 1) * width - 2}px`;
+        }
         const { id, milestone } = bar.task;
         const middle = (daysBetween(range.from, bar.from) + 0.5) * width;
         places.set(id, {
@@ -204,7 +236,9 @@
         });
         lines.push(
           make('div', { className: 'planner-line-row' }, [
+            ...(ghost ? [ghost] : []),
             drawBar({
+              colour: colourOf(bar.task),
               bar,
               range,
               width,
@@ -226,6 +260,18 @@
     body.style.setProperty('--day', `${width}px`);
     const now = make('div', { className: 'planner-line-today' });
     now.style.left = `${(daysBetween(range.from, today) + 0.5) * width}px`;
+    if (isFree) {
+      // The days of this plan that are not worked, in place of the weekends.
+      body.classList.add('is-own-week');
+      for (let index = 0; index < all; index += 1) {
+        const words = isFree(shiftDay(range.from, index));
+        if (!words) continue;
+        const free = make('div', { className: 'planner-line-free', title: words === true ? '' : words });
+        free.style.left = `${index * width}px`;
+        free.style.width = `${width}px`;
+        body.prepend(free);
+      }
+    }
     body.append(now, drawLinks({ plan, places, height: lines.length * HEIGHT, all, width, slacks }));
     const days = make('div', { className: 'planner-line-days' }, [row, body]);
     const side = make('div', { className: 'planner-line-names' }, [make('div', { className: 'planner-line-corner' }), ...names]);
@@ -261,7 +307,7 @@
       return chip;
     });
     const box = make('div', { className: 'planner-timeline' }, [
-      make('div', { className: 'planner-month-bar' }, [toToday, make('span', { className: 'planner-scales' }, choose), critical]),
+      make('div', { className: 'planner-month-bar' }, [toToday, make('span', { className: 'planner-scales' }, choose), critical, ...tools]),
       bars.length
         ? scroll
         : make('p', {

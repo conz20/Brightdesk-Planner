@@ -337,12 +337,24 @@
             }))
           }
         : {}),
+      ...(source.goals?.length ? { goals: source.goals.map(goal => ({ ...goal, id: fresh(goal.id), due: move(goal.due), state: '' })) } : {}),
+      ...(source.colourRules?.length
+        ? {
+            colourRules: source.colourRules.map(rule => ({
+              ...rule,
+              field: rule.field.startsWith('own:') ? `own:${fresh(rule.field.slice(4))}` : rule.field,
+              value: rule.field === 'bucket' ? fresh(rule.value) : rule.value
+            }))
+          }
+        : {}),
+      ...(source.calendar ? { calendar: source.calendar } : {}),
+      ...(source.capacity ? { capacity: { ...source.capacity } } : {}),
       buckets: source.buckets.map(bucket => ({
         ...bucket,
         id: fresh(bucket.id)
       })),
       tasks: source.tasks.map(task => {
-        const { comments, files, ...rest } = task;
+        const { comments, files, history, doneAt, ...rest } = task;
         const next = {
           ...rest,
           id: fresh(task.id),
@@ -355,6 +367,8 @@
           updatedAt: stamp
         };
         if (task.waits) next.waits = task.waits.map(fresh);
+        if (task.parent) next.parent = fresh(task.parent);
+        if (task.goals) next.goals = task.goals.map(fresh);
         if (task.sprintId) next.sprintId = fresh(task.sprintId);
         if (task.fields) next.fields = Object.fromEntries(Object.entries(task.fields).map(([id, value]) => [fresh(id), value]));
         if (task.steps)

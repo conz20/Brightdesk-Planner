@@ -19,6 +19,22 @@
   let isCritical = false;
   const work = window.BrightdeskPlannerWork;
   const more = window.BrightdeskPlannerTaskMore;
+  const parts = window.BrightdeskPlannerParts;
+  const insight = window.BrightdeskPlannerInsight;
+  let portfolio = '';
+  let baseline = '';
+  const folded = new Set();
+  const tintOf = task => insight.colourOf(ui().current(), task, today());
+  // True for a day off, or the name of the holiday.
+  const freeDay = date => {
+    const plan = ui().current();
+    return plan.calendar && !work.isWorkday(plan, date) ? work.holidayOn(plan, date)?.name || true : '';
+  };
+  function showPortfolio(name) {
+    portfolio = name;
+    pane?.hide();
+    ui().render();
+  }
   const dialogs = window.BrightdeskPlannerDialogs;
 
   const readDate = value =>
@@ -54,6 +70,7 @@
     if (!ui().current()) return newPlan();
     const form = $('planner-new-task');
     form.reset();
+    for (const id of ['planner-task-start', 'planner-task-due']) $(id).disabled = false;
     form.dataset.taskId = task?.id || '';
     if (bucketId) $('planner-task-bucket').value = bucketId;
     if (dueDate) $('planner-task-due').value = dueDate;
@@ -96,6 +113,9 @@
     const labels = more.labels(ui().current(), task);
     if (labels.length) card.prepend(make('div', { className: 'planner-labels' }, labels));
     card.classList.toggle('is-done', done);
+    const tint = tintOf(task);
+    if (tint) card.classList.add('is-tinted', `is-${tint}`);
+    card.classList.toggle('is-chosen', parts.chosen.has(task.id));
     if (task.priority !== 'normal')
       card.prepend(
         make('span', {
@@ -139,7 +159,10 @@
     card.draggable = true;
     card.addEventListener('dragstart', event => event.dataTransfer.setData('application/x-brightdesk-task', task.id));
     card.addEventListener('click', event => {
-      if (!event.target.closest('button, select')) openTask(task);
+      if (event.target.closest('button, select')) return;
+      if (!event.ctrlKey && !event.metaKey) return openTask(task);
+      parts.toggle(task.id);
+      ui().render();
     });
     card.addEventListener('keydown', event => {
       if (event.key === 'Enter' && event.target === card) openTask(task);
@@ -158,10 +181,22 @@
       ])
     ]);
     const body = table.createTBody();
-    plan.tasks
-      .filter(task => shown.has(task.id))
-      .forEach(task => {
+    const tasks = plan.tasks.filter(task => shown.has(task.id));
+    const every = make('input', { type: 'checkbox', checked: tasks.length > 0 && parts.chosen.size === tasks.length });
+    every.indeterminate = parts.chosen.size > 0 && !every.checked;
+    every.setAttribute('aria-label', 'Choose every task on show');
+    every.addEventListener('change', () => {
+      parts.chosen.clear();
+      if (every.checked) tasks.forEach(task => parts.chosen.add(task.id));
+      ui().render();
+    });
+    table.tHead.rows[0].cells[0].prepend(every);
+    work
+      .outline(plan, tasks)
+      .filter(({ task }) => !work.above(plan, task).some(other => folded.has(other.id) && shown.has(other.id)))
+      .forEach(({ task, depth, hasInside }) => {
         const row = body.insertRow();
+        row.dataset.taskId = task.id;
         const bucket = plan.buckets.find(item => item.id === task.bucketId)?.name || '';
         const steps = window.BrightdeskPlannerService.stepCount(task);
         [
@@ -176,6 +211,28 @@
         ].forEach(text => row.append(make('td', { text })));
         moreCells(plan, task, readDate).forEach(text => row.append(make('td', { text })));
         row.cells[0].append(...more.labels(plan, task));
+        const tint = tintOf(task);
+        if (tint) row.classList.add('is-tinted', `is-${tint}`);
+        row.classList.toggle('is-chosen', parts.chosen.has(task.id));
+        const tick = make('input', { type: 'checkbox', checked: parts.chosen.has(task.id) });
+        tick.setAttribute('aria-label', `Choose ${task.title}`);
+        tick.addEventListener('click', event => event.stopPropagation());
+        tick.addEventListener('change', () => {
+          parts.toggle(task.id);
+          ui().render();
+        });
+        const fold = make('button', { type: 'button', className: 'planner-fold', hidden: !hasInside, text: folded.has(task.id) ? '+' : '–' });
+        fold.setAttribute('aria-expanded', String(!folded.has(task.id)));
+        fold.setAttribute('aria-label', `Subtasks of ${task.title}`);
+        fold.addEventListener('click', event => {
+          event.stopPropagation();
+          if (!folded.delete(task.id)) folded.add(task.id);
+          ui().render();
+        });
+        const indent = make('span', { className: 'planner-indent' });
+        indent.style.width = `${depth * 20 + (hasInside ? 0 : 22)}px`;
+        row.cells[0].prepend(tick, indent, fold);
+        if (hasInside) row.cells[0].classList.add('is-group');
         row.addEventListener('click', () => openTask(task));
       });
     return make('div', { className: 'planner-grid-wrap' }, [table]);
@@ -184,13 +241,20 @@
   // Columns that are only there when the plan uses them.
   const usesRepeat = plan => plan.tasks.some(task => task.repeat);
   const usesWaits = plan => plan.tasks.some(task => task.waits);
+  const uses = (plan, key) => plan.tasks.some(task => task[key]);
   const moreHeadings = plan => [
+    ...(uses(plan, 'effort') ? ['Effort (hours)'] : []),
+    ...(uses(plan, 'parent') ? ['Part of'] : []),
+    ...(plan.goals?.length ? ['Goals'] : []),
     ...(usesRepeat(plan) ? ['Repeats'] : []),
     ...(usesWaits(plan) ? ['Waits for'] : []),
     ...(plan.sprints?.length ? ['Sprint'] : []),
     ...(plan.fields || []).map(field => field.name)
   ];
   const moreCells = (plan, task, dateText) => [
+    ...(uses(plan, 'effort') ? [task.effort ? String(Math.round(task.effort * 100) / 100) : ''] : []),
+    ...(uses(plan, 'parent') ? [plan.tasks.find(other => other.id === task.parent)?.title || ''] : []),
+    ...(plan.goals?.length ? [(task.goals || []).map(id => plan.goals.find(goal => goal.id === id)?.name).join(', ')] : []),
     ...(usesRepeat(plan) ? [task.repeat ? work.repeatText(task.repeat) : ''] : []),
     ...(usesWaits(plan) ? [(task.waits || []).map(id => plan.tasks.find(other => other.id === id)?.title).join(', ')] : []),
     ...(plan.sprints?.length ? [plan.sprints.find(sprint => sprint.id === task.sprintId)?.name || ''] : []),
@@ -217,6 +281,8 @@
       month,
       make,
       openTask,
+      freeDay,
+      tint: tintOf,
       newTask: date => openTask(null, undefined, date),
       moveTask: (id, dueDate) => plan.tasks.some(task => task.id === id) && ui().change((service, now) => service.moveTask(now, id, dueDate)),
       showMonth: value => {
@@ -247,6 +313,20 @@
       readDate,
       openTask,
       changeTask: changeDates,
+      colourOf: tintOf,
+      isFree: plan.calendar ? freeDay : null,
+      ghosts: new Map(Object.entries((plan.baselines || []).find(item => item.id === baseline)?.tasks || {})),
+      // Subtasks stand under their task, which is drawn as a bracket over them.
+      rowsOf: bars => {
+        const byId = new Map(bars.map(bar => [bar.task.id, bar]));
+        return work
+          .outline(
+            plan,
+            bars.map(bar => bar.task)
+          )
+          .map(({ task, depth, hasInside }) => ({ ...byId.get(task.id), depth, isGroup: hasInside }));
+      },
+      tools: [baselineButton()],
       slacks: isCritical ? work.slackOf(plan) : null,
       showCritical: is => {
         isCritical = is;
@@ -271,12 +351,63 @@
     };
   }
 
+  function baselineButton() {
+    const button = make('button', {
+      type: 'button',
+      className: 'planner-critical',
+      text: 'Baselines…',
+      title: 'Keep the plan as it is now, and see later what moved'
+    });
+    button.setAttribute('aria-pressed', String((ui().current().baselines || []).some(item => item.id === baseline)));
+    button.addEventListener('click', openBaselines);
+    return button;
+  }
+  function openBaselines() {
+    parts.openBaselines(ui(), {
+      shown: baseline,
+      show: id => {
+        baseline = id;
+        if (id) view = 'timeline';
+        ui().render();
+      }
+    });
+  }
+  // The portfolios stand under the plans in the list at the side.
+  function arrangePortfolios() {
+    document.querySelectorAll('.planner-portfolio, .planner-side-portfolios').forEach(part => part.remove());
+    const names = insight.portfolios(ui().plans());
+    if (!names.includes(portfolio)) portfolio = '';
+    document.querySelectorAll('#planner-sidebar-items .planner-side-item').forEach(item => {
+      item.addEventListener('click', () => (portfolio = ''), true);
+      if (portfolio) item.classList.remove('active');
+    });
+    if (names.length)
+      $('planner-sidebar-items').after(
+        make('div', { className: 'planner-side-portfolios' }, [
+          make('b', { text: 'Portfolios' }),
+          ...names.map(name => {
+            const item = make('button', { type: 'button', className: `planner-side-item bd-side-item${name === portfolio ? ' active' : ''}`, text: name });
+            item.addEventListener('click', () => showPortfolio(name));
+            return item;
+          })
+        ])
+      );
+    if (!portfolio) return;
+    $('planner-detail').hidden = true;
+    $('planner-detail').after(parts.drawPortfolio({ name: portfolio, ui: ui(), show: showPortfolio }));
+  }
+
   function arrange() {
+    arrangePortfolios();
     document.querySelectorAll('#planner-wrap .planner-side-item').forEach(item => item.classList.add('bd-side-item'));
     const planNow = ui().current();
     if (details && !pane.isOpen('task')) details.show('');
     const lines = view === 'timeline' && planNow ? openTimeline(planNow) : null;
-    document.querySelector(':is(.planner-grid-wrap, .planner-charts, .planner-schedule, .planner-timeline, .planner-sprints)')?.remove();
+    $('planner-detail')
+      .querySelectorAll(
+        ':scope > :is(.planner-grid-wrap, .planner-charts, .planner-schedule, .planner-timeline, .planner-sprints, .planner-people, .planner-chosen)'
+      )
+      .forEach(part => part.remove());
     document.querySelectorAll('[data-planner-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.plannerView === view)));
     const plan = ui().current();
     if (!plan) return;
@@ -294,15 +425,22 @@
         ui().updateTask(id, { bucketId: column.dataset.bucketId });
       });
     });
+    const onShow = new Set([...document.querySelectorAll('.planner-task-card')].map(card => card.dataset.taskId));
+    parts.follow(plan, onShow);
     document.querySelectorAll('.planner-task-card').forEach(card => {
       const task = plan.tasks.find(item => item.id === card.dataset.taskId);
       if (task) arrangeCard(card, task);
     });
     $('planner-board').hidden = view !== 'board';
     // Charts count the whole plan, so the filters are put away.
-    document.querySelector('.planner-tools').hidden = view === 'charts';
+    document.querySelector('.planner-tools').hidden = ['charts', 'goals'].includes(view);
     if (view === 'grid') $('planner-board').after(openGrid(plan));
-    if (view === 'charts') $('planner-board').after(window.BrightdeskPlannerViews.drawCharts(plan, today(), make));
+    if (view === 'charts') $('planner-board').after(window.BrightdeskPlannerViews.drawCharts(plan, today(), make, [parts.drawBurndown({ plan, ui: ui() })]));
+    const some = { plan, tasks: plan.tasks.filter(task => onShow.has(task.id)), ui: ui(), openTask, readDay: readDate };
+    if (view === 'people') $('planner-board').after(parts.drawPeople(some));
+    if (view === 'goals') $('planner-board').after(parts.drawGoals(some));
+    const bar = parts.chosenBar(ui());
+    if (bar && ['board', 'grid'].includes(view)) $('planner-board').before(bar);
     if (view === 'sprints') {
       const shown = new Set([...document.querySelectorAll('.planner-task-card')].map(card => card.dataset.taskId));
       $('planner-board').after(
@@ -351,11 +489,14 @@
     details = window.BrightdeskPlannerDetails.create({
       frame,
       ui,
+      openTask,
       openLabels: () => dialogs.nameLabels(ui()),
       openFields: () => dialogs.editFields(ui()),
       // Another task can move this one, so the boxes above follow.
       onTask: task => {
         if ($('planner-new-task').dataset.taskId !== task.id) return;
+        for (const id of ['planner-task-start', 'planner-task-due']) $(id).disabled = work.isParent(ui().current(), task.id);
+        $('planner-task-progress').value = task.progress;
         $('planner-task-start').value = task.startDate || '';
         $('planner-task-due').value = task.dueDate || '';
       }
@@ -369,6 +510,8 @@
       ['schedule', 'calendar', 'Schedule'],
       ['timeline', 'timeline', 'Timeline'],
       ['sprints', 'sprint', 'Sprints'],
+      ['people', 'people', 'People'],
+      ['goals', 'goal', 'Goals'],
       ['charts', 'database', 'Charts']
     ].forEach(([id, icon, caption]) => {
       const button = make('button', { type: 'button' }, [frame.icon(icon, 16), caption]);
@@ -422,9 +565,33 @@
     });
   }
 
+  const TOOLS = {
+    days: withPlan(() => parts.openCalendar(ui())),
+    colours: withPlan(() => parts.openRules(ui())),
+    baselines: withPlan(openBaselines),
+    portfolio: withPlan(() => parts.editPortfolio(ui(), '', showPortfolio)),
+    project: () =>
+      parts.openProject(plan => {
+        portfolio = '';
+        ui().add(plan);
+      }),
+    change: () => parts.changeChosen(ui()),
+    delete: () => parts.deleteChosen(ui())
+  };
+  const openTools = button =>
+    frame.menu(button, 'Plan tools', [
+      { caption: 'Working days and holidays…', pick: TOOLS.days },
+      { caption: 'Colour rules…', pick: TOOLS.colours },
+      { caption: 'Baselines…', pick: TOOLS.baselines },
+      { caption: 'New portfolio…', pick: TOOLS.portfolio },
+      { caption: 'Open a Microsoft Project file…', pick: TOOLS.project }
+    ]);
+
   window.BrightdeskProductWindow = Object.freeze({
     start,
     arrange,
+    showPortfolio,
+    tool: id => TOOLS[id](),
     tabs: [['home', 'Home']],
     renderRibbon(toolbar) {
       bar(toolbar, 'plus', 'Add task', () => openTask()).classList.add('is-main');
@@ -439,6 +606,9 @@
         { hint: 'Fields of your own for the tasks in this plan' }
       );
       bar(toolbar, 'template', 'Save as template', withPlan(dialogs.keepTemplate), { hint: 'Use this plan again as a template' });
+      bar(toolbar, 'goal', 'Plan tools', event => openTools(event.currentTarget), {
+        hint: 'Working days, colour rules, baselines, portfolios and Project files'
+      }).setAttribute('aria-haspopup', 'true');
       bar(toolbar, 'table', 'Export', saveCsv, {
         hint: 'Save this plan as a file that spreadsheets can open'
       });

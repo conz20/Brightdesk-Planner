@@ -16,6 +16,7 @@ window.BrightdeskPlannerTaskMore = (() => {
   function marks(plan, task) {
     const before = work.waitsFor(plan, task);
     return [
+      ...window.BrightdeskPlannerParts.marks(plan, task),
       ...(task.milestone ? [mark('milestone', 'Milestone', 'Milestone')] : []),
       ...(task.repeat ? [mark('repeat', work.repeatText(task.repeat), 'Comes back when it is finished')] : []),
       ...(before.length && task.progress !== 'completed' ? [mark('wait', 'Waits', `Waits for ${before.map(other => other.title).join(', ')}`)] : [])

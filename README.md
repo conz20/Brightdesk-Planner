@@ -100,6 +100,18 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Sprints**: a backlog and sprints beside each other, with the days left and what is done. Unfinished tasks can go to the next sprint in one click.
 - **Fields of your own**: text, number, date, choice, or yes and no. They are in the details of every task, in Grid and in the CSV file.
 - **Ready-made plans**: eight templates to start from, on the day you choose. Any plan can be kept as a template of your own.
+- **Subtasks**: tasks inside tasks, up to ten deep. Dates, progress and hours of the large task come from its subtasks. Grid folds them, and the timeline draws a bracket over them.
+- **Effort and workload**: give tasks their hours, and People shows for each person and week how much work there is and how much fits. Too much is marked.
+- **People** (Ctrl+7): the tasks of each person beside each other. Drag a task to give it to somebody else. People who share a task are written with a comma between them.
+- **Goals** (Ctrl+8): say what the plan is for, link tasks to it and see how far each goal is.
+- **Working days and holidays** (Ctrl+Shift+H): tasks that move by themselves skip days off and keep their number of working days. Holidays can come back every year.
+- **Baselines** (Ctrl+Shift+L): keep the plan as it is now, and see later on the timeline and in a table what moved and by how many days.
+- **Burndown** in Charts: what is left each day beside an even pace, for the whole plan or one sprint, in tasks or hours.
+- **Change several tasks at once** (Ctrl+Shift+M): tick them in Grid, or hold Ctrl and click on the board. When one cannot change, none does.
+- **Colour rules** (Ctrl+Shift+R): tasks get a colour by themselves, such as red when they are late or green when a field is above a number.
+- **Portfolios** (Ctrl+Shift+P): several plans on one page, with their progress, dates, milestones and the workload of everyone together.
+- **History** of every task: its last 30 changes, also when another task moved it, and you can go back to before any of them.
+- **Microsoft Project files** (Ctrl+Shift+O): opens .mpp files of Project 2007 and newer, and XML files saved by Project. Tasks, outline, dates, progress, priority, notes, people, work and finish-to-start links come along. XML files also bring working days and holidays. Other kinds of links, costs and baselines are left out, and files with a password are not opened.
 - Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
 
 The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. Printing has been checked up to the point where the job is handed to the computer. It has not been tried with a real printer on Windows, macOS or Linux. On a Mac, separate page ranges are sent as separate jobs, because macOS takes one range per job.
@@ -224,6 +236,10 @@ Linux builds are named `…-x86_64.AppImage` and `…-amd64.deb`. The installer 
 ### Language files after an update
 
 The program used to refuse to start when the language file on the computer differed from its own, which every update with new wording would have caused. `src/language-pack-store.js` now replaces that file with the copy inside the program. A changed file is never used.
+
+### Building the Linux installer
+
+The installer includes the Brightdesk Voice engine, which is compiled during the build. On Linux that needs the ALSA sound headers: `sudo apt-get install pkg-config libasound2-dev`. The installer workflows now install them first. They are needed only to build the installer, not to use it.
 
 ### Installer icon
 
