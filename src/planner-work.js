@@ -175,15 +175,30 @@
 
   /* ---------- tasks that wait for other tasks ---------- */
   const followers = (plan, id) => plan.tasks.filter(task => task.waits?.includes(id));
-  function leadsTo(plan, from, to, seen = new Set()) {
-    if (from === to) return true;
-    if (seen.has(from)) return false;
-    seen.add(from);
-    return followers(plan, from).some(task => leadsTo(plan, task.id, to, seen));
+  // Who waits for each task, found in one pass, so long plans are not searched again for every task.
+  function followersOf(plan) {
+    const after = new Map();
+    for (const task of plan.tasks) {
+      for (const id of new Set(task.waits || [])) {
+        if (after.has(id)) after.get(id).push(task);
+        else after.set(id, [task]);
+      }
+    }
+    return id => after.get(id) || [];
+  }
+  function leadsTo(plan, from, to, after = followersOf(plan)) {
+    const seen = new Set([from]);
+    // The set grows while it is read, which visits every task that follows, however long the chain is.
+    for (const id of seen) {
+      if (id === to) return true;
+      for (const task of after(id)) seen.add(task.id);
+    }
+    return false;
   }
   function cleanWaits(waits, plan, id) {
     const known = [...new Set(waits || [])].filter(other => plan.tasks.some(task => task.id === other));
-    if (known.some(other => leadsTo(plan, id, other))) throw new Error('These tasks would wait for each other.');
+    const after = known.length ? followersOf(plan) : null;
+    if (known.some(other => leadsTo(plan, id, other, after))) throw new Error('These tasks would wait for each other.');
     return known.length ? known : undefined;
   }
   // The day after the task before it. A milestone takes no time, so it can be on the last day of that task.
@@ -193,11 +208,12 @@
   // Tasks that would begin too early move along and keep their length. Nothing is ever moved forward by itself.
   function settle(plan, ids) {
     const waiting = [...ids];
-    while (waiting.length) {
-      const id = waiting.shift();
-      const before = plan.tasks.find(task => task.id === id);
+    const byId = new Map(plan.tasks.map(task => [task.id, task]));
+    const afterTask = followersOf(plan);
+    for (let at = 0; at < waiting.length; at += 1) {
+      const before = byId.get(waiting[at]);
       if (!before || !end(before)) continue;
-      for (const after of followers(plan, before.id)) {
+      for (const after of afterTask(before.id)) {
         if (!isOpen(after) || !begin(after)) continue;
         const first = shiftDay(end(before), gap(before, after));
         if (begin(after) >= first) continue;
@@ -213,17 +229,37 @@
   function slackOf(plan) {
     const tasks = plan.tasks.filter(task => isOpen(task) && end(task));
     const last = tasks.reduce((late, task) => (end(task) > late ? end(task) : late), '');
+    const counted = new Set(tasks);
+    const after = followersOf(plan);
+    const next = new Map(tasks.map(task => [task.id, after(task.id).filter(other => counted.has(other))]));
     const known = new Map();
-    const latest = task => {
-      if (known.has(task.id)) return known.get(task.id);
-      const limits = followers(plan, task.id)
-        .filter(after => tasks.includes(after))
-        .map(after => shiftDay(latest(after), -daysBetween(begin(after), end(after)) - gap(task, after)));
-      const day = [last, ...limits].sort()[0];
-      known.set(task.id, day);
-      return day;
-    };
-    return new Map(tasks.map(task => [task.id, Math.max(0, daysBetween(end(task), latest(task)))]));
+    const open = new Set();
+    for (const task of tasks) {
+      const path = [task];
+      while (path.length) {
+        const now = path[path.length - 1];
+        if (known.has(now.id)) {
+          path.pop();
+          continue;
+        }
+        // Everything after a task comes first. A damaged plan that goes in a circle is not followed twice.
+        const missing = open.has(now.id) ? [] : next.get(now.id).filter(other => !known.has(other.id) && !open.has(other.id));
+        open.add(now.id);
+        if (missing.length) {
+          path.push(...missing);
+          continue;
+        }
+        let day = last;
+        for (const other of next.get(now.id)) {
+          if (!known.has(other.id)) continue;
+          const limit = shiftDay(known.get(other.id), -daysBetween(begin(other), end(other)) - gap(now, other));
+          if (limit < day) day = limit;
+        }
+        known.set(now.id, day);
+        path.pop();
+      }
+    }
+    return new Map(tasks.map(task => [task.id, Math.max(0, daysBetween(end(task), known.get(task.id)))]));
   }
 
   /* ---------- sprints ---------- */
