@@ -9,15 +9,15 @@
 
 <p align="center"><strong>Plan projects, organise tasks and track progress.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Planner/main/assets/previews/planner.svg"><img src="assets/previews/planner.svg" width="100%" alt="Brightdesk Planner interface design"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Planner/main/assets/previews/planner.svg"><img src="assets/previews/planner.svg" width="100%" alt="Brightdesk Planner window with sample content"></a></p>
 
-<p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
+<p align="center"><sub>Select the picture to open it full size.</sub></p>
 
-> **Interface design artwork — not a screenshot.** This image shows the intended Brightdesk interface. It is not a capture from the running desktop build. A genuine product screenshot will be added after the current desktop build has been launched and its primary workflow verified.
+> **Drawn from the real product.** This is a vector drawing of the Brightdesk Planner window as it was on 20 December 2026, running from source on Linux with made-up sample content. It is not a verified screenshot of an installed copy.
 
 ## Desktop implementation
 
-This repository contains the desktop source for Brightdesk Planner. Electron hosts the desktop interface, the product module is maintained in `src/planner-workspace.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is interface design artwork rather than a captured product screenshot.
+This repository contains the desktop source for Brightdesk Planner. Electron hosts the desktop interface, the product module is maintained in `src/planner-workspace.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - [Desktop interface](src/index.html)
 - [Brightdesk Planner feature module](src/planner-workspace.js)
@@ -41,6 +41,19 @@ This product bundles the canonical Brightdesk motion stylesheet locally at `src/
 
 The stylesheet is packaged with the desktop product and does not load from GitHub or another network service at runtime. The `prefers-reduced-motion: reduce` setting disables the shared transitions and spinner animation. Motion does not replace keyboard focus, accessibility semantics or component-specific state handling.
 
+## Fonts and text sizes
+
+The Font and Font size boxes are drop-down lists you can scroll through or type in. Choose a font and size for each plan. They are saved with the plan and do not change its tasks.
+
+- The list holds about 2,070 free fonts: Google Fonts, Microsoft's open fonts, and fonts from SIL Global, Noto and other publishers. Fonts already on the computer appear too, including Aptos and other Microsoft fonts. Brightdesk never copies or supplies Microsoft's proprietary fonts. When a file asks for Calibri, Cambria, Arial, Times New Roman, Courier New, Georgia or Aptos and the computer does not have it, a built-in free font is drawn instead and the file keeps the name.
+- Type the name of a language, in English or as its speakers write it, to see the fonts that suit it. More than 120 languages are listed.
+- 160 font families are built in and work offline straight away, with at least one for every language in the list. They include free fonts with the same letter widths as Calibri, Cambria, Arial, Times New Roman, Courier New and Georgia.
+- A cloud with a down arrow marks a font that is online. Choose its name to use it straight away while connected; it takes a moment to load each time. Click the cloud to download it: the cloud goes, and the font then also works offline in every Brightdesk product.
+- **More fonts…** opens a larger view to preview, compare and install fonts.
+- Windows that ask for a name or an answer have their normal size and spacing again. The font window no longer changes them.
+
+The shared code in `src/vendor/brightdesk-fonts` and `src/vendor/brightdesk-type-preview` is copied from those repositories. `src/vendor/fonts-vendored.json` records the exact versions. Change it there, not here.
+
 ## Cross-platform consistency
 
 The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
@@ -61,7 +74,7 @@ These are configured build targets, not confirmation that a package has passed i
 
 Each plan can save its own font-family preference. Brightdesk-approved catalogue families are offered with the normal local fallback stack. Aptos is local-system only. Aptos, Aptos Display, Aptos Mono, Aptos Narrow and Aptos Serif are labelled as **system fonts, if installed**: Brightdesk does not copy, redistribute, embed or install those Microsoft font files. When a selected family is unavailable on the device, the local renderer falls back to Inter and the system sans-serif fallback.
 
-The preference is saved with the local plan and does not alter task titles, descriptions, buckets, due dates or other plan data. No network font request is made.
+The preference is saved with the local plan and does not alter task titles, descriptions, buckets, due dates or other plan data. A font is downloaded only when you choose one that is not on the computer yet.
 
 ## The Planner window
 
@@ -77,6 +90,16 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Email your work as text, or save a PDF to attach. Planner opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - Open Charts to see what is not started, in progress, late and completed for the whole plan, and for each bucket, priority and person.
+- **Timeline**: every task with a date is a bar across the days, grouped by bucket, shown by days, weeks or months. Drag a bar to move the task, drag an end to make it longer or shorter, or use Left and Right, with Shift to change the end. The bar fills up as its checklist is ticked.
+- **Start dates**, so a task can last several days. Moving it to another day in Schedule keeps its length.
+- **Checklist, attachments and comments** in the details of every task, counted on its card. Attached files stay on this device and can be up to 25 MB each.
+- **Labels**: twelve colours with names of your own for each plan. Search for them or filter by them.
+- **Repeating tasks**: every day, weekday, week, month or year, or every few of them. Finishing one makes the next.
+- **Tasks that wait for other tasks**: the timeline draws a line between them, and a task that would begin too early moves along by itself.
+- **Milestones** are diamonds on the timeline. **Critical path** shows the tasks that cannot be late without moving the end of the plan, and how late the others can be.
+- **Sprints**: a backlog and sprints beside each other, with the days left and what is done. Unfinished tasks can go to the next sprint in one click.
+- **Fields of your own**: text, number, date, choice, or yes and no. They are in the details of every task, in Grid and in the CSV file.
+- **Ready-made plans**: eight templates to start from, on the day you choose. Any plan can be kept as a template of your own.
 - Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
 
 The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. Printing has been checked up to the point where the job is handed to the computer. It has not been tried with a real printer on Windows, macOS or Linux. On a Mac, separate page ranges are sent as separate jobs, because macOS takes one range per job.
@@ -114,7 +137,7 @@ The root README is maintained alongside the product, not as an end-of-project ta
 
 ## Customer network policy
 
-Once installed, this product uses the internet only to check for, download and install official Brightdesk updates. The product does not provide separate in-product installer downloads, customer accounts, passwords, profiles, subscriptions, cloud storage or online services. Normal product work remains local and available offline. Initial installer distribution takes place outside the running product. Spelling checks run locally. Already-installed, integrity-verified dictionaries remain available offline. Entries that are not included in this build are catalogue information only and cannot be downloaded in-product. Future dictionary pack discovery, download and updates must use verified official Brightdesk resources; automatic hybrid fallback and the complete pack catalogue are still pending for this product.
+Once installed, this product uses the internet for two things: to check for, download and install official Brightdesk updates, and to load or download a free font marked with a cloud and arrow when you choose it or open your own work that uses it. Fonts come from the publisher's public files, no account is needed, and nothing you write is sent. The product does not provide separate in-product installer downloads, customer accounts, passwords, profiles, subscriptions, cloud storage or online services. Normal product work remains local and available offline. Initial installer distribution takes place outside the running product. Spelling checks run locally. Already-installed, integrity-verified dictionaries remain available offline. Entries that are not included in this build are catalogue information only and cannot be downloaded in-product. Future dictionary pack discovery, download and updates must use verified official Brightdesk resources; automatic hybrid fallback and the complete pack catalogue are still pending for this product.
 
 ## GitHub-hosted CI
 
@@ -172,7 +195,7 @@ Brightdesk is an independent product; these source imports do not imply Microsof
 
 ## Offline font families
 
-Brightdesk Planner includes eight font families for offline typography: Inter, Roboto, Open Sans, IBM Plex Sans, Playfair Display, Carter One, Archivo and Geist Mono. Original font files and full OFL 1.1 notices are stored under `src/assets/fonts/` and `src/licenses/fonts/`. Shared `src/fonts.css` exposes local family variables and utility classes. Aptos is a local-system reference only; Brightdesk does not redistribute or bundle Aptos font files.
+Brightdesk Planner keeps eight of its offline font families in its own files: Inter, Roboto, Open Sans, IBM Plex Sans, Playfair Display, Carter One, Archivo and Geist Mono. Original font files and full OFL 1.1 notices are stored under `src/assets/fonts/` and `src/licenses/fonts/`. Shared `src/fonts.css` exposes local family variables and utility classes. Aptos is a local-system reference only; Brightdesk does not redistribute or bundle Aptos font files.
 
 ## Brightdesk Suite launch registration
 
@@ -212,7 +235,6 @@ The Files page of the Brightdesk Suite lists what was worked on last. For that, 
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
 
-
 ## Local voice conversion
 
 Brightdesk Planner opens the shared Brightdesk Voice conversion manager from its own Electron shell. The manager imports compatible local VFRM model packages, records the user's licence and source-voice permission confirmations on this device, selects input/output devices, and starts or stops the native local conversion session. Dictation remains a separate speech-to-text feature.
@@ -220,3 +242,7 @@ Brightdesk Planner opens the shared Brightdesk Voice conversion manager from its
 The installer builds the pinned local RVC CPU host and matching oneDNN THREADPOOL runtime and packages them as native resources. No model weights or voice samples are bundled. Imported model assets have their own licences and consent requirements.
 
 **Rollout status:** this integration is on a draft feature branch and is not in a released installer. Exact native build, local-model test and Windows/macOS/Linux installer checks must pass before release. The shared engine is tracked in [Brightdesk Voice PR #68](https://github.com/conz20/Brightdesk-Voice/pull/68).
+
+## Customer-controlled updates
+
+Planner can check for official Brightdesk updates when an internet connection is available. A detected update is **not** downloaded or installed automatically. Choose **Download update** to start the download, then choose **Restart to install** when you are ready. Update checks and downloads are optional and do not gate normal local work in Planner.
