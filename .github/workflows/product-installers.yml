@@ -113,6 +113,9 @@ jobs:
         run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
       - name: Verify Planner installer
         run: npm run verify:desktop:${{ matrix.platform }}
+      - name: Install it, use it without internet, install it again and uninstall it
+        timeout-minutes: 30
+        run: ${{ matrix.platform == 'linux' && 'xvfb-run -a' || '' }} node scripts/verify-installer.js ${{ matrix.platform }} release/apps/planner
       - name: Upload Planner installer artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
