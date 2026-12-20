@@ -109,35 +109,141 @@
         : []
     };
   }
+  /* ---------- what happened to a task ---------- */
+  const MOST_VERSIONS = 30;
+  const KEPT = [
+    ...['title', 'description', 'bucketId', 'priority', 'progress', 'startDate', 'dueDate', 'assignedTo', 'labels'],
+    ...['milestone', 'repeat', 'fields', 'waits', 'sprintId', 'effort', 'parent', 'goals']
+  ];
+  const FROM_SUBTASKS = ['progress', 'startDate', 'dueDate', 'effort'];
+  const blank = value => value === undefined || value === null || value === '' || value === false || (Array.isArray(value) && !value.length);
+  // Compares the plan before and after a change. Tasks that moved because of another one are remembered too.
+  function remember(before, after, opts) {
+    const at = stamp(opts.now),
+      day = opts.today || at.slice(0, 10);
+    const old = new Map(before.tasks.map(t => [t.id, t]));
+    for (const t of after.tasks) {
+      const past = old.get(t.id);
+      if (t.progress !== 'completed') delete t.doneAt;
+      else if (past?.progress !== 'completed' || !t.doneAt) t.doneAt = past?.doneAt || day;
+      if (!past) continue;
+      const keys = work.isParent(after, t.id) ? KEPT.filter(key => !FROM_SUBTASKS.includes(key)) : KEPT;
+      const changed = keys.filter(key => !(blank(past[key]) && blank(t[key])) && JSON.stringify(past[key]) !== JSON.stringify(t[key]));
+      if (!changed.length) continue;
+      const was = Object.fromEntries(changed.map(key => [key, past[key] ?? null]));
+      const entries = past.history || [],
+        last = entries.at(-1);
+      // One action is one entry, also when it took several steps.
+      t.history = last?.at === at ? [...entries.slice(0, -1), { at, was: { ...was, ...last.was } }] : [...entries, { at, was }].slice(-MOST_VERSIONS);
+    }
+    return after;
+  }
+  function restoreVersion(plan, id, index, opts = {}) {
+    const task = plan.tasks.find(t => t.id === id);
+    if (!task?.history?.[index]) throw new Error('That version was not found.');
+    const was = Object.assign(
+      {},
+      ...task.history
+        .slice(index)
+        .reverse()
+        .map(entry => entry.was)
+    );
+    if (was.bucketId && !plan.buckets.some(b => b.id === was.bucketId)) delete was.bucketId;
+    return updateTask(plan, id, was, opts);
+  }
+  // A task with subtasks is moved or finished by doing that to its subtasks.
+  function passDown(plan, task, patch, opts) {
+    const rest = { ...patch };
+    for (const key of FROM_SUBTASKS) delete rest[key];
+    const leaves = work.leavesOf(plan, task);
+    let n = plan;
+    if (patch.progress && patch.progress !== task.progress)
+      for (const leaf of leaves) {
+        const isDone = leaf.progress === 'completed';
+        if (patch.progress === 'completed' ? !isDone : isDone || patch.progress === 'not-started')
+          n = updateTask(n, leaf.id, { progress: patch.progress }, opts);
+      }
+    if (!leaves.some(work.end)) {
+      for (const key of ['startDate', 'dueDate']) if (Object.hasOwn(patch, key)) rest[key] = patch[key];
+      return { plan: n, rest };
+    }
+    const day = key => (Object.hasOwn(patch, key) ? date(patch[key]) : task[key]);
+    const from = [day('startDate'), day('dueDate')];
+    if (from[0] === task.startDate && from[1] === task.dueDate) return { plan: n, rest };
+    const by = from[0] && from[1] ? work.daysBetween(task.startDate, from[0]) : NaN;
+    if (by !== (from[1] ? work.daysBetween(task.dueDate, from[1]) : 0)) throw new Error('The dates of this task come from its subtasks. Change those instead.');
+    for (const leaf of leaves) if (leaf.progress !== 'completed' && work.end(leaf)) n = updateTask(n, leaf.id, shifted(leaf, by), opts);
+    return { plan: n, rest };
+  }
+  const shifted = (task, by) => ({
+    startDate: task.startDate ? work.shiftDay(task.startDate, by) : '',
+    dueDate: task.dueDate ? work.shiftDay(task.dueDate, by) : ''
+  });
+
   function addTask(plan, input = {}, opts = {}) {
     const n = clone(plan),
       now = stamp(opts.now);
     const task = work.tidy({ id: opts.id || makeId('task'), ...work.pick(input), ...normalizeTask(input, n.buckets), createdAt: now, updatedAt: now }, n);
     n.tasks.push(task);
     n.updatedAt = now;
-    return work.afterChange(n, task, task, now.slice(0, 10));
+    return remember(plan, work.afterChange(n, task, task, now.slice(0, 10)), opts);
   }
   function updateTask(plan, id, patch = {}, opts = {}) {
+    const own = plan.tasks.find(t => t.id === id);
+    if (!own) throw new Error('Task not found.');
+    // One moment for everything that this change brings about.
+    const options = { ...opts, now: stamp(opts.now) };
+    if (!work.isParent(plan, id)) return updateOne(plan, id, patch, options);
+    const { plan: next, rest } = passDown(plan, own, patch, options);
+    return Object.keys(rest).length ? updateOne(next, id, rest, options) : next;
+  }
+  function updateOne(plan, id, patch, opts) {
     const n = clone(plan),
       i = n.tasks.findIndex(t => t.id === id);
-    if (i < 0) throw new Error('Task not found.');
-    const now = stamp(opts.now),
+    const now = opts.now,
       before = n.tasks[i],
       task = work.tidy({ ...before, ...work.pick(patch), ...normalizeTask({ ...before, ...patch }, n.buckets), updatedAt: now }, n);
     n.tasks[i] = task;
     n.updatedAt = now;
-    return work.afterChange(n, before, task, opts.today || now.slice(0, 10));
+    return remember(plan, work.afterChange(n, before, task, opts.today || now.slice(0, 10)), opts);
   }
+  // The same change for several tasks. `shift` moves them by some days, `addLabel` and `removeLabel` change one label.
+  function updateTasks(plan, ids, { shift, addLabel, removeLabel, ...patch }, opts = {}) {
+    const options = { ...opts, now: stamp(opts.now) };
+    const chosen = plan.tasks.filter(t => ids.includes(t.id));
+    return chosen.reduce((next, { id, title }) => {
+      const t = next.tasks.find(other => other.id === id);
+      const change = { ...patch };
+      // Subtasks that move with a chosen task are not moved twice.
+      if (shift && work.end(t) && !work.above(next, t).some(other => ids.includes(other.id))) Object.assign(change, shifted(t, shift));
+      if (addLabel || removeLabel) change.labels = [...(t.labels || []).filter(label => label !== removeLabel), ...(addLabel ? [addLabel] : [])];
+      if (!Object.keys(change).length) return next;
+      try {
+        return updateTask(next, id, change, options);
+      } catch (error) {
+        throw new Error(title + ': ' + error.message);
+      }
+    }, plan);
+  }
+  const deleteTasks = (plan, ids, opts = {}) => ids.reduce((next, id) => deleteTask(next, id, opts), plan);
+  // Its subtasks are kept and move up one step.
   function deleteTask(plan, id, opts = {}) {
     const n = clone(plan);
+    const parent = n.tasks.find(t => t.id === id)?.parent;
     n.tasks = n.tasks.filter(t => t.id !== id);
+    for (const t of n.tasks)
+      if (t.parent === id) {
+        if (parent) t.parent = parent;
+        else delete t.parent;
+      }
     n.tasks.forEach(t => {
       if (!t.waits) return;
       t.waits = t.waits.filter(other => other !== id);
       if (!t.waits.length) delete t.waits;
     });
     n.updatedAt = stamp(opts.now);
-    return n;
+    work.rollUp(n);
+    return remember(plan, n, opts);
   }
   function filterTasks(plan, options = {}) {
     const q = String(options.query || '')
@@ -221,7 +327,7 @@
   const addFiles = (plan, id, files, opts = {}) => inTask(plan, id, opts, t => ({ files: [...(t.files || []), ...files] }));
   const removeFile = (plan, id, fileId, opts = {}) => inTask(plan, id, opts, t => ({ files: (t.files || []).filter(f => f.id !== fileId) }));
   const filesIn = plans => plans.flatMap(p => p.tasks.flatMap(t => (t.files || []).map(f => f.id)));
-  const { renameLabel, addField, updateField, deleteField, addSprint, updateSprint, deleteSprint, carryOver } = work;
+  const { renameLabel, addField, updateField, deleteField, addSprint, updateSprint, deleteSprint, carryOver, setCalendar } = work;
   const api = {
     renameLabel,
     addField,
@@ -231,6 +337,10 @@
     updateSprint,
     deleteSprint,
     carryOver,
+    setCalendar,
+    updateTasks,
+    deleteTasks,
+    restoreVersion,
     moveTask,
     addStep,
     updateStep,
