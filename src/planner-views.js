@@ -76,7 +76,15 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
       total: tasks.length,
       counts: countProgress(tasks, today)
     });
-    const names = [...new Set(plan.tasks.map(task => task.assignedTo || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b));
+    // People who share a task are counted one by one.
+    const peopleOf = task => {
+      const names = String(task.assignedTo || '')
+        .split(/[,;]/)
+        .map(name => name.trim())
+        .filter(Boolean);
+      return names.length ? names : [''];
+    };
+    const names = [...new Set(plan.tasks.flatMap(peopleOf))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b));
     const counts = countProgress(plan.tasks, today);
     return {
       counts,
@@ -96,7 +104,7 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
       people: names.map(name =>
         row(
           name || 'Unassigned',
-          plan.tasks.filter(task => (task.assignedTo || '') === name)
+          plan.tasks.filter(task => peopleOf(task).includes(name))
         )
       )
     };
@@ -180,7 +188,7 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
     return picture;
   }
 
-  function drawCharts(plan, today, make) {
+  function drawCharts(plan, today, make, more = []) {
     addStyles();
     const data = chartData(plan, today);
     const swatch = id => {
@@ -214,11 +222,12 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
       card('Status', [make('div', { className: 'planner-ring' }, [ring(data.counts, data.left), key])]),
       card('Bucket', bars(data.buckets)),
       card('Priority', bars(data.priorities)),
-      card('Members', bars(data.people))
+      card('Members', bars(data.people)),
+      ...more
     ]);
   }
 
-  function drawSchedule({ tasks, today, month, make, openTask, newTask, moveTask, showMonth }) {
+  function drawSchedule({ tasks, today, month, make, openTask, newTask, moveTask, showMonth, freeDay = () => '', tint = () => '' }) {
     addStyles();
     const TYPE = 'application/x-brightdesk-task';
     const { byDay, unscheduled } = schedule(tasks);
@@ -233,6 +242,7 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
       });
       button.style.setProperty('--chip', colour(stateOf(task, today)));
       button.classList.toggle('is-done', task.progress === 'completed');
+      if (tint(task)) button.classList.add('is-tinted', `is-${tint(task)}`);
       button.addEventListener('click', event => {
         event.stopPropagation();
         openTask(task);
@@ -262,6 +272,9 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
         const cell = make('div', { className: 'planner-day', title: 'Double-click to add a task' }, [time, ...(byDay.get(day.date) || []).map(chip)]);
         cell.classList.toggle('is-outside', !day.inMonth);
         cell.classList.toggle('is-today', day.date === today);
+        const free = freeDay(day.date);
+        cell.classList.toggle('is-free', Boolean(free));
+        if (free && free !== true) time.after(make('small', { className: 'planner-holiday-name', text: free }));
         cell.addEventListener('dblclick', () => newTask(day.date));
         takeDrops(cell, day.date);
         return cell;
