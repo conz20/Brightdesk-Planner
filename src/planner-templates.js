@@ -16,6 +16,10 @@
       id: 'project',
       name: 'Simple project',
       about: 'From the first idea to handing it over',
+      group: 'Work',
+      more: 'A clear path for a small project: agree on the goal, do the work, hand it over and look back.',
+      inside: ['Three buckets: Start, Work and Finish', 'Eight tasks that wait for each other', 'A milestone for handing over'],
+      words: 'simple basic',
       labels: { blue: 'Decision', orange: 'Needs help' },
       buckets: {
         Start: [
@@ -46,6 +50,10 @@
       id: 'launch',
       name: 'Product launch',
       about: 'Get something new ready and tell people about it',
+      group: 'Work',
+      more: 'Bring a new product out on the right day, with the product and the message ready together.',
+      inside: ['Buckets for the product, the message and the launch', 'Launch day as a milestone', 'Labels for marketing and for what must not slip'],
+      words: 'marketing release',
       labels: { purple: 'Marketing', green: 'Product', red: 'Must not slip' },
       buckets: {
         Product: [
@@ -78,6 +86,10 @@
       id: 'event',
       name: 'Event',
       about: 'A party, a meeting or a fair',
+      group: 'Events',
+      more: 'Everything for a party, a meeting or a fair, from choosing a place to saying thank you.',
+      inside: ['Before the event, on the day and afterwards', 'Checklists for food and for the room', 'Labels for what to pay and what is booked'],
+      words: 'party meeting fair',
       labels: { orange: 'To pay', teal: 'Booked' },
       buckets: {
         'Before the event': [
@@ -116,6 +128,10 @@
       id: 'sprints',
       name: 'Software team',
       about: 'A backlog and two sprints of two weeks',
+      group: 'Work',
+      more: 'A board for a software team, with ideas, work, tests and two sprints of two weeks.',
+      inside: ['Two sprints of two weeks', 'Points for every task', 'Labels for bugs, new features and upkeep'],
+      words: 'agile scrum development',
       labels: { red: 'Bug', green: 'New feature', grey: 'Upkeep' },
       sprints: 2,
       fields: [{ name: 'Points', type: 'number' }],
@@ -128,14 +144,21 @@
           ['Settings page', null, 0, { labels: ['green'], sprint: 1, points: 5 }],
           ['Update the libraries', null, 0, { labels: ['grey'], sprint: 1, points: 2 }]
         ],
-        Test: [],
-        Done: []
+        Test: [
+          ['New password', null, 0, { labels: ['green'], sprint: 0, points: 3 }],
+          ['Wrong date on the bill', null, 0, { labels: ['red'], sprint: 0, points: 1 }]
+        ],
+        Done: [['Plan the first sprint', null, 0, { labels: ['grey'], sprint: 0, points: 1 }]]
       }
     },
     {
       id: 'welcome',
       name: 'New team member',
       about: 'The first month of someone new',
+      group: 'Work',
+      more: 'Give a new person in the team a good first month, without forgetting anything.',
+      inside: ['Before day one, the first week and the first month', 'The first day as a milestone', 'Who to meet and what to read'],
+      words: 'onboarding hiring employee',
       labels: { blue: 'To read', green: 'To meet' },
       buckets: {
         'Before day one': [
@@ -158,6 +181,10 @@
       id: 'moving',
       name: 'Moving house',
       about: 'Everything from boxes to new keys',
+      group: 'Home',
+      more: 'Move house calmly: what to do a month before, a week before and on the day.',
+      inside: ['A month before, the week before and moving day', 'A checklist for changing your address', 'What to pay and what not to forget'],
+      words: 'house relocation',
       labels: { orange: 'To pay', red: 'Do not forget' },
       buckets: {
         'A month before': [
@@ -196,16 +223,26 @@
       id: 'week',
       name: 'Work that comes back',
       about: 'Tasks for every day, week and month',
+      group: 'Home',
+      more: 'Tasks that come back by themselves every day, week or month.',
+      inside: ['Every day, every week and every month', 'Tasks that return when they are done'],
+      words: 'routine recurring repeat',
       labels: {},
       buckets: {
-        'Every day': [['Look through messages', 0, 1, { repeat: { unit: 'weekday' } }]],
+        'Every day': [
+          ['Look through messages', 0, 1, { repeat: { unit: 'weekday' } }],
+          ['Tidy the desk', 0, 1, { repeat: { unit: 'weekday' } }],
+          ['Plan tomorrow', 0, 1, { repeat: { unit: 'weekday' } }]
+        ],
         'Every week': [
           ['Team meeting', 0, 1, { repeat: { unit: 'week' } }],
-          ['Plan next week', 4, 1, { repeat: { unit: 'week' } }]
+          ['Plan next week', 4, 1, { repeat: { unit: 'week' } }],
+          ['Water the plants', 2, 1, { repeat: { unit: 'week' } }]
         ],
         'Every month': [
           ['Send invoices', 27, 1, { repeat: { unit: 'month' }, high: true }],
-          ['Check the budget', 28, 1, { repeat: { unit: 'month' } }]
+          ['Check the budget', 28, 1, { repeat: { unit: 'month' } }],
+          ['Order supplies', 20, 1, { repeat: { unit: 'month' } }]
         ]
       }
     },
@@ -213,6 +250,10 @@
       id: 'content',
       name: 'Writing and posts',
       about: 'Follow every text from idea to published',
+      group: 'Work',
+      more: 'Follow every article, post and newsletter from the first idea until it is published.',
+      inside: ['Ideas, Writing, To check and Published', 'Labels for posts, articles and newsletters', 'Where each text goes'],
+      words: 'editorial social media blog',
       labels: { pink: 'Social post', sky: 'Article', yellow: 'Newsletter' },
       fields: [
         {
@@ -222,13 +263,17 @@
         }
       ],
       buckets: {
-        Ideas: [['Five tips from customers', null, 0, { labels: ['sky'] }]],
+        Ideas: [
+          ['Five tips from customers', null, 0, { labels: ['sky'] }],
+          ['A day in the workshop', null, 0, { labels: ['pink'] }],
+          ['Questions people often ask', null, 0, { labels: ['sky'] }]
+        ],
         Writing: [
           ['Monthly newsletter', 0, 5, { labels: ['yellow'], repeat: { unit: 'month' } }],
           ['Behind the scenes', 2, 3, { labels: ['pink'] }]
         ],
-        'To check': [],
-        Published: []
+        'To check': [['Spring offer', 4, 2, { labels: ['yellow'], high: true, steps: ['Read it aloud', 'Check names and prices', 'Choose a picture'] }]],
+        Published: [['Who we are', null, 0, { labels: ['sky'] }]]
       }
     }
   ];
@@ -392,6 +437,13 @@
     if (!found) throw new Error('This template was not found.');
     return write(found);
   };
+  // What the New page shows. "source" is what a picture is compared with.
+  const items = Object.freeze(READY.map(({ id, name, group, more, inside, words }) => ({ id, name, group, about: more, inside, words, pictures: 1 })));
+  const source = id => {
+    const { group, more, inside, words, about, ...rest } = READY.find(item => item.id === id);
+    return rest;
+  };
+
   const LIST = READY.map(({ id, name, about, buckets }) => ({
     id,
     name,
@@ -399,5 +451,11 @@
     buckets: Object.values(buckets).map(tasks => tasks.length)
   }));
 
-  return Object.freeze({ LIST, ready, build });
+  return Object.freeze({
+    items,
+    source,
+    LIST,
+    ready,
+    build
+  });
 });

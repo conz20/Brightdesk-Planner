@@ -67,6 +67,8 @@ window.BrightdeskPlannerDialogs = (() => {
         )
       )
     );
+  // A ready-made plan that starts today, with its own name.
+  const readyPlan = id => templates.build(templates.ready(id), { title: templates.items.find(item => item.id === id).name, start: today() });
   function newPlan(add) {
     let chosen = null;
     let isOwnName = false;
@@ -96,7 +98,14 @@ window.BrightdeskPlannerDialogs = (() => {
     const blank = make('i', { className: 'planner-template-picture is-blank' }, [icon('plus', 24)]);
     list.append(
       card(null, 'Blank plan', 'One bucket and nothing else', blank),
-      ...templates.LIST.map(item => card(() => templates.ready(item.id), item.name, item.about, picture(item.buckets)))
+      ...templates.LIST.map(item =>
+        card(
+          () => templates.ready(item.id),
+          item.name,
+          item.about,
+          Object.assign(window.BrightdeskTemplateGallery.small(item.id), { className: 'planner-template-shot' })
+        )
+      )
     );
     for (const own of readOwn()) {
       const tasks = own.tasks.length;
@@ -337,6 +346,7 @@ window.BrightdeskPlannerDialogs = (() => {
 
   return Object.freeze({
     newPlan,
+    readyPlan,
     keepTemplate,
     nameLabels,
     editFields,

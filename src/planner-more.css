@@ -141,6 +141,7 @@ html.bd-planner .planner-templates { display: grid; grid-template-columns: repea
 html.bd-planner.bd-window .planner-templates .planner-template { display: grid; align-content: start; gap: 3px; box-sizing: border-box; width: 100%; height: 100%; padding: 7px 7px 10px; text-align: left; border: 2px solid var(--bd-rule); border-radius: 8px; }
 html.bd-planner.bd-window .planner-templates .planner-template:hover { background: var(--bd-hover); }
 html.bd-planner.bd-window .planner-templates .planner-template[aria-pressed="true"] { border-color: var(--bd-accent2); }
+html.bd-planner .planner-template-shot { display: block; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 5px; object-fit: cover; object-position: top left; border: 1px solid var(--bd-rule); border-radius: 4px; }
 html.bd-planner .planner-template > b { font-size: 13px; font-weight: 600; }
 html.bd-planner .planner-template > small { color: var(--bd-quiet); font-size: 12px; line-height: 1.35; }
 html.bd-planner .planner-template-picture { display: flex; justify-content: center; gap: 6px; box-sizing: border-box; height: 84px; margin-bottom: 5px; padding: 10px 12px 0; overflow: hidden; background: var(--bd-tint); border-radius: 5px; }
