@@ -51,6 +51,7 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
 - **Still in English:** the buckets and tasks of the ready-made plans, longer button tips and most messages.
 - In Arabic the window runs from right to left.
+- The Home page, with its templates and the start-up setting in Options, is translated too.
 
 The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing.
 
