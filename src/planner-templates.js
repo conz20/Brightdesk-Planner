@@ -275,6 +275,123 @@
         'To check': [['Spring offer', 4, 2, { labels: ['yellow'], high: true, steps: ['Read it aloud', 'Check names and prices', 'Choose a picture'] }]],
         Published: [['Who we are', null, 0, { labels: ['sky'] }]]
       }
+    },
+    {
+      id: 'campaign',
+      name: 'Marketing campaign',
+      about: 'From the idea to counting the results',
+      group: 'Work',
+      more: 'Plan a campaign from the first idea to the last figure, with texts, pictures and the budget in step.',
+      inside: ['Plan, Make, Run and Learn', 'The start as a milestone', 'Labels for each channel'],
+      words: 'advertising social media promotion',
+      labels: { pink: 'Social media', sky: 'Email', orange: 'Print', green: 'Budget' },
+      buckets: {
+        Plan: [
+          ['Decide what we want to reach', 0, 2, { high: true }],
+          ['Choose the people we talk to', 2, 2, { after: ['Decide what we want to reach'] }],
+          ['Set the budget', 2, 3, { labels: ['green'] }]
+        ],
+        Make: [
+          ['Write the message', 4, 4, { after: ['Choose the people we talk to'] }],
+          ['Take photos', 6, 4, { labels: ['pink', 'orange'], steps: ['Choose a place', 'Ask two customers', 'Pick the best ten'] }],
+          ['Design the poster', 10, 4, { after: ['Take photos'], labels: ['orange'] }],
+          ['Prepare the email', 10, 3, { after: ['Write the message'], labels: ['sky'] }]
+        ],
+        Run: [
+          ['Campaign starts', 16, 1, { milestone: true, high: true, after: ['Design the poster', 'Prepare the email'] }],
+          ['Post twice a week', 16, 21, { labels: ['pink'] }]
+        ],
+        Learn: [
+          ['Count visitors and sales', 37, 3, { after: ['Post twice a week'] }],
+          ['Write down what to do better', 40, 1, { after: ['Count visitors and sales'] }]
+        ]
+      }
+    },
+    {
+      id: 'renovation',
+      name: 'Renovation',
+      about: 'A new kitchen or bathroom, step by step',
+      group: 'Home',
+      more: 'Renovate a room in the right order, so nobody has to wait for a pipe or a tile.',
+      inside: ['Plan, Build and Finish', 'Trades that wait for each other', 'Labels for what to order and who comes'],
+      words: 'construction kitchen bathroom building house',
+      labels: { orange: 'To order', blue: 'Electrician', teal: 'Plumber' },
+      buckets: {
+        Plan: [
+          ['Measure the room', 0, 1, { high: true }],
+          ['Get three prices', 1, 7, { after: ['Measure the room'] }],
+          ['Order cupboards and tiles', 8, 3, { after: ['Get three prices'], labels: ['orange'] }]
+        ],
+        Build: [
+          ['Take out the old kitchen', 28, 2, { steps: ['Turn off the water', 'Turn off the power', 'Order a skip'] }],
+          ['New pipes', 30, 2, { after: ['Take out the old kitchen'], labels: ['teal'] }],
+          ['New cables and sockets', 32, 2, { after: ['Take out the old kitchen'], labels: ['blue'] }],
+          ['Tiles and paint', 34, 4, { after: ['New pipes', 'New cables and sockets'] }]
+        ],
+        Finish: [
+          ['Put in the cupboards', 38, 3, { after: ['Tiles and paint', 'Order cupboards and tiles'] }],
+          ['First dinner', 42, 1, { milestone: true, after: ['Put in the cupboards'] }],
+          ['Pay the last bills', 43, 5, { after: ['First dinner'] }]
+        ]
+      }
+    },
+    {
+      id: 'study',
+      name: 'School term',
+      about: 'Tests, essays and projects of one term',
+      group: 'School',
+      more: 'See every test, essay and project of a term, and start early enough.',
+      inside: ['A bucket for each subject', 'Tests as milestones', 'Steps for the long essay'],
+      words: 'university student semester homework',
+      labels: { red: 'Test', yellow: 'Essay', green: 'Project' },
+      buckets: {
+        English: [
+          ['Read the novel', 0, 14],
+          ['Long essay', 14, 14, { labels: ['yellow'], after: ['Read the novel'], high: true, steps: ['Choose a question', 'Write a plan', 'First draft', 'Correct it'] }]
+        ],
+        Maths: [
+          ['Practise ten problems', 1, 1, { repeat: { unit: 'week' } }],
+          ['Maths test', 35, 1, { milestone: true, labels: ['red'] }]
+        ],
+        Science: [
+          ['Plan the experiment', 3, 4, { labels: ['green'] }],
+          ['Do the experiment', 10, 10, { labels: ['green'], after: ['Plan the experiment'] }],
+          ['Write the report', 21, 6, { labels: ['green'], after: ['Do the experiment'] }]
+        ],
+        History: [
+          ['Make a timeline', 7, 5],
+          ['History test', 42, 1, { milestone: true, labels: ['red'], after: ['Make a timeline'] }]
+        ]
+      }
+    },
+    {
+      id: 'fundraiser',
+      name: 'Fundraiser',
+      about: 'Collect money for a club, a school or a good cause',
+      group: 'Events',
+      more: 'Raise money for a club, a school or a good cause, and thank everyone who helped.',
+      inside: ['Prepare, Ask, On the day and Thank you', 'Who to ask and what they gave', 'Counting the money together'],
+      words: 'charity donations nonprofit school club',
+      labels: { purple: 'Sponsor', orange: 'To pay', green: 'Helpers' },
+      buckets: {
+        Prepare: [
+          ['Agree on the goal', 0, 2, { high: true }],
+          ['Check the rules for collecting', 2, 3],
+          ['Find ten helpers', 3, 10, { labels: ['green'] }]
+        ],
+        Ask: [
+          ['Write to local shops', 5, 7, { labels: ['purple'], after: ['Agree on the goal'] }],
+          ['Prizes for the raffle', 10, 10, { labels: ['purple'] }]
+        ],
+        'On the day': [
+          ['Fundraising day', 35, 1, { milestone: true, after: ['Find ten helpers', 'Prizes for the raffle'] }],
+          ['Count the money', 35, 1, { steps: ['Two people count', 'Write it down', 'Take it to the bank'] }]
+        ],
+        'Thank you': [
+          ['Tell everyone the result', 36, 2, { after: ['Fundraising day'] }],
+          ['Thank sponsors and helpers', 38, 4, { after: ['Fundraising day'] }]
+        ]
+      }
     }
   ];
 

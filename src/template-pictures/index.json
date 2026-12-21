@@ -30,5 +30,21 @@
   "content": {
     "made": "c0b9ad222be2350a",
     "pictures": 1
+  },
+  "campaign": {
+    "made": "136ab287f15b58ec",
+    "pictures": 1
+  },
+  "renovation": {
+    "made": "156e45eae8c4b166",
+    "pictures": 1
+  },
+  "study": {
+    "made": "a01342cfb1b3f188",
+    "pictures": 1
+  },
+  "fundraiser": {
+    "made": "5bdc4c663a68baf2",
+    "pictures": 1
   }
 }
