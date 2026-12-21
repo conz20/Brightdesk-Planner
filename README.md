@@ -41,6 +41,20 @@ This product bundles the canonical Brightdesk motion stylesheet locally at `src/
 
 The stylesheet is packaged with the desktop product and does not load from GitHub or another network service at runtime. The `prefers-reduced-motion: reduce` setting disables the shared transitions and spinner animation. Motion does not replace keyboard focus, accessibility semantics or component-specific state handling.
 
+## Languages
+
+The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 16 languages: English (Australia), Arabic, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
+
+- The first time it opens, Planner uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
+- Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
+- Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
+- **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
+- **Still in English:** the buckets and tasks of the ready-made plans, longer button tips and most messages.
+- In Arabic the window runs from right to left.
+- The Home page, with its templates and the start-up setting in Options, is translated too.
+
+The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing.
+
 ## Fonts and text sizes
 
 The Font and Font size boxes are drop-down lists you can scroll through or type in. Choose a font and size for each plan. They are saved with the plan and do not change its tasks.
