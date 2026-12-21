@@ -76,10 +76,11 @@ Benchmark on Linux x64 (two cores): Local task search, 5.4 MB: JavaScript 2.70 m
 
 | System | Result |
 | --- | --- |
-| Windows Server 2025 x64, installer, commit `d5d66d0`, [GitHub job 156116851282](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156116851282) | Passed |
-| Linux x64, deb and AppImage, commit `d5d66d0`, [GitHub job 156116851267](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156116851267) | Passed |
-| macOS arm64, disk image and package, commit `d5d66d0`, [GitHub job 156116851265](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156116851265) | Passed |
+| Windows Server 2025 x64, installer, commit `b547e95`, [GitHub job 156180357143](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156180357143) | Passed |
+| macOS arm64, disk image and package, commit `b547e95`, [GitHub job 156180357112](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156180357112) | Passed |
+| Linux x64, deb and AppImage, commit `b547e95`, [GitHub job 156180357130](https://github.com/conz20/Brightdesk-Planner/actions/jobs/156180357130) | Passed |
 | Later merges of `main`, on Linux x64 from the source | Full test suite, required Rust and offline use passed; the installers are built and tested again in the pull request |
+| macOS on Intel processors | Outstanding: GitHub's free Macs are Apple silicon; the universal build is not yet run on an Intel Mac |
 
 The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
 
