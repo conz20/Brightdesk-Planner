@@ -234,6 +234,8 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 `scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
 
+electron-builder's macOS signing tools use `plist`, which is overridden to **5.2.2** for [GHSA-rwwr-mcmf-whxp](https://github.com/advisories/GHSA-rwwr-mcmf-whxp) (uncontrolled recursion in its binary property-list parser, fixed in 5.0.1). plist 5 is an ES module; Node.js 26 loads it from those CommonJS tools. `tests/plist-override.test.js` checks the lockfile and that property lists still read and write. Regenerating the lockfile also removed leftover entries that no package depends on any more. macOS signing itself has not been run with plist 5 yet.
+
 ## Page start-up check
 
 `tests/page-startup.test.js` loads every page script from `src/index.html` together, the way the window does, and fails if one script stops another from loading, if a script looks up an element the page lacks, or if the Forms workspace markup is left unclosed. The shared service scripts now keep their names out of the global scope, so the Forms, Planner, Database and Workspace modules all load.
