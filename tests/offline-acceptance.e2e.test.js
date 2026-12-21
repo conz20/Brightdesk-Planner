@@ -26,7 +26,7 @@ const root = path.join(__dirname, "..");
 const enabled = process.env.BRIGHTDESK_OFFLINE_E2E === "1";
 
 // The only places the contract lets Planner reach, and only for an update check. Nothing in this
-// scenario asks for one to succeed, so any attempt must be to one of these and carry no list items.
+// scenario asks for one to succeed, so any attempt must be to one of these and carry no plan content.
 const UPDATE_HOSTS = new Set([
   "github.com",
   "api.github.com",
@@ -99,7 +99,7 @@ test(
     assert.equal(
       first.created,
       true,
-      "A new list item should be saved on this device.",
+      "A new task should be saved on this device.",
     );
     assert.equal(
       first.languagePack.installed,
@@ -149,7 +149,7 @@ test(
     );
     assert.ok(
       again.searchFinds >= 1,
-      "Find should locate the list item added offline.",
+      "Search should find the task added offline.",
     );
 
     // OF-009, OF-010: no request may carry the plans, and any request at all may only be an update check.
