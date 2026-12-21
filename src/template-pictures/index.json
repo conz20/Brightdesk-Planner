@@ -46,5 +46,25 @@
   "fundraiser": {
     "made": "5bdc4c663a68baf2",
     "pictures": 1
+  },
+  "weekly-briefing": {
+    "made": "d02b4ce97e7563d7",
+    "pictures": 1
+  },
+  "goals": {
+    "made": "bbbb69cbd2de53c5",
+    "pictures": 1
+  },
+  "project-review": {
+    "made": "745a266a5ce279ed",
+    "pictures": 1
+  },
+  "sprint-review": {
+    "made": "ea696db5b520661c",
+    "pictures": 1
+  },
+  "training": {
+    "made": "8d65d0f4d367604f",
+    "pictures": 1
   }
 }
