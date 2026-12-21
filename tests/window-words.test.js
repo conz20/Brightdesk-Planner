@@ -89,3 +89,10 @@ test('a button that the window translated keeps its own English name', () => {
   assert.equal(window.BrightdeskWindowWords.nameOf(button), 'Data');
 });
 
+
+test('the words of the Home page and its start-up setting are translated', () => {
+  const say = translatorFor('de-DE');
+  assert.equal(say('Start from nothing'), 'Bei null anfangen');
+  assert.equal(say('Start up'), 'Start');
+  assert.equal(say('Show the Home page when Brightdesk Planner starts'), 'Beim Start von Brightdesk Planner die Startseite zeigen');
+});
