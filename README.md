@@ -80,7 +80,7 @@ The Windows, macOS and Linux editions use the same approved Brightdesk interface
 
 These are configured build targets, not confirmation that a package has passed its native build, installation, upgrade and removal checks. Each operating system must pass its own release verification before its download is described as available.
 
-**Terms and first launch:** A valid acceptance of the current Brightdesk Terms and Conditions is required before the product opens. When no current acceptance record exists, a blocking agreement window is shown. Accept continues; declining or closing the window exits the product. This first-use gate is present in the product source for Windows, macOS and Linux. Follow any additional agreement shown by the native installer.
+**Terms and first launch:** You agree to the Brightdesk Terms and Conditions once. On Windows and macOS the installer shows them, so the product opens straight away afterwards. On Linux the product shows them the first time it opens. Accept continues; declining or closing the window exits the product.
 
 **Updates and removal:** The approved product version and feature scope must remain aligned across all operating systems. Update packages must come from the same tested release. Native installation and removal controls can differ by operating system, but the expected outcome is consistent: remove the product without silently deleting local project data. Do not claim update, upgrade or uninstall verification for an operating system until its native workflow has passed.
 
@@ -114,7 +114,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Sprints**: a backlog and sprints beside each other, with the days left and what is done. Unfinished tasks can go to the next sprint in one click.
 - **Fields of your own**: text, number, date, choice, or yes and no. They are in the details of every task, in Grid and in the CSV file.
 - **Ready-made plans**: eight templates to start from, on the day you choose. Any plan can be kept as a template of your own.
-- **Templates with real pictures**: 8 ready-made plans (a simple project, a product launch, an event, a software team, a new team member, moving house, work that comes back, and writing and posts) on the Home and New pages. Search or choose a group, look at a large picture, then press Create. The pictures are taken from Brightdesk Planner itself, in light and dark, so they show what opens. They come with the product and work offline.
+- **Templates with real pictures**: 17 ready-made plans (among them a simple project, a product launch, an event, a software team, a new team member, moving house, work that comes back, and writing and posts) on the Home and New pages. Search or choose a group, look at a large picture, then press Create. The pictures are taken from Brightdesk Planner itself, in light and dark, so they show what opens. They come with the product and work offline. Some carry words or figures from ArtCraft's open-source DeckCraft, under the MIT licence; `THIRD_PARTY_NOTICES.md` has the credit.
 - **Opens on Home, like Word**: the window starts on the Home page, with a blank file, the template pictures and recent work. Back or Esc goes straight to your work, and File > Options > Start up turns this off. `tests/start-on-home.test.js` covers it.
 - **A real picture of the empty file**: like Word, the empty file is the first card among the templates on Home and New, with a picture of what opens, taken from the product itself in light and dark. `npm run templates:pictures blank` takes it again.
 - **Subtasks**: tasks inside tasks, up to ten deep. Dates, progress and hours of the large task come from its subtasks. Grid folds them, and the timeline draws a bracket over them.
@@ -296,7 +296,3 @@ Planner can check for official Brightdesk updates when an internet connection is
 It needs a display, so `npm test` skips it. To run it on Windows or macOS, use `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline`. On Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Planner, and keeps the evidence for 30 days.
 
 The test runs Planner from its source code. The installed builds and update checks against a real release have not been tested offline yet, so the offline-first status stays **Not yet evidenced** until they are.
-
-## Build tool security updates
-
-`package.json` overrides pin the build tools' `semver` 7 to the patched **7.8.6** and `plist` to the patched **5.2.2**, so `npm audit --audit-level=high` passes. Older `semver` 5 and 6 copies used by other build tools are unchanged.

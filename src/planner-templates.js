@@ -275,6 +275,265 @@
         'To check': [['Spring offer', 4, 2, { labels: ['yellow'], high: true, steps: ['Read it aloud', 'Check names and prices', 'Choose a picture'] }]],
         Published: [['Who we are', null, 0, { labels: ['sky'] }]]
       }
+    },
+    {
+      id: 'campaign',
+      name: 'Marketing campaign',
+      about: 'From the idea to counting the results',
+      group: 'Work',
+      more: 'Plan a campaign from the first idea to the last figure, with texts, pictures and the budget in step.',
+      inside: ['Plan, Make, Run and Learn', 'The start as a milestone', 'Labels for each channel'],
+      words: 'advertising social media promotion',
+      labels: { pink: 'Social media', sky: 'Email', orange: 'Print', green: 'Budget' },
+      buckets: {
+        Plan: [
+          ['Decide what we want to reach', 0, 2, { high: true }],
+          ['Choose the people we talk to', 2, 2, { after: ['Decide what we want to reach'] }],
+          ['Set the budget', 2, 3, { labels: ['green'] }]
+        ],
+        Make: [
+          ['Write the message', 4, 4, { after: ['Choose the people we talk to'] }],
+          ['Take photos', 6, 4, { labels: ['pink', 'orange'], steps: ['Choose a place', 'Ask two customers', 'Pick the best ten'] }],
+          ['Design the poster', 10, 4, { after: ['Take photos'], labels: ['orange'] }],
+          ['Prepare the email', 10, 3, { after: ['Write the message'], labels: ['sky'] }]
+        ],
+        Run: [
+          ['Campaign starts', 16, 1, { milestone: true, high: true, after: ['Design the poster', 'Prepare the email'] }],
+          ['Post twice a week', 16, 21, { labels: ['pink'] }]
+        ],
+        Learn: [
+          ['Count visitors and sales', 37, 3, { after: ['Post twice a week'] }],
+          ['Write down what to do better', 40, 1, { after: ['Count visitors and sales'] }]
+        ]
+      }
+    },
+    {
+      id: 'renovation',
+      name: 'Renovation',
+      about: 'A new kitchen or bathroom, step by step',
+      group: 'Home',
+      more: 'Renovate a room in the right order, so nobody has to wait for a pipe or a tile.',
+      inside: ['Plan, Build and Finish', 'Trades that wait for each other', 'Labels for what to order and who comes'],
+      words: 'construction kitchen bathroom building house',
+      labels: { orange: 'To order', blue: 'Electrician', teal: 'Plumber' },
+      buckets: {
+        Plan: [
+          ['Measure the room', 0, 1, { high: true }],
+          ['Get three prices', 1, 7, { after: ['Measure the room'] }],
+          ['Order cupboards and tiles', 8, 3, { after: ['Get three prices'], labels: ['orange'] }]
+        ],
+        Build: [
+          ['Take out the old kitchen', 28, 2, { steps: ['Turn off the water', 'Turn off the power', 'Order a skip'] }],
+          ['New pipes', 30, 2, { after: ['Take out the old kitchen'], labels: ['teal'] }],
+          ['New cables and sockets', 32, 2, { after: ['Take out the old kitchen'], labels: ['blue'] }],
+          ['Tiles and paint', 34, 4, { after: ['New pipes', 'New cables and sockets'] }]
+        ],
+        Finish: [
+          ['Put in the cupboards', 38, 3, { after: ['Tiles and paint', 'Order cupboards and tiles'] }],
+          ['First dinner', 42, 1, { milestone: true, after: ['Put in the cupboards'] }],
+          ['Pay the last bills', 43, 5, { after: ['First dinner'] }]
+        ]
+      }
+    },
+    {
+      id: 'study',
+      name: 'School term',
+      about: 'Tests, essays and projects of one term',
+      group: 'School',
+      more: 'See every test, essay and project of a term, and start early enough.',
+      inside: ['A bucket for each subject', 'Tests as milestones', 'Steps for the long essay'],
+      words: 'university student semester homework',
+      labels: { red: 'Test', yellow: 'Essay', green: 'Project' },
+      buckets: {
+        English: [
+          ['Read the novel', 0, 14],
+          ['Long essay', 14, 14, { labels: ['yellow'], after: ['Read the novel'], high: true, steps: ['Choose a question', 'Write a plan', 'First draft', 'Correct it'] }]
+        ],
+        Maths: [
+          ['Practise ten problems', 1, 1, { repeat: { unit: 'week' } }],
+          ['Maths test', 35, 1, { milestone: true, labels: ['red'] }]
+        ],
+        Science: [
+          ['Plan the experiment', 3, 4, { labels: ['green'] }],
+          ['Do the experiment', 10, 10, { labels: ['green'], after: ['Plan the experiment'] }],
+          ['Write the report', 21, 6, { labels: ['green'], after: ['Do the experiment'] }]
+        ],
+        History: [
+          ['Make a timeline', 7, 5],
+          ['History test', 42, 1, { milestone: true, labels: ['red'], after: ['Make a timeline'] }]
+        ]
+      }
+    },
+    {
+      id: 'fundraiser',
+      name: 'Fundraiser',
+      about: 'Collect money for a club, a school or a good cause',
+      group: 'Events',
+      more: 'Raise money for a club, a school or a good cause, and thank everyone who helped.',
+      inside: ['Prepare, Ask, On the day and Thank you', 'Who to ask and what they gave', 'Counting the money together'],
+      words: 'charity donations nonprofit school club',
+      labels: { purple: 'Sponsor', orange: 'To pay', green: 'Helpers' },
+      buckets: {
+        Prepare: [
+          ['Agree on the goal', 0, 2, { high: true }],
+          ['Check the rules for collecting', 2, 3],
+          ['Find ten helpers', 3, 10, { labels: ['green'] }]
+        ],
+        Ask: [
+          ['Write to local shops', 5, 7, { labels: ['purple'], after: ['Agree on the goal'] }],
+          ['Prizes for the raffle', 10, 10, { labels: ['purple'] }]
+        ],
+        'On the day': [
+          ['Fundraising day', 35, 1, { milestone: true, after: ['Find ten helpers', 'Prizes for the raffle'] }],
+          ['Count the money', 35, 1, { steps: ['Two people count', 'Write it down', 'Take it to the bank'] }]
+        ],
+        'Thank you': [
+          ['Tell everyone the result', 36, 2, { after: ['Fundraising day'] }],
+          ['Thank sponsors and helpers', 38, 4, { after: ['Fundraising day'] }]
+        ]
+      }
+    },
+    // Its words come from the briefing in DeckCraft (MIT, see THIRD_PARTY_NOTICES.md).
+    {
+      id: 'weekly-briefing',
+      name: 'Weekly briefing',
+      about: 'What changed, what is stuck and who does the next thing',
+      group: 'Work',
+      more: 'Run a short weekly check-in from one board: what is done, what needs a decision and what comes next.',
+      inside: ['Shipped, Still open and Next', 'Decisions stand out', 'One risk to retire every week'],
+      words: 'meeting status check-in artcraft deckcraft',
+      labels: { orange: 'Decision', red: 'Risk', green: 'Learned' },
+      buckets: {
+        'Shipped since last time': [
+          ['One concrete change', 0, 2],
+          ['Write down what we learned', 1, 1, { labels: ['green'] }]
+        ],
+        'Still open': [
+          ['The decision we need', 0, 1, { high: true, labels: ['orange'] }],
+          ['Pick the one risk to retire', 0, 2, { labels: ['red'] }]
+        ],
+        Next: [
+          ['Say who owns it', 2, 1, { after: ['The decision we need'] }],
+          ['Do the next thing', 3, 3, { steps: ['Who does it', 'By when', 'How we know it is done'] }],
+          ['Bring one number and one question', 6, 1]
+        ]
+      }
+    },
+    {
+      id: 'goals',
+      name: 'Goals for the quarter',
+      about: 'A few goals, how you measure them and the work behind them',
+      group: 'Work',
+      more: 'Choose three goals for the next three months, say how you will measure each one and plan the work behind it.',
+      inside: ['A column for every goal', 'A result to measure for each', 'A check in the middle and at the end'],
+      words: 'objectives okr key results strategy targets',
+      labels: { purple: 'Result to measure', blue: 'Work', green: 'Check' },
+      buckets: {
+        'Happier customers': [
+          ['Rating of 4.5 out of 5', 89, 1, { labels: ['purple'], milestone: true }],
+          ['Answer every message within a day', 0, 30, { labels: ['blue'], high: true }],
+          ['Ask ten customers what is missing', 7, 14, { labels: ['blue'] }]
+        ],
+        'More orders': [
+          ['400 orders a month', 89, 1, { labels: ['purple'], milestone: true }],
+          ['New photos for the shop', 3, 12, { labels: ['blue'] }],
+          ['Offer for returning customers', 15, 20, { labels: ['blue'], after: ['New photos for the shop'] }]
+        ],
+        'A stronger team': [
+          ['Two people can do every job', 89, 1, { labels: ['purple'], milestone: true }],
+          ['Write down how each job works', 5, 25, { labels: ['blue'], steps: ['Till', 'Packing', 'Orders'] }]
+        ],
+        'Look at it together': [
+          ['Halfway check', 45, 1, { labels: ['green'] }],
+          ['What did we reach?', 88, 1, { labels: ['green'], after: ['Halfway check'] }]
+        ]
+      }
+    },
+    {
+      id: 'project-review',
+      name: 'Look back at a project',
+      about: 'What went well, what did not and what to do differently',
+      group: 'Work',
+      more: 'Sit down together after a project, collect what everyone saw and turn the best ideas into work.',
+      inside: ['What went well and what did not', 'Ideas for the next project', 'Actions with a date'],
+      words: 'retrospective lessons learned review post-mortem',
+      labels: { green: 'Keep', red: 'Stop', blue: 'Try' },
+      buckets: {
+        'What went well': [
+          ['Short talks every morning', null, 0, { labels: ['green'] }],
+          ['The customer saw it early', null, 0, { labels: ['green'] }]
+        ],
+        'What did not': [
+          ['The parts came too late', null, 0, { labels: ['red'], high: true }],
+          ['Too many people in one meeting', null, 0, { labels: ['red'] }]
+        ],
+        'What we learned': [
+          ['Order long before we need it', null, 0, { labels: ['blue'] }],
+          ['One person decides', null, 0, { labels: ['blue'] }]
+        ],
+        'What we will do': [
+          ['Make a list of parts that take long', 2, 5],
+          ['Share this with the other teams', 5, 3],
+          ['Check whether it helped', 60, 1, { milestone: true }]
+        ]
+      }
+    },
+    {
+      id: 'sprint-review',
+      name: 'Look back at a sprint',
+      about: 'Start, stop and keep, in half an hour',
+      group: 'Work',
+      more: 'A quick look back for a software team at the end of two weeks: what to start, stop and keep.',
+      inside: ['Start, Stop and Keep', 'Two promises for the next sprint', 'Short enough for every two weeks'],
+      words: 'retrospective agile scrum software team',
+      labels: { green: 'Keep', red: 'Stop', blue: 'Start' },
+      buckets: {
+        Start: [
+          ['Test on an old computer too', null, 0, { labels: ['blue'] }],
+          ['Write the note before the code', null, 0, { labels: ['blue'] }]
+        ],
+        Stop: [
+          ['New work in the last two days', null, 0, { labels: ['red'], high: true }],
+          ['Leaving questions unanswered', null, 0, { labels: ['red'] }]
+        ],
+        Keep: [
+          ['Working in pairs on hard parts', null, 0, { labels: ['green'] }],
+          ['A quiet Wednesday', null, 0, { labels: ['green'] }]
+        ],
+        'Promises for next time': [
+          ['Nothing new after Wednesday', 1, 13],
+          ['Every question gets an answer the same day', 1, 13]
+        ]
+      }
+    },
+    {
+      id: 'training',
+      name: 'Training plan',
+      about: 'Teach a group something new, from the first idea to the last question',
+      group: 'Work',
+      more: 'Plan a training for your team: what they need, the material, the days and what they can do afterwards.',
+      inside: ['Find out, Prepare, Train and Follow up', 'Material and a trial run', 'A check one month later'],
+      words: 'course learning workshop onboarding skills teacher',
+      labels: { purple: 'Material', orange: 'Book', green: 'Training day' },
+      buckets: {
+        'Find out': [
+          ['Ask what people want to learn', 0, 5, { high: true }],
+          ['Decide what they can do at the end', 5, 2, { after: ['Ask what people want to learn'] }]
+        ],
+        Prepare: [
+          ['Write the exercises', 7, 8, { labels: ['purple'], steps: ['One easy one', 'One from real work', 'One hard one'] }],
+          ['Book the room', 7, 2, { labels: ['orange'] }],
+          ['Trial run with two people', 16, 1, { after: ['Write the exercises'] }]
+        ],
+        Train: [
+          ['First day', 21, 1, { labels: ['green'], milestone: true, after: ['Trial run with two people'] }],
+          ['Second day', 28, 1, { labels: ['green'], milestone: true, after: ['First day'] }]
+        ],
+        'Follow up': [
+          ['Ask how it was', 29, 2],
+          ['Do people use it?', 58, 2, { after: ['Second day'] }]
+        ]
+      }
     }
   ];
 

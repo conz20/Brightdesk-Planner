@@ -95,7 +95,7 @@ window.BrightdeskPlannerDialogs = (() => {
       button.addEventListener('dblclick', () => (name.value.trim() ? button.form.requestSubmit() : name.focus()));
       return button;
     };
-    const blank = make('i', { className: 'planner-template-picture is-blank' }, [icon('plus', 24)]);
+    const blank = Object.assign(window.BrightdeskTemplateGallery.small('blank'), { className: 'planner-template-shot' });
     list.append(
       card(null, 'Blank plan', 'One bucket and nothing else', blank),
       ...templates.LIST.map(item =>
