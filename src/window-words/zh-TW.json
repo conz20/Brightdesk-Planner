@@ -355,5 +355,17 @@
   "Fit sheet on one page": "將工作表放入單一頁面",
   "Shrink it to one page": "縮小為一頁",
   "Fit all columns on one page": "將所有欄放入單一頁面",
-  "Shrink it to one page wide": "縮小為一頁寬"
+  "Shrink it to one page wide": "縮小為一頁寬",
+  "Delete this template": "刪除這個範本",
+  "Labels in this plan": "這個計畫中的標籤",
+  "Delete this field": "刪除這個欄位",
+  "Effort": "工作量",
+  "Baselines": "基準",
+  "Working days and holidays": "工作日與假日",
+  "Choose the colour": "選擇色彩",
+  "This file could not be opened": "無法開啟這個檔案",
+  "Show the tasks that cannot be late without moving the end of the plan": "顯示一延誤就會推遲計畫結束的工作",
+  "Give this task a date": "為這項工作設定日期",
+  "Double-click to add a task": "按兩下以新增工作",
+  "Keep the plan as it is now, and see later what moved": "保留計畫現在的樣子，之後再看哪些有變動"
 }

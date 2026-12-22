@@ -355,5 +355,17 @@
   "Fit sheet on one page": "शीट को एक पेज पर फ़िट करें",
   "Shrink it to one page": "इसे एक पेज तक छोटा करें",
   "Fit all columns on one page": "सभी कॉलम एक पेज पर फ़िट करें",
-  "Shrink it to one page wide": "इसे एक पेज की चौड़ाई तक छोटा करें"
+  "Shrink it to one page wide": "इसे एक पेज की चौड़ाई तक छोटा करें",
+  "Delete this template": "यह टेम्पलेट हटाएँ",
+  "Labels in this plan": "इस योजना के लेबल",
+  "Delete this field": "यह फ़ील्ड हटाएँ",
+  "Effort": "प्रयास",
+  "Baselines": "बेसलाइन",
+  "Working days and holidays": "कार्य दिवस और छुट्टियाँ",
+  "Choose the colour": "रंग चुनें",
+  "This file could not be opened": "यह फ़ाइल खोली नहीं जा सकी",
+  "Show the tasks that cannot be late without moving the end of the plan": "वे कार्य दिखाएँ जिनमें देर होने पर योजना का अंत आगे खिसक जाएगा",
+  "Give this task a date": "इस कार्य को एक तारीख दें",
+  "Double-click to add a task": "कार्य जोड़ने के लिए डबल-क्लिक करें",
+  "Keep the plan as it is now, and see later what moved": "योजना को अभी जैसी है वैसी रखें, और बाद में देखें कि क्या खिसका"
 }

@@ -355,5 +355,17 @@
   "Fit sheet on one page": "Vừa trang tính trên một trang",
   "Shrink it to one page": "Thu nhỏ còn một trang",
   "Fit all columns on one page": "Vừa tất cả các cột trên một trang",
-  "Shrink it to one page wide": "Thu nhỏ còn bề rộng một trang"
+  "Shrink it to one page wide": "Thu nhỏ còn bề rộng một trang",
+  "Delete this template": "Xóa mẫu này",
+  "Labels in this plan": "Nhãn trong kế hoạch này",
+  "Delete this field": "Xóa trường này",
+  "Effort": "Công sức",
+  "Baselines": "Đường cơ sở",
+  "Working days and holidays": "Ngày làm việc và ngày nghỉ",
+  "Choose the colour": "Chọn màu",
+  "This file could not be opened": "Không thể mở tệp này",
+  "Show the tasks that cannot be late without moving the end of the plan": "Hiện các công việc không thể trễ mà không đẩy lùi ngày kết thúc kế hoạch",
+  "Give this task a date": "Đặt ngày cho công việc này",
+  "Double-click to add a task": "Bấm đúp để thêm công việc",
+  "Keep the plan as it is now, and see later what moved": "Giữ kế hoạch như hiện tại, và xem sau những gì đã thay đổi"
 }
