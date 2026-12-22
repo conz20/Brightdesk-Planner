@@ -69,6 +69,43 @@
     return { ...next, calendar: { days: kept, holidays: free.sort((one, two) => one.start.localeCompare(two.start)) } };
   }
 
+  /* ---------- how tasks belong together ---------- */
+  // Everything that links tasks, found in one pass, so a long plan is not searched again for every task.
+  function linksOf(plan) {
+    const byId = new Map();
+    const children = new Map();
+    const after = new Map();
+    const add = (map, id, task) => (map.has(id) ? map.get(id).push(task) : map.set(id, [task]));
+    for (const task of plan.tasks) {
+      if (!byId.has(task.id)) byId.set(task.id, task);
+      if (task.parent !== undefined) add(children, task.parent, task);
+      for (const id of new Set(task.waits || [])) add(after, id, task);
+    }
+    const links = {
+      byId,
+      children: id => children.get(id) || [],
+      after: id => after.get(id) || [],
+      above(task) {
+        const found = [];
+        for (let next = byId.get(task.parent); next; next = byId.get(next.parent)) found.push(next);
+        return found;
+      },
+      leaves(task) {
+        const inside = [];
+        const walk = id => links.children(id).forEach(other => (children.has(other.id) ? walk(other.id) : inside.push(other)));
+        walk(task.id);
+        return inside.length ? inside : [task];
+      }
+    };
+    // The deepest parents come first, because the ones above them are made from them.
+    links.parents = plan.tasks
+      .filter(task => children.has(task.id))
+      .map(task => [task, links.above(task).length])
+      .sort(([, one], [, two]) => two - one)
+      .map(([task]) => task);
+    return links;
+  }
+
   /* ---------- subtasks ---------- */
   const isDoneTask = task => task.progress === 'completed';
   const childrenOf = (plan, id) => plan.tasks.filter(task => task.parent === id);
@@ -101,11 +138,10 @@
     return tasks.filter(top).flatMap(task => walk(task, 0));
   }
   // Dates, progress and hours of a task come from its subtasks. Gives the tasks that got another last day.
-  function rollUp(plan) {
-    const parents = plan.tasks.filter(task => isParent(plan, task.id)).sort((one, two) => above(plan, two).length - above(plan, one).length);
+  function rollUp(plan, links = linksOf(plan), parents = links.parents) {
     const moved = [];
     for (const task of parents) {
-      const inside = childrenOf(plan, task.id);
+      const inside = links.children(task.id);
       const last = end(task);
       const dated = inside.filter(end);
       if (dated.length) {
@@ -275,9 +311,18 @@
 
   /* ---------- tasks that wait for other tasks ---------- */
   const followers = (plan, id) => plan.tasks.filter(task => task.waits?.includes(id));
-  // Whether moving the beginning of one task can move the end of another. A task with subtasks begins with all of them
-  // and ends with the last one.
-  function leadsTo(plan, from, to) {
+  // What follows when the beginning or the end of a task moves. A task with subtasks begins with all of them and ends
+  // with the last one.
+  function movesOf(links, id, side) {
+    if (side === 'begin') {
+      const inside = links.children(id);
+      return inside.length ? inside.map(task => [task.id, 'begin']) : [[id, 'end']];
+    }
+    const parent = links.byId.get(id)?.parent;
+    return [...links.after(id).map(task => [task.id, 'begin']), ...(parent ? [[parent, 'end']] : [])];
+  }
+  // Whether moving the beginning of one task can move the end of another.
+  function leadsTo(plan, from, to, links = linksOf(plan)) {
     if (from === to) return true;
     const seen = new Set();
     const waiting = [[from, 'begin']];
@@ -286,21 +331,40 @@
       const key = `${side} ${id}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      if (side === 'begin') {
-        const inside = childrenOf(plan, id);
-        waiting.push(...(inside.length ? inside.map(task => [task.id, 'begin']) : [[id, 'end']]));
-        continue;
-      }
-      if (id === to) return true;
-      const parent = plan.tasks.find(task => task.id === id)?.parent;
-      waiting.push(...followers(plan, id).map(task => [task.id, 'begin']), ...(parent ? [[parent, 'end']] : []));
+      if (side === 'end' && id === to) return true;
+      waiting.push(...movesOf(links, id, side));
     }
     return false;
   }
-  const hasLoop = plan => plan.tasks.some(task => task.waits?.some(id => leadsTo(plan, task.id, id)));
+  // Whether any task would wait for itself. Every place is visited once, however many tasks wait.
+  function hasLoop(plan) {
+    const links = linksOf(plan);
+    const done = new Map();
+    for (const task of plan.tasks) {
+      const path = [];
+      const enter = (id, side) => {
+        const key = `${side} ${id}`;
+        if (done.has(key)) return done.get(key) === false;
+        done.set(key, false);
+        path.push({ key, next: movesOf(links, id, side) });
+        return false;
+      };
+      enter(task.id, 'begin');
+      while (path.length) {
+        const here = path.at(-1);
+        const step = here.next.pop();
+        if (!step) {
+          done.set(here.key, true);
+          path.pop();
+        } else if (enter(...step)) return true;
+      }
+    }
+    return false;
+  }
   function cleanWaits(waits, plan, id) {
     const known = [...new Set(waits || [])].filter(other => plan.tasks.some(task => task.id === other));
-    if (known.some(other => leadsTo(plan, id, other))) throw new Error('These tasks would wait for each other.');
+    const links = known.length ? linksOf(plan) : null;
+    if (known.some(other => leadsTo(plan, id, other, links))) throw new Error('These tasks would wait for each other.');
     return known.length ? known : undefined;
   }
   // The day after the task before it. A milestone takes no time, so it can be on the last day of that task.
@@ -309,13 +373,14 @@
   const waitsFor = (plan, task) => plan.tasks.filter(other => task.waits?.includes(other.id) && isOpen(other));
   // Tasks that would begin too early move along and keep their length. Nothing is ever moved forward by itself.
   function settle(plan, ids) {
-    const waiting = [...ids, ...rollUp(plan)];
-    const openOf = task => leavesOf(plan, task).filter(other => isOpen(other) && begin(other));
-    while (waiting.length) {
-      const id = waiting.shift();
-      const before = plan.tasks.find(task => task.id === id);
+    const links = linksOf(plan);
+    const place = new Map(links.parents.map((task, index) => [task, index]));
+    const waiting = [...ids, ...rollUp(plan, links)];
+    const openOf = task => links.leaves(task).filter(other => isOpen(other) && begin(other));
+    for (let turn = 0; turn < waiting.length; turn += 1) {
+      const before = links.byId.get(waiting[turn]);
       if (!before || !end(before)) continue;
-      for (const after of followers(plan, before.id)) {
+      for (const after of links.after(before.id)) {
         const moving = openOf(after);
         if (!moving.length) continue;
         const now = moving.map(begin).sort()[0];
@@ -332,38 +397,65 @@
           if (task.dueDate) task.dueDate = last;
           waiting.push(task.id);
         }
-        waiting.push(after.id, ...rollUp(plan));
+        // Only what is above the moved tasks can have changed.
+        const changed = [...new Set(moving.flatMap(links.above))].sort((one, two) => place.get(one) - place.get(two));
+        waiting.push(after.id, ...rollUp(plan, links, changed));
       }
     }
     return plan;
   }
   // How many days each unfinished task can be late before the whole plan ends later. None: it is on the critical path.
   function slackOf(plan) {
-    const tasks = plan.tasks.filter(task => isOpen(task) && end(task) && !isParent(plan, task.id));
+    const links = linksOf(plan);
+    const parents = new Set(links.parents);
+    const tasks = plan.tasks.filter(task => isOpen(task) && end(task) && !parents.has(task));
+    const counted = new Set(tasks);
     const last = tasks.reduce((late, task) => (end(task) > late ? end(task) : late), '');
-    const known = new Map();
-    const slack = task => {
-      if (known.has(task.id)) return known.get(task.id);
-      const limits = [task, ...above(plan, task)]
-        .flatMap(item => followers(plan, item.id))
-        .flatMap(after => {
-          const inside = leavesOf(plan, after).filter(other => tasks.includes(other));
-          if (!inside.length) return [];
-          // All subtasks move together, so the one with the least room decides.
-          const first = addWorkdays(plan, inside.map(begin).sort()[0], Math.min(...inside.map(slack)));
-          return [gap(task, after) ? addWorkdays(plan, shiftDay(first, -1), -0) : first].map(day => nearWorkday(plan, day, -1));
-        });
-      const day = [last, ...limits].sort()[0];
-      const room = day > end(task) ? workdays(plan, shiftDay(end(task), 1), day) : 0;
-      known.set(task.id, room);
-      return room;
+    const rooms = new Map();
+    const followed = new Map();
+    const nextOf = task => {
+      if (!followed.has(task)) {
+        const groups = [task, ...links.above(task)]
+          .flatMap(item => links.after(item.id))
+          .map(after => ({ after, inside: links.leaves(after).filter(other => counted.has(other)) }));
+        followed.set(
+          task,
+          groups.filter(({ inside }) => inside.length)
+        );
+      }
+      return followed.get(task);
     };
-    const rooms = new Map(tasks.map(task => [task.id, slack(task)]));
-    for (const task of plan.tasks) {
-      if (rooms.has(task.id) || !isOpen(task) || !end(task)) continue;
-      rooms.set(task.id, Math.min(...leavesOf(plan, task).map(other => rooms.get(other.id) ?? Infinity)));
+    function roomOf(task) {
+      const limits = nextOf(task).map(({ after, inside }) => {
+        // All subtasks move together, so the one with the least room decides. In a damaged plan that goes in a circle there is none.
+        const least = inside.reduce((room, other) => Math.min(room, rooms.get(other.id) ?? 0), Infinity);
+        const first = addWorkdays(plan, inside.map(begin).sort()[0], least);
+        return nearWorkday(plan, gap(task, after) ? addWorkdays(plan, shiftDay(first, -1), -0) : first, -1);
+      });
+      const day = [last, ...limits].sort()[0];
+      return day > end(task) ? workdays(plan, shiftDay(end(task), 1), day) : 0;
     }
-    return rooms;
+    // The tasks that follow are worked out first. A list instead of calls inside calls, so a long chain fits.
+    const begun = new Set();
+    for (const task of tasks) {
+      const path = [task];
+      while (path.length) {
+        const here = path.at(-1);
+        const open = begun.has(here) ? [] : nextOf(here).flatMap(({ inside }) => inside.filter(other => !begun.has(other)));
+        begun.add(here);
+        if (open.length) path.push(...open);
+        else {
+          path.pop();
+          if (!rooms.has(here.id)) rooms.set(here.id, roomOf(here));
+        }
+      }
+    }
+    const inOrderOfPlan = new Map(tasks.map(task => [task.id, rooms.get(task.id)]));
+    for (const task of plan.tasks) {
+      if (inOrderOfPlan.has(task.id) || !isOpen(task) || !end(task)) continue;
+      inOrderOfPlan.set(task.id, Math.min(...links.leaves(task).map(other => inOrderOfPlan.get(other.id) ?? Infinity)));
+    }
+    return inOrderOfPlan;
   }
 
   /* ---------- sprints ---------- */

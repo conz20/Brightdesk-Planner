@@ -245,30 +245,31 @@
     work.rollUp(n);
     return remember(plan, n, opts);
   }
-  function filterTasks(plan, options = {}) {
+  // Everything a search looks through, as one text. The Rust search and the JavaScript search both use it.
+  function searchText(plan, task) {
+    return [
+      task.title,
+      task.description,
+      task.assignedTo,
+      ...(task.labels || []).map(l => work.labelName(plan, l)),
+      ...Object.values(task.fields || {}),
+      ...(task.steps || []).map(s => s.text),
+      ...(task.comments || []).map(c => c.text),
+      ...(task.files || []).map(f => f.name)
+    ].join(' ');
+  }
+  function filterTasks(plan, options = {}, matchedTaskIds) {
     const q = String(options.query || '')
       .toLowerCase()
       .trim();
+    const matched = Array.isArray(matchedTaskIds) ? new Set(matchedTaskIds) : null;
     return plan.tasks.filter(
       t =>
         (!options.bucketId || t.bucketId === options.bucketId) &&
         (!options.progress || t.progress === options.progress) &&
         (!options.priority || t.priority === options.priority) &&
         (!options.label || (t.labels || []).includes(options.label)) &&
-        (!q ||
-          [
-            t.title,
-            t.description,
-            t.assignedTo,
-            ...(t.labels || []).map(l => work.labelName(plan, l)),
-            ...Object.values(t.fields || {}),
-            ...(t.steps || []).map(s => s.text),
-            ...(t.comments || []).map(c => c.text),
-            ...(t.files || []).map(f => f.name)
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(q))
+        (!q || (matched ? matched.has(t.id) : searchText(plan, t).toLowerCase().includes(q)))
     );
   }
   // Another due day takes the start along, so a task keeps its length.
@@ -360,6 +361,7 @@
     addTask,
     updateTask,
     deleteTask,
+    searchText,
     filterTasks
   };
   if (typeof window !== 'undefined') window.BrightdeskPlannerService = api;

@@ -8,7 +8,9 @@
     query = '',
     progress = '',
     priority = '',
-    label = '';
+    label = '',
+    nativeSearchCache = null,
+    nativeSearchToken = 0;
   try {
     const data = JSON.parse(localStorage.getItem('brightdesk-planner-v1') || '[]');
     if (Array.isArray(data)) {
@@ -132,7 +134,12 @@
       };
       head.append(remove);
       column.append(head);
-      const tasks = window.BrightdeskPlannerService.filterTasks(p, { bucketId: bucket.id, query, progress, priority, label });
+      const tasks = window.BrightdeskPlannerService.filterTasks(
+        p,
+        { bucketId: bucket.id, query, progress, priority, label },
+        // A changed plan is another object, so matches found in an older one are never used.
+        nativeSearchCache?.plan === p && nativeSearchCache.query === query ? nativeSearchCache.taskIds : undefined
+      );
       tasks.forEach(task => {
         const card = document.createElement('article');
         card.className = 'planner-task-card';
@@ -267,9 +274,32 @@
       $('planner-status').textContent = err.message;
     }
   });
+  const isAscii = text => !/[^\x00-\x7f]/.test(text);
+  // Large plans are searched by the local Rust engine. The JavaScript results are already on screen.
+  async function runNativePlannerSearch(token, plan, searched) {
+    try {
+      const info = await window.brightdesk.getNativeEngineInfo();
+      if (token !== nativeSearchToken || info?.native !== true) return;
+      const texts = plan.tasks.map(task => window.BrightdeskPlannerService.searchText(plan, task));
+      const bytes = texts.reduce((total, text) => total + text.length + 1, 0);
+      if (bytes < 5 * 1024 * 1024 || bytes > 8 * 1024 * 1024 || texts.length > 10_000) return;
+      if (texts.some(text => text.includes('\0') || !isAscii(text))) return;
+      const matches = await window.brightdesk.searchTextMatchesPacked(searched.trim(), texts.join('\0'));
+      if (token !== nativeSearchToken || current() !== plan || query !== searched) return;
+      nativeSearchCache = { plan, query: searched, taskIds: matches.map(index => plan.tasks[index]?.id).filter(Boolean) };
+      render();
+    } catch (error) {
+      console.warn('The Rust search was not used.', error);
+    }
+  }
   $('planner-search').addEventListener('input', e => {
     query = e.target.value;
+    nativeSearchCache = null;
+    const token = ++nativeSearchToken;
     render();
+    const plan = current();
+    if (!plan || plan.tasks.length < 100 || !query.trim() || query.length > 256 || !isAscii(query)) return;
+    void runNativePlannerSearch(token, plan, query);
   });
   $('planner-progress-filter').addEventListener('change', e => {
     progress = e.target.value;
