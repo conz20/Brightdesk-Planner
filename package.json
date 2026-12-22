@@ -16,6 +16,7 @@
     "check:node": "node scripts/check-node24.js",
     "start": "electron .",
     "test": "node --test",
+    "test:offline": "node --test tests/offline-acceptance.e2e.test.js",
     "dist": "npm run native:build && npm run verify:licenses && electron-builder --publish never",
     "dist:win": "npm run native:build && npm run verify:licenses && node scripts/build-app.js planner win",
     "dist:mac": "npm run native:build && npm run verify:licenses && node scripts/build-app.js planner mac",
