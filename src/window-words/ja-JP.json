@@ -355,5 +355,17 @@
   "Fit sheet on one page": "シートを 1 ページに印刷",
   "Shrink it to one page": "1 ページに収まるように縮小します",
   "Fit all columns on one page": "すべての列を 1 ページに印刷",
-  "Shrink it to one page wide": "1 ページの幅に収まるように縮小します"
+  "Shrink it to one page wide": "1 ページの幅に収まるように縮小します",
+  "Delete this template": "このテンプレートを削除",
+  "Labels in this plan": "このプランのラベル",
+  "Delete this field": "このフィールドを削除",
+  "Effort": "作業量",
+  "Baselines": "基準計画",
+  "Working days and holidays": "稼働日と休日",
+  "Choose the colour": "色を選択",
+  "This file could not be opened": "このファイルを開けませんでした",
+  "Show the tasks that cannot be late without moving the end of the plan": "遅れるとプランの終了がずれるタスクを表示",
+  "Give this task a date": "このタスクに日付を設定",
+  "Double-click to add a task": "ダブルクリックしてタスクを追加",
+  "Keep the plan as it is now, and see later what moved": "現在のプランを保存し、あとで何が動いたかを確認"
 }

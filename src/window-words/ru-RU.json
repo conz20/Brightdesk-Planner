@@ -355,5 +355,17 @@
   "Fit sheet on one page": "Вписать лист в одну страницу",
   "Shrink it to one page": "Уменьшить до одной страницы",
   "Fit all columns on one page": "Вписать все столбцы в одну страницу",
-  "Shrink it to one page wide": "Уменьшить до ширины одной страницы"
+  "Shrink it to one page wide": "Уменьшить до ширины одной страницы",
+  "Delete this template": "Удалить этот шаблон",
+  "Labels in this plan": "Метки этого плана",
+  "Delete this field": "Удалить это поле",
+  "Effort": "Трудозатраты",
+  "Baselines": "Базовые планы",
+  "Working days and holidays": "Рабочие дни и праздники",
+  "Choose the colour": "Выбрать цвет",
+  "This file could not be opened": "Не удалось открыть этот файл",
+  "Show the tasks that cannot be late without moving the end of the plan": "Показать задачи, задержка которых сдвинет окончание плана",
+  "Give this task a date": "Назначить этой задаче дату",
+  "Double-click to add a task": "Дважды щёлкните, чтобы добавить задачу",
+  "Keep the plan as it is now, and see later what moved": "Сохранить план в текущем виде и позже посмотреть, что сдвинулось"
 }

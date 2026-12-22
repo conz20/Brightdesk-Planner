@@ -355,5 +355,17 @@
   "Fit sheet on one page": "ملاءمة الورقة في صفحة واحدة",
   "Shrink it to one page": "تصغيرها إلى صفحة واحدة",
   "Fit all columns on one page": "ملاءمة كل الأعمدة في صفحة واحدة",
-  "Shrink it to one page wide": "تصغيرها إلى عرض صفحة واحدة"
+  "Shrink it to one page wide": "تصغيرها إلى عرض صفحة واحدة",
+  "Delete this template": "حذف هذا القالب",
+  "Labels in this plan": "التسميات في هذه الخطة",
+  "Delete this field": "حذف هذا الحقل",
+  "Effort": "الجهد",
+  "Baselines": "خطوط الأساس",
+  "Working days and holidays": "أيام العمل والعطلات",
+  "Choose the colour": "اختر اللون",
+  "This file could not be opened": "تعذّر فتح هذا الملف",
+  "Show the tasks that cannot be late without moving the end of the plan": "أظهر المهام التي لا يمكن أن تتأخر دون تحريك نهاية الخطة",
+  "Give this task a date": "أعطِ هذه المهمة تاريخًا",
+  "Double-click to add a task": "انقر نقرًا مزدوجًا لإضافة مهمة",
+  "Keep the plan as it is now, and see later what moved": "احتفظ بالخطة كما هي الآن، وانظر لاحقًا ما الذي تغيّر"
 }

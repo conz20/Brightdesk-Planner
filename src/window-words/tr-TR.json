@@ -355,5 +355,17 @@
   "Fit sheet on one page": "Sayfayı bir kâğıda sığdır",
   "Shrink it to one page": "Tek sayfaya küçült",
   "Fit all columns on one page": "Tüm sütunları bir sayfaya sığdır",
-  "Shrink it to one page wide": "Bir sayfa genişliğine küçült"
+  "Shrink it to one page wide": "Bir sayfa genişliğine küçült",
+  "Delete this template": "Bu şablonu sil",
+  "Labels in this plan": "Bu plandaki etiketler",
+  "Delete this field": "Bu alanı sil",
+  "Effort": "Efor",
+  "Baselines": "Temel planlar",
+  "Working days and holidays": "Çalışma günleri ve tatiller",
+  "Choose the colour": "Rengi seç",
+  "This file could not be opened": "Bu dosya açılamadı",
+  "Show the tasks that cannot be late without moving the end of the plan": "Gecikirse planın bitişini kaydıracak görevleri göster",
+  "Give this task a date": "Bu göreve bir tarih ver",
+  "Double-click to add a task": "Görev eklemek için çift tıklayın",
+  "Keep the plan as it is now, and see later what moved": "Planı şimdiki haliyle saklayın, sonra neyin kaydığını görün"
 }

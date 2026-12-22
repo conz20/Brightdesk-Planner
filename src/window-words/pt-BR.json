@@ -355,5 +355,17 @@
   "Fit sheet on one page": "Ajustar planilha em uma página",
   "Shrink it to one page": "Reduzir para uma página",
   "Fit all columns on one page": "Ajustar todas as colunas em uma página",
-  "Shrink it to one page wide": "Reduzir para a largura de uma página"
+  "Shrink it to one page wide": "Reduzir para a largura de uma página",
+  "Delete this template": "Excluir este modelo",
+  "Labels in this plan": "Rótulos deste plano",
+  "Delete this field": "Excluir este campo",
+  "Effort": "Esforço",
+  "Baselines": "Linhas de base",
+  "Working days and holidays": "Dias úteis e feriados",
+  "Choose the colour": "Escolher a cor",
+  "This file could not be opened": "Não foi possível abrir este arquivo",
+  "Show the tasks that cannot be late without moving the end of the plan": "Mostrar as tarefas que não podem atrasar sem mover o fim do plano",
+  "Give this task a date": "Dar uma data a esta tarefa",
+  "Double-click to add a task": "Clique duas vezes para adicionar uma tarefa",
+  "Keep the plan as it is now, and see later what moved": "Manter o plano como está agora e ver depois o que mudou"
 }

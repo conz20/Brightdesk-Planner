@@ -355,5 +355,17 @@
   "Fit sheet on one page": "Blatt auf einer Seite darstellen",
   "Shrink it to one page": "Auf eine Seite verkleinern",
   "Fit all columns on one page": "Alle Spalten auf einer Seite darstellen",
-  "Shrink it to one page wide": "Auf eine Seitenbreite verkleinern"
+  "Shrink it to one page wide": "Auf eine Seitenbreite verkleinern",
+  "Delete this template": "Diese Vorlage löschen",
+  "Labels in this plan": "Bezeichnungen in diesem Plan",
+  "Delete this field": "Dieses Feld löschen",
+  "Effort": "Aufwand",
+  "Baselines": "Basispläne",
+  "Working days and holidays": "Arbeitstage und Feiertage",
+  "Choose the colour": "Die Farbe wählen",
+  "This file could not be opened": "Diese Datei konnte nicht geöffnet werden",
+  "Show the tasks that cannot be late without moving the end of the plan": "Die Aufgaben zeigen, die sich nicht verspäten dürfen, ohne das Planende zu verschieben",
+  "Give this task a date": "Dieser Aufgabe ein Datum geben",
+  "Double-click to add a task": "Doppelklicken, um eine Aufgabe hinzuzufügen",
+  "Keep the plan as it is now, and see later what moved": "Den Plan so behalten, wie er jetzt ist, und später sehen, was sich verschoben hat"
 }

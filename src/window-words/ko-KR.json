@@ -355,5 +355,17 @@
   "Fit sheet on one page": "한 페이지에 시트 맞추기",
   "Shrink it to one page": "한 페이지로 축소합니다",
   "Fit all columns on one page": "한 페이지에 모든 열 맞추기",
-  "Shrink it to one page wide": "한 페이지 너비로 축소합니다"
+  "Shrink it to one page wide": "한 페이지 너비로 축소합니다",
+  "Delete this template": "이 템플릿 삭제",
+  "Labels in this plan": "이 계획의 레이블",
+  "Delete this field": "이 필드 삭제",
+  "Effort": "작업량",
+  "Baselines": "기준 계획",
+  "Working days and holidays": "근무일과 휴일",
+  "Choose the colour": "색 선택",
+  "This file could not be opened": "이 파일을 열 수 없습니다",
+  "Show the tasks that cannot be late without moving the end of the plan": "늦어지면 계획 종료가 밀리는 작업 표시",
+  "Give this task a date": "이 작업에 날짜 지정",
+  "Double-click to add a task": "두 번 클릭해 작업 추가",
+  "Keep the plan as it is now, and see later what moved": "지금 계획을 그대로 보관하고 나중에 무엇이 움직였는지 확인"
 }
