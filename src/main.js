@@ -87,6 +87,37 @@ ipcMain.handle('native:rank-embeddings', (event, query, candidates, limit) => {
   return nativeEngine.rankEmbeddings(query, candidates, limit);
 });
 
+ipcMain.handle('native:search-text-matches', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (!Array.isArray(candidates) || candidates.length > 10_000) {
+    throw new TypeError('The local task-search request contains too many fields.');
+  }
+  let totalBytes = 0;
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.codePointAt(0) > 127)) {
+      throw new TypeError('The local task-search fields must contain ASCII text.');
+    }
+    totalBytes += Buffer.byteLength(candidate, 'utf8');
+    if (totalBytes > 8 * 1024 * 1024) {
+      throw new RangeError('The local task-search request exceeds 8 MiB.');
+    }
+  }
+  return nativeEngine.searchTextMatches(query, candidates);
+});
+ipcMain.handle('native:search-text-matches-packed', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > 8 * 1024 * 1024) {
+    throw new TypeError('The packed local task-search text must be ASCII and no larger than 8 MiB.');
+  }
+  return nativeEngine.searchTextMatchesPacked(query, candidates);
+});
+
 
 function termsFilePath() { return path.join(app.getAppPath(), 'TERMS_AND_CONDITIONS.txt'); }
 async function readTerms() { return fs.readFile(termsFilePath(), 'utf8'); }

@@ -16,6 +16,8 @@ contextBridge.exposeInMainWorld('brightdesk', {
   normalizeEmbedding: (values) => ipcRenderer.invoke('native:normalize-embedding', values),
   cosineSimilarity: (left, right) => ipcRenderer.invoke('native:cosine-similarity', left, right),
   rankEmbeddings: (query, candidates, limit) => ipcRenderer.invoke('native:rank-embeddings', query, candidates, limit),
+  searchTextMatches: (query, candidates) => ipcRenderer.invoke('native:search-text-matches', query, candidates),
+  searchTextMatchesPacked: (query, candidates) => ipcRenderer.invoke('native:search-text-matches-packed', query, candidates),
   setUnsavedChanges: unsaved => ipcRenderer.invoke('window:unsaved', unsaved === true),
   setTitleBarDark: dark => ipcRenderer.invoke('window:title-bar-dark', dark === true),
   onFinishClose: finish => ipcRenderer.on('window:finish-close', async (_event, choice) => {
@@ -25,9 +27,11 @@ contextBridge.exposeInMainWorld('brightdesk', {
   }),
   useClipboard: command => ipcRenderer.invoke('window:clipboard', command),
   listPrinters: () => ipcRenderer.invoke('print:printers'),
+  printerAbilities: name => ipcRenderer.invoke('print:abilities', name),
+  addPrinter: () => ipcRenderer.invoke('print:add-printer'),
   printPreview: choices => ipcRenderer.invoke('print:preview', choices),
   printDocument: (choices, pages, count) => ipcRenderer.invoke('print:send', choices, pages, count),
-  printWithSystem: choices => ipcRenderer.invoke('print:system', choices),
+  printWithSystem: (choices, pages, count) => ipcRenderer.invoke('print:system', choices, pages, count),
   savePrintedPdf: (choices, pages, count, title) => ipcRenderer.invoke('print:save-pdf', choices, pages, count, title),
   composeEmail: message => ipcRenderer.invoke('email:compose', message),
   armSpeechMicrophone: () => window.navigator?.userActivation?.isActive === true

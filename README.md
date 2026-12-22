@@ -49,7 +49,8 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
-- **Still in English:** the buckets and tasks of the ready-made plans, longer button tips and most messages.
+- Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Planner shows in a small window, such as "Delete the goal Launch? Its tasks stay.". A name inside a message, such as a plan, a goal, a file or an error from the computer, stays as it was written.
+- **Still in English:** the buckets and tasks of the ready-made plans, longer button tips, and a few messages of the older shared screens.
 - In Arabic the window runs from right to left.
 - The Home page, with its templates and the start-up setting in Options, is translated too.
 
@@ -99,6 +100,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
+- The Print page starts with the default printer of the computer and says when a printer is paused or offline. It leaves out colour or two-sided printing when the printer has said it cannot do them, takes margins of your own in centimetres, and opens the printer settings of the computer to add a printer. What comes out of the printer is the same paper as the preview.
 - **Keyboard shortcuts** to add and finish tasks, move them between buckets and change view, with the whole list under F1.
 - **More keyboard shortcuts**: Left and Right go between buckets, email the plan, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Planner opens your own email program; you choose who it goes to and press Send.
@@ -131,7 +133,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Microsoft Project files** (Ctrl+Shift+O): opens .mpp files of Project 2007 and newer, and XML files saved by Project. Tasks, outline, dates, progress, priority, notes, people, work and finish-to-start links come along. XML files also bring working days and holidays. Other kinds of links, costs and baselines are left out, and files with a password are not opened.
 - Open Schedule to see tasks on a month calendar. Drag a task to another day to change its date, drag one in from Unscheduled tasks, or double-click a day to add a task.
 
-The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. Printing has been checked up to the point where the job is handed to the computer. It has not been tried with a real printer on Windows, macOS or Linux. On a Mac, separate page ranges are sent as separate jobs, because macOS takes one range per job.
+The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in `src/frame/pdfjs/` with its licence. The Print page is the shared one of [Brightdesk-Printing](https://github.com/conz20/Brightdesk-Printing/blob/main/docs/print-page.md), copied into `src/vendor/brightdesk-printing/` and never edited here. On 22 December 2026 real jobs were printed through a Linux print queue and the finished pages were compared with the preview. It has not been tried on Windows or macOS or on a physical printer yet.
 
 `src/frame/` holds the window shared by the Brightdesk products, and `src/planner-window.js` holds the parts that belong to Planner. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, which `scripts/prepare-speech-model.js` fetches and checks when Planner is packaged; Planner itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
 
@@ -283,6 +285,10 @@ The installer builds the pinned local RVC CPU host and matching oneDNN THREADPOO
 ## Customer-controlled updates
 
 Planner can check for official Brightdesk updates when an internet connection is available. A detected update is **not** downloaded or installed automatically. Choose **Download update** to start the download, then choose **Restart to install** when you are ready. Update checks and downloads are optional and do not gate normal local work in Planner.
+
+## Local Rust engine
+
+Search first runs in JavaScript. For very large plans (at least 100 tasks and 5 MiB of plain English text) the local Rust engine is used, and it looks through the same words. Both take about 3 milliseconds on the test data, so this is not a speed gain today. If the Rust engine cannot load, JavaScript does all the work and nothing is lost. Every installer build starts the packaged program and checks that Rust answers a search inside it, on Windows, macOS and Linux. Rust works only on this computer and has no network access.
 
 ## Offline acceptance
 
