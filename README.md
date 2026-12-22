@@ -19,6 +19,7 @@
 
 This repository contains the desktop source for Brightdesk Planner. Electron hosts the desktop interface, the product module is maintained in `src/planner-workspace.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
+- **Installer security fix (plist)**: the installer maker now uses plist 6.0.0, which fixes the binary parser problem GHSA-rwwr-mcmf-whxp. `tests/plist-security.test.js` keeps it that way until electron-builder ships the fix itself.
 - [Desktop interface](src/index.html)
 - [Brightdesk Planner feature module](src/planner-workspace.js)
 - [Brightdesk visual system](src/design-system.css)
