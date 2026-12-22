@@ -1052,7 +1052,7 @@ window.brightdesk.onUpdateState?.(updateState => {
 });
 loadLocal();
 if (launchAppId === 'planner') window.BrightdeskProductWindow.start();
-$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
+$('platform').textContent=`Brightdesk desktop · ${window.brightdesk.platform}`;
 (async()=>{
   try {
     const version = await window.brightdesk.getVersion();

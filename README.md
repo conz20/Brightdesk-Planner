@@ -258,6 +258,8 @@ Linux builds are named `…-x86_64.AppImage` and `…-amd64.deb`. The installer 
 
 The program used to refuse to start when the language file on the computer differed from its own, which every update with new wording would have caused. `src/language-pack-store.js` now replaces that file with the copy inside the program. A changed file is never used.
 
+The English wording says "products" instead of "apps", like the other Brightdesk products. Translations have not changed.
+
 ### Building the Linux installer
 
 The installer includes the Brightdesk Voice engine, which is compiled during the build. On Linux that needs the ALSA sound headers: `sudo apt-get install pkg-config libasound2-dev`. The installer workflows now install them first. They are needed only to build the installer, not to use it.
