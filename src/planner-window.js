@@ -614,7 +614,7 @@
         { hint: 'Fields of your own for the tasks in this plan' }
       );
       bar(toolbar, 'template', 'Save as template', withPlan(dialogs.keepTemplate), { hint: 'Use this plan again as a template' });
-      bar(toolbar, 'goal', 'Plan tools', event => openTools(event.currentTarget), {
+      bar(toolbar, 'goal', 'Plan tools', button => openTools(button), {
         hint: 'Working days, colour rules, baselines, portfolios and Project files'
       }).setAttribute('aria-haspopup', 'true');
       bar(toolbar, 'table', 'Export', saveCsv, {
