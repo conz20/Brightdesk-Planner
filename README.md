@@ -51,6 +51,7 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Planner shows in a small window, such as "Delete the goal Launch? Its tasks stay.". A name inside a message, such as a plan, a goal, a file or an error from the computer, stays as it was written.
 - **Still in English:** the buckets and tasks of the ready-made plans, longer button tips, and a few messages of the older shared screens.
+- **Plan tools** opens its menu under the button again. It used to stop with an error and leave the menu unplaced (`tests/plan-tools-button.test.js`).
 - In Arabic the window runs from right to left.
 - The Home page, with its templates and the start-up setting in Options, is translated too.
 
