@@ -46,6 +46,31 @@ test('numbers and shortcuts are kept when a word is translated', () => {
   assert.equal(say('New plan (Ctrl+Shift+N)'), 'Neuer Plan (Ctrl+Shift+N)');
 });
 
+test('messages are translated, and names in them stay as they were written', () => {
+  const say = translatorFor('de-DE');
+  assert.equal(say('5 tasks changed'), '5 Aufgaben geändert');
+  assert.equal(say('1 task opened from Garden.mpp'), '1 Aufgabe aus Garden.mpp geöffnet');
+  assert.equal(say('12 tasks opened from Move house.xml. 2 links of a kind that plans do not have were left out'), '12 Aufgaben aus Move house.xml geöffnet. 2 Verknüpfungen einer Art, die Pläne nicht haben, wurden weggelassen');
+  assert.equal(say('Choose some tasks in Grid first'), 'Wählen Sie zuerst Aufgaben im Raster aus');
+  assert.equal(say('Nothing to undo'), 'Nichts rückgängig zu machen');
+  assert.equal(say('Brightdesk 0.2.0 is available. Download the update when you are ready.'), 'Brightdesk 0.2.0 ist verfügbar. Laden Sie das Update herunter, wann es Ihnen passt.');
+});
+
+test('the computer’s own small windows ask in the chosen language', () => {
+  const asked = [];
+  const window = { confirm: message => { asked.push(message); return true; } };
+  const document = { querySelectorAll: () => [], body: {} };
+  class MutationObserver { observe() {} disconnect() {} }
+  vm.runInNewContext(read('window-words.js'), { window, document, WeakMap, Set, MutationObserver });
+  const question = 'Delete the goal Launch? Its tasks stay.';
+  assert.equal(window.confirm(question), true);
+  window.BrightdeskWindowWords.setWords(wordsOf('ja-JP'));
+  window.confirm(question);
+  window.BrightdeskWindowWords.setWords({});
+  window.confirm(question);
+  assert.deepEqual(asked, [question, '目標 Launch を削除しますか？ タスクは残ります。', question]);
+});
+
 test('words that are not from the window stay as they are', () => {
   const say = translatorFor('de-DE');
   for (const own of ['Holiday plans', 'Table of the week', 'constructor', 'toString']) assert.equal(say(own), own);
