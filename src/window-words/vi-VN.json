@@ -438,5 +438,17 @@
   "Material and a trial run": "Tài liệu và một buổi chạy thử",
   "A check one month later": "Kiểm tra sau một tháng",
   "Start a plan": "Bắt đầu một kế hoạch",
-  "Create a plan, add buckets and organise tasks into a clear board.": "Tạo kế hoạch, thêm nhóm và sắp xếp công việc trên một bảng rõ ràng."
+  "Create a plan, add buckets and organise tasks into a clear board.": "Tạo kế hoạch, thêm nhóm và sắp xếp công việc trên một bảng rõ ràng.",
+  "Print all tasks": "In tất cả công việc",
+  "Print a short list": "In danh sách ngắn",
+  "Names, people, dates and progress": "Tên, người, ngày và tiến độ",
+  "Print chosen tasks": "In các việc đã chọn",
+  "Print a month calendar": "In lịch tháng",
+  "Print details": "In chi tiết",
+  "One after another, with every field": "Lần lượt từng mục, đủ mọi trường",
+  "Fit width": "Vừa chiều rộng",
+  "Show the whole width": "Hiện toàn bộ chiều rộng",
+  "Not taking jobs": "Không nhận lệnh in",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Đã gửi, nhưng máy in đang tạm dừng. Máy sẽ in khi hoạt động lại.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Đã gửi, nhưng máy in đang ngoại tuyến. Máy sẽ in khi kết nối lại."
 }

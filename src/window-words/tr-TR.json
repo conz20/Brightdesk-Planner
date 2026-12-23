@@ -438,5 +438,17 @@
   "Material and a trial run": "Materyal ve bir deneme",
   "A check one month later": "Bir ay sonra bir kontrol",
   "Start a plan": "Bir plan başlat",
-  "Create a plan, add buckets and organise tasks into a clear board.": "Bir plan oluşturun, kovalar ekleyin ve görevleri anlaşılır bir panoda düzenleyin."
+  "Create a plan, add buckets and organise tasks into a clear board.": "Bir plan oluşturun, kovalar ekleyin ve görevleri anlaşılır bir panoda düzenleyin.",
+  "Print all tasks": "Tüm görevleri yazdır",
+  "Print a short list": "Kısa bir liste yazdır",
+  "Names, people, dates and progress": "Adlar, kişiler, tarihler ve ilerleme",
+  "Print chosen tasks": "Seçilen görevleri yazdır",
+  "Print a month calendar": "Aylık takvim yazdır",
+  "Print details": "Ayrıntıları yazdır",
+  "One after another, with every field": "Art arda, tüm alanlarla",
+  "Fit width": "Genişliğe sığdır",
+  "Show the whole width": "Tüm genişliği göster",
+  "Not taking jobs": "İş kabul etmiyor",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Gönderildi, ancak yazıcı duraklatılmış. Yeniden başlayınca yazdıracak.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Gönderildi, ancak yazıcı çevrimdışı. Geri gelince yazdıracak."
 }

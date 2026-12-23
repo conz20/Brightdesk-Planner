@@ -438,5 +438,17 @@
   "Material and a trial run": "教材和一次試講",
   "A check one month later": "一個月後的檢查",
   "Start a plan": "開始一個計畫",
-  "Create a plan, add buckets and organise tasks into a clear board.": "建立計畫，新增貯體，並在清楚的看板上整理工作。"
+  "Create a plan, add buckets and organise tasks into a clear board.": "建立計畫，新增貯體，並在清楚的看板上整理工作。",
+  "Print all tasks": "列印所有工作",
+  "Print a short list": "列印簡短清單",
+  "Names, people, dates and progress": "名稱、人員、日期和進度",
+  "Print chosen tasks": "列印所選工作",
+  "Print a month calendar": "列印月曆",
+  "Print details": "列印詳細資料",
+  "One after another, with every field": "逐一列印，包含所有欄位",
+  "Fit width": "符合寬度",
+  "Show the whole width": "顯示整個寬度",
+  "Not taking jobs": "不接受工作",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "已傳送，但印表機已暫停。恢復後會列印。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "已傳送，但印表機已離線。重新上線後會列印。"
 }

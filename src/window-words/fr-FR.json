@@ -438,5 +438,17 @@
   "Material and a trial run": "Le matériel et un essai",
   "A check one month later": "Un point un mois plus tard",
   "Start a plan": "Commencer un plan",
-  "Create a plan, add buckets and organise tasks into a clear board.": "Créez un plan, ajoutez des compartiments et organisez les tâches sur un tableau clair."
+  "Create a plan, add buckets and organise tasks into a clear board.": "Créez un plan, ajoutez des compartiments et organisez les tâches sur un tableau clair.",
+  "Print all tasks": "Imprimer toutes les tâches",
+  "Print a short list": "Imprimer une liste courte",
+  "Names, people, dates and progress": "Noms, personnes, dates et avancement",
+  "Print chosen tasks": "Imprimer les tâches choisies",
+  "Print a month calendar": "Imprimer un calendrier du mois",
+  "Print details": "Imprimer les détails",
+  "One after another, with every field": "L’un après l’autre, avec tous les champs",
+  "Fit width": "Ajuster à la largeur",
+  "Show the whole width": "Afficher toute la largeur",
+  "Not taking jobs": "N’accepte pas de travaux",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Envoyé, mais l’imprimante est en pause. L’impression se fera à la reprise.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Envoyé, mais l’imprimante est hors ligne. L’impression se fera à son retour."
 }

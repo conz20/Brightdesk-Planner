@@ -438,5 +438,17 @@
   "Material and a trial run": "材料和一次试讲",
   "A check one month later": "一个月后的检查",
   "Start a plan": "开始一个计划",
-  "Create a plan, add buckets and organise tasks into a clear board.": "创建计划，添加存储桶，并在清晰的看板上整理任务。"
+  "Create a plan, add buckets and organise tasks into a clear board.": "创建计划，添加存储桶，并在清晰的看板上整理任务。",
+  "Print all tasks": "打印所有任务",
+  "Print a short list": "打印简短列表",
+  "Names, people, dates and progress": "名称、人员、日期和进度",
+  "Print chosen tasks": "打印所选任务",
+  "Print a month calendar": "打印月历",
+  "Print details": "打印详细信息",
+  "One after another, with every field": "逐个打印，包含所有字段",
+  "Fit width": "适合宽度",
+  "Show the whole width": "显示整个宽度",
+  "Not taking jobs": "不接受任务",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "已发送，但打印机已暂停。恢复后会打印。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "已发送，但打印机处于离线状态。重新上线后会打印。"
 }

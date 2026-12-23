@@ -438,5 +438,17 @@
   "Material and a trial run": "सामग्री और एक अभ्यास",
   "A check one month later": "एक महीने बाद एक जाँच",
   "Start a plan": "एक योजना शुरू करें",
-  "Create a plan, add buckets and organise tasks into a clear board.": "एक योजना बनाएँ, बकेट जोड़ें और कार्यों को एक साफ़ बोर्ड पर व्यवस्थित करें।"
+  "Create a plan, add buckets and organise tasks into a clear board.": "एक योजना बनाएँ, बकेट जोड़ें और कार्यों को एक साफ़ बोर्ड पर व्यवस्थित करें।",
+  "Print all tasks": "सभी कार्य प्रिंट करें",
+  "Print a short list": "छोटी सूची प्रिंट करें",
+  "Names, people, dates and progress": "नाम, लोग, तारीखें और प्रगति",
+  "Print chosen tasks": "चुने हुए कार्य प्रिंट करें",
+  "Print a month calendar": "महीने का कैलेंडर प्रिंट करें",
+  "Print details": "विवरण प्रिंट करें",
+  "One after another, with every field": "एक के बाद एक, हर फ़ील्ड के साथ",
+  "Fit width": "चौड़ाई में फ़िट करें",
+  "Show the whole width": "पूरी चौड़ाई दिखाएँ",
+  "Not taking jobs": "काम नहीं ले रहा",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "भेज दिया, पर प्रिंटर रुका हुआ है। फिर शुरू होने पर प्रिंट होगा।",
+  "Sent, but the printer is offline. It prints when the printer is back.": "भेज दिया, पर प्रिंटर ऑफ़लाइन है। वापस आने पर प्रिंट होगा।"
 }
