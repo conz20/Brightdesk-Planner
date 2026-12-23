@@ -53,6 +53,7 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
 - The start page is translated too: every template's name, group, description and list of what is inside. The words inside plans made from a template stay as they are.
 - **Menus in every language:** the Share menu's save items and the short line under each template are translated too.
+- **Template search in every language:** a template is found by the words shown in the chosen language, and by its English name.
 - **Still in English:** the buckets and tasks of the ready-made plans, and a few messages of the older shared screens.
 - **Plan tools** opens its menu under the button again. It used to stop with an error and leave the menu unplaced (`tests/plan-tools-button.test.js`).
 - In Arabic the window runs from right to left.
