@@ -3885,7 +3885,7 @@ Apache License
    limitations under the License.
 ```
 
-## electron@45.8.0
+## electron@45.8.2
 
 Declared licence: MIT
 Licence file: LICENSE
@@ -11189,6 +11189,7 @@ Imported voice models and their Synth, HuBERT, RMVPE, retrieval-index and traini
 
 Upstream source: https://github.com/MosRat/vocal-fast-rs/tree/5ffc3637f27af1cf74f57394a81a1096106adc48
 oneDNN source: https://github.com/uxlfoundation/oneDNN/tree/4db284662a37cf46401655b5ee99391d9de52c00
+
 
 ## Ready-made templates: words and figures from DeckCraft
 
