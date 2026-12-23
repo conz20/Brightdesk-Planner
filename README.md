@@ -213,7 +213,7 @@ App Centre preview cards now use a shared Brightdesk placeholder when a local pr
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application.
+The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 ## Desktop installer workflow
 
