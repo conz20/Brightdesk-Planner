@@ -59,3 +59,19 @@ test('the New page is loaded by the window', () => {
   assert.ok(page.indexOf('frame/template-gallery.js') > 0);
   assert.ok(page.indexOf('frame/template-gallery.js') < page.indexOf('frame/file-area.js'));
 });
+
+test('templates can be found by the words shown in the chosen language', () => {
+  const words = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/window-words/de-DE.json'), 'utf8'));
+  globalThis.BrightdeskWindowWords = { say: text => words[text] ?? text };
+  try {
+    for (const item of items) {
+      const german = words[item.name];
+      assert.ok(german, `no German name for ${item.name}`);
+      assert.ok(search(items, { words: german.toUpperCase() }).includes(item), german);
+    }
+    // English still finds them.
+    assert.ok(search(items, { words: items[0].name }).includes(items[0]));
+  } finally {
+    delete globalThis.BrightdeskWindowWords;
+  }
+});
