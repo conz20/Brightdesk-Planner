@@ -534,6 +534,18 @@
       templates: {
         items: window.BrightdeskPlannerTemplates.items,
         open: id => ui().add(dialogs.readyPlan(id)),
+        own: window.brightdesk.templates && {
+          list: () => window.brightdesk.templates.list(),
+          import: () => window.brightdesk.templates.import(),
+          open: async id => {
+            const made = await window.brightdesk.templates.open(id);
+            if (!made?.source) throw new Error('This template could not be opened.');
+            ui().add(window.BrightdeskPlannerTemplates.build(made.source, { title: made.title || 'Imported template', start: today() }));
+          },
+          preview: id => window.brightdesk.templates.preview(id),
+          remove: id => window.brightdesk.templates.remove(id),
+          findOnline: () => window.brightdesk.templates.findOnline()
+        },
         note: 'The picture shows what opens. The first day is today, and you can change everything.',
         shape: '16 / 9',
         width: 250,
