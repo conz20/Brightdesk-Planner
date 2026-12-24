@@ -52,6 +52,7 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Planner shows in a small window, such as "Delete the goal Launch? Its tasks stay.". A name inside a message, such as a plan, a goal, a file or an error from the computer, stays as it was written.
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
 - The start page is translated too: every template's name, group, description and list of what is inside. The words inside plans made from a template stay as they are.
+- **Menus in every language:** the Share menu's save items and the short line under each template are translated too.
 - **Template search in every language:** a template is found by the words shown in the chosen language, and by its English name.
 - The Print page, the other File pages and the Fonts window are translated too. Names of fonts and of their styles stay as they are.
 - **Still in English:** the buckets and tasks of the ready-made plans, and a few messages of the older shared screens.
@@ -219,6 +220,8 @@ The desktop application uses Electron **45.8.2** (stable) and electron-builder *
 ## Desktop installer workflow
 
 The repository has a separate, owner-requested installer workflow for Brightdesk Planner. The normal product quality workflow remains responsible for pull-request and main-branch quality checks. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every job. It runs quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
+
+A change merged into `main` never cancels an installer build started by hand: each kind of start (push, pull request, manual) waits in its own lane, and `tests/installer-build-lane.test.js` checks this.
 
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 

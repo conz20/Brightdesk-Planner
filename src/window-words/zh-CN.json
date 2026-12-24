@@ -441,14 +441,14 @@
   "Create a plan, add buckets and organise tasks into a clear board.": "创建计划，添加存储桶，并在清晰的看板上整理任务。",
   "This plan as CSV": "将此计划存为 CSV",
   "From the idea to counting the results": "从想法到统计结果",
-  "A new kitchen or bathroom, step by step": "一步步打造新厨房或浴室",
+  "A new kitchen or bathroom, step by step": "新厨房或新浴室，一步一步来",
   "Tests, essays and projects of one term": "一个学期的测验、作文和项目",
   "Collect money for a club, a school or a good cause": "为俱乐部、学校或公益事业筹款",
-  "What changed, what is stuck and who does the next thing": "有什么变化、哪里卡住、下一步由谁来做",
-  "A few goals, how you measure them and the work behind them": "几个目标、衡量方法以及背后的工作",
-  "What went well, what did not and what to do differently": "哪些做得好、哪些不好、哪些要改进",
-  "Start, stop and keep, in half an hour": "半小时内确定开始、停止和保持什么",
-  "Teach a group something new, from the first idea to the last question": "教一群人新知识，从最初的想法到最后的提问",
+  "What changed, what is stuck and who does the next thing": "有什么变化、哪里卡住了以及下一步由谁做",
+  "A few goals, how you measure them and the work behind them": "几个目标、如何衡量以及背后的工作",
+  "What went well, what did not and what to do differently": "哪些做得好、哪些不好以及下次怎么改",
+  "Start, stop and keep, in half an hour": "开始、停止和保持，半小时完成",
+  "Teach a group something new, from the first idea to the last question": "教一个小组新东西，从第一个想法到最后一个问题",
   "Italic": "倾斜",
   "Font": "字体",
   "Styles": "样式",
@@ -603,5 +603,6 @@
   "{name} is not on this computer. It is available from {name2}.": "此电脑上没有 {name}。可从 {name2} 获取。",
   "The official font source could not be reached. Fonts already on this computer still work.": "无法连接官方字体来源。此电脑上已有的字体仍可使用。",
   "System Fonts": "系统字体",
-  "The picture shows what opens. The first day is today, and you can change everything.": "图片显示将打开的内容。第一天是今天，您可以更改所有内容。"
+  "The picture shows what opens. The first day is today, and you can change everything.": "图片显示将打开的内容。第一天是今天，您可以更改所有内容。",
+  "Save this plan as CSV…": "将此计划另存为 CSV…"
 }

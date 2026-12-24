@@ -441,13 +441,13 @@
   "Create a plan, add buckets and organise tasks into a clear board.": "Crie um plano, adicione buckets e organize as tarefas em um quadro claro.",
   "This plan as CSV": "Este plano em CSV",
   "From the idea to counting the results": "Da ideia à contagem dos resultados",
-  "A new kitchen or bathroom, step by step": "Uma cozinha ou banheiro novo, passo a passo",
-  "Tests, essays and projects of one term": "Provas, redações e projetos de um período",
+  "A new kitchen or bathroom, step by step": "Uma cozinha ou um banheiro novo, passo a passo",
+  "Tests, essays and projects of one term": "Provas, redações e projetos de um bimestre",
   "Collect money for a club, a school or a good cause": "Arrecadar dinheiro para um clube, uma escola ou uma boa causa",
-  "What changed, what is stuck and who does the next thing": "O que mudou, o que travou e quem faz o próximo passo",
+  "What changed, what is stuck and who does the next thing": "O que mudou, o que está travado e quem faz a próxima coisa",
   "A few goals, how you measure them and the work behind them": "Algumas metas, como medi-las e o trabalho por trás delas",
   "What went well, what did not and what to do differently": "O que deu certo, o que não deu e o que fazer diferente",
-  "Start, stop and keep, in half an hour": "Começar, parar e manter, em meia hora",
+  "Start, stop and keep, in half an hour": "Começar, parar e continuar, em meia hora",
   "Teach a group something new, from the first idea to the last question": "Ensinar algo novo a um grupo, da primeira ideia à última pergunta",
   "Italic": "Itálico",
   "Font": "Fonte",
@@ -603,5 +603,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} não está neste computador. Está disponível em {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Não foi possível acessar a origem oficial das fontes. As que já estão neste computador continuam funcionando.",
   "System Fonts": "Fontes do sistema",
-  "The picture shows what opens. The first day is today, and you can change everything.": "A imagem mostra o que será aberto. O primeiro dia é hoje, e você pode alterar tudo."
+  "The picture shows what opens. The first day is today, and you can change everything.": "A imagem mostra o que será aberto. O primeiro dia é hoje, e você pode alterar tudo.",
+  "Save this plan as CSV…": "Salvar este plano como CSV…"
 }

@@ -442,11 +442,11 @@
   "This plan as CSV": "このプランを CSV で",
   "From the idea to counting the results": "アイデアから結果の集計まで",
   "A new kitchen or bathroom, step by step": "新しいキッチンや浴室を一歩ずつ",
-  "Tests, essays and projects of one term": "1 学期分のテスト、作文、課題",
-  "Collect money for a club, a school or a good cause": "クラブや学校、社会のために資金を集める",
-  "What changed, what is stuck and who does the next thing": "変わったこと、止まっていること、次の担当者",
-  "A few goals, how you measure them and the work behind them": "いくつかの目標と、その測り方、必要な作業",
-  "What went well, what did not and what to do differently": "うまくいったこと、いかなかったこと、変えること",
+  "Tests, essays and projects of one term": "1 学期のテスト、作文、課題",
+  "Collect money for a club, a school or a good cause": "クラブや学校、慈善のための募金",
+  "What changed, what is stuck and who does the next thing": "何が変わり、何が止まっていて、誰が次をするか",
+  "A few goals, how you measure them and the work behind them": "いくつかの目標、その測り方、その裏の作業",
+  "What went well, what did not and what to do differently": "うまくいったこと、いかなかったこと、次に変えること",
   "Start, stop and keep, in half an hour": "始める、やめる、続けるを 30 分で",
   "Teach a group something new, from the first idea to the last question": "最初のアイデアから最後の質問まで、グループに新しいことを教える",
   "Italic": "斜体",
@@ -603,5 +603,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} はこのコンピューターにありません。{name2} から入手できます。",
   "The official font source could not be reached. Fonts already on this computer still work.": "フォントの公式の提供元に接続できませんでした。このコンピューターにあるフォントは引き続き使えます。",
   "System Fonts": "システム フォント",
-  "The picture shows what opens. The first day is today, and you can change everything.": "画像は開かれる内容を示しています。最初の日は今日で、すべて変更できます。"
+  "The picture shows what opens. The first day is today, and you can change everything.": "画像は開かれる内容を示しています。最初の日は今日で、すべて変更できます。",
+  "Save this plan as CSV…": "この計画を CSV として保存…"
 }
