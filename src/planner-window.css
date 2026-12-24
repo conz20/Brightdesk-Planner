@@ -51,3 +51,7 @@ html.bd-planner .planner-grid tr:hover td { background: var(--bd-tint); }
 /* Text size chosen for the whole document. Headings keep their proportion to it. */
 html.bd-planner [data-text-size] :is(.planner-task-card > b, .planner-grid td) { font-size: var(--text-size) !important; }
 html.bd-planner [data-text-size] .planner-task-card > :is(p, small) { font-size: calc(var(--text-size) * .9) !important; }
+
+/* Arabic: words start next to their icon from the right too, and Back points back. */
+html.bd-planner[dir="rtl"] :is(.bd-file-row, .bd-print-box, .bd-print-menu button, .bd-tpl-card) { text-align: right; }
+html.bd-planner[dir="rtl"] .bd-file-rail > button[aria-label]:first-child svg { transform: scaleX(-1); }
