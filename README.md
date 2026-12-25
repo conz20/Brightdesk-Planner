@@ -43,7 +43,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Languages
 
-The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 16 languages: English (Australia), Arabic, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
+The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 34 languages: English (Australia), Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), Czech, Dutch, Filipino, French, German, Greek, Hausa, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Persian, Polish, Portuguese (Brazil), Russian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu, Vietnamese and Yoruba. Arabic, Hebrew, Persian and Urdu are shown right to left.
 
 - The first time it opens, Planner uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
 - Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
@@ -222,6 +222,8 @@ The desktop application uses Electron **45.8.2** (stable) and electron-builder *
 ## Desktop installer workflow
 
 The repository has a separate, owner-requested installer workflow for Brightdesk Planner. The normal product quality workflow remains responsible for pull-request and main-branch quality checks. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every job. It runs quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
+
+The macOS installer is universal: it runs on Apple-chip and Intel Macs. After the installer matrix, a GitHub-hosted Intel Mac (`macos-15-intel`) takes the same macOS installer, checks that its Rust native engine loads there, and installs it, uses it without internet, installs it again and uninstalls it.
 
 A change merged into `main` never cancels an installer build started by hand: each kind of start (push, pull request, manual) waits in its own lane, and `tests/installer-build-lane.test.js` checks this.
 
