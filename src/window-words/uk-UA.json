@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "Не вдалося з'єднатися з офіційним джерелом шрифтів. Шрифти, які вже є на цьому комп'ютері, і далі працюють.",
   "System Fonts": "Системні шрифти",
   "The picture shows what opens. The first day is today, and you can change everything.": "Зображення показує, що відкриється. Перший день — сьогодні, і ви можете змінити все.",
-  "Save this plan as CSV…": "Зберегти цей план як CSV…"
+  "Save this plan as CSV…": "Зберегти цей план як CSV…",
+  "Stays on this computer": "Залишається на цьому комп’ютері",
+  "Dictation language": "Мова диктування"
 }

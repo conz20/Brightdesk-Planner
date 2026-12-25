@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "Ba a iya isa ga tushen font na hukuma ba. Font da ke wannan kwamfuta suna aiki har yanzu.",
   "System Fonts": "Font na tsarin",
   "The picture shows what opens. The first day is today, and you can change everything.": "Hoton yana nuna abin da zai buɗe. Ranar farko ita ce yau, kuma za ka iya canza komai.",
-  "Save this plan as CSV…": "Ajiye wannan tsari a matsayin CSV…"
+  "Save this plan as CSV…": "Ajiye wannan tsari a matsayin CSV…",
+  "Stays on this computer": "Yana zama a kan wannan kwamfuta",
+  "Dictation language": "Harshen shifta"
 }

@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "לא ניתן היה להגיע למקור הגופנים הרשמי. גופנים שכבר נמצאים במחשב זה עדיין פועלים.",
   "System Fonts": "גופני מערכת",
   "The picture shows what opens. The first day is today, and you can change everything.": "התמונה מראה מה נפתח. היום הראשון הוא היום, ואפשר לשנות הכול.",
-  "Save this plan as CSV…": "שמור תוכנית זו כ-CSV…"
+  "Save this plan as CSV…": "שמור תוכנית זו כ-CSV…",
+  "Stays on this computer": "נשאר במחשב הזה",
+  "Dictation language": "שפת ההכתבה"
 }

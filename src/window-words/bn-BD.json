@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "অফিশিয়াল ফন্ট উৎসে পৌঁছানো যায়নি। এই কম্পিউটারে আগে থেকে থাকা ফন্টগুলো এখনও কাজ করে।",
   "System Fonts": "সিস্টেম ফন্ট",
   "The picture shows what opens. The first day is today, and you can change everything.": "ছবিতে দেখানো হয়েছে কী খুলবে। প্রথম দিন আজ, এবং আপনি সবকিছু পরিবর্তন করতে পারেন।",
-  "Save this plan as CSV…": "এই পরিকল্পনাটি CSV হিসেবে সংরক্ষণ করুন…"
+  "Save this plan as CSV…": "এই পরিকল্পনাটি CSV হিসেবে সংরক্ষণ করুন…",
+  "Stays on this computer": "এই কম্পিউটারেই থাকে",
+  "Dictation language": "শ্রুতিলিখনের ভাষা"
 }

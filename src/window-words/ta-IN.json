@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "அதிகாரப்பூர்வ எழுத்துரு மூலத்தை அணுக முடியவில்லை. இந்தக் கணினியில் ஏற்கெனவே உள்ள எழுத்துருக்கள் தொடர்ந்து செயல்படும்.",
   "System Fonts": "கணினி எழுத்துருக்கள்",
   "The picture shows what opens. The first day is today, and you can change everything.": "என்ன திறக்கும் என்பதைப் படம் காட்டுகிறது. முதல் நாள் இன்று, நீங்கள் எல்லாவற்றையும் மாற்றலாம்.",
-  "Save this plan as CSV…": "இந்தத் திட்டத்தை CSV ஆகச் சேமி…"
+  "Save this plan as CSV…": "இந்தத் திட்டத்தை CSV ஆகச் சேமி…",
+  "Stays on this computer": "இந்தக் கணினியிலேயே இருக்கும்",
+  "Dictation language": "சொல்வதை எழுதும் மொழி"
 }

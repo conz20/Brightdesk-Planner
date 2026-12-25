@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "Hindi maabot ang opisyal na pinagmulan ng font. Gumagana pa rin ang mga font na nasa computer na ito.",
   "System Fonts": "Mga font ng system",
   "The picture shows what opens. The first day is today, and you can change everything.": "Ipinapakita ng larawan kung ano ang magbubukas. Ngayon ang unang araw, at maaari mong baguhin ang lahat.",
-  "Save this plan as CSV…": "I-save ang planong ito bilang CSV…"
+  "Save this plan as CSV…": "I-save ang planong ito bilang CSV…",
+  "Stays on this computer": "Nananatili sa computer na ito",
+  "Dictation language": "Wika ng pagdidikta"
 }

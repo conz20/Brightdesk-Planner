@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "Oficiální zdroj písem není dostupný. Písma, která už jsou v tomto počítači, fungují dál.",
   "System Fonts": "Systémová písma",
   "The picture shows what opens. The first day is today, and you can change everything.": "Obrázek ukazuje, co se otevře. První den je dnešek a vše můžete změnit.",
-  "Save this plan as CSV…": "Uložit tento plán jako CSV…"
+  "Save this plan as CSV…": "Uložit tento plán jako CSV…",
+  "Stays on this computer": "Zůstává v tomto počítači",
+  "Dictation language": "Jazyk diktování"
 }

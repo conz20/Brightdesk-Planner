@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "منبع رسمی قلم‌ها در دسترس نبود. قلم‌هایی که از قبل در این رایانه هستند همچنان کار می‌کنند.",
   "System Fonts": "قلم‌های سیستم",
   "The picture shows what opens. The first day is today, and you can change everything.": "تصویر نشان می‌دهد چه چیزی باز می‌شود. روز اول امروز است و می‌توانید همه‌چیز را تغییر دهید.",
-  "Save this plan as CSV…": "ذخیرهٔ این برنامه به‌صورت CSV…"
+  "Save this plan as CSV…": "ذخیرهٔ این برنامه به‌صورت CSV…",
+  "Stays on this computer": "در همین رایانه می‌ماند",
+  "Dictation language": "زبان دیکته"
 }

@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "ኦፊሴላዊው የቅርጸ ቁምፊ ምንጭ ሊደረስበት አልቻለም። በዚህ ኮምፒውተር ላይ ያሉ ቅርጸ ቁምፊዎች አሁንም ይሰራሉ።",
   "System Fonts": "የሥርዓት ቅርጸ ቁምፊዎች",
   "The picture shows what opens. The first day is today, and you can change everything.": "ስዕሉ የሚከፈተውን ያሳያል። የመጀመሪያው ቀን ዛሬ ነው፣ እና ሁሉንም መቀየር ይችላሉ።",
-  "Save this plan as CSV…": "ይህን ዕቅድ እንደ CSV አስቀምጥ…"
+  "Save this plan as CSV…": "ይህን ዕቅድ እንደ CSV አስቀምጥ…",
+  "Stays on this computer": "በዚህ ኮምፒውተር ላይ ይቆያል",
+  "Dictation language": "የቃል ጽሕፈት ቋንቋ"
 }

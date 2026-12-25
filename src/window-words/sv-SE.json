@@ -604,5 +604,7 @@
   "The official font source could not be reached. Fonts already on this computer still work.": "Det gick inte att nå den officiella teckensnittskällan. Teckensnitt som redan finns på den här datorn fungerar fortfarande.",
   "System Fonts": "Systemteckensnitt",
   "The picture shows what opens. The first day is today, and you can change everything.": "Bilden visar vad som öppnas. Den första dagen är i dag, och du kan ändra allt.",
-  "Save this plan as CSV…": "Spara den här planen som CSV…"
+  "Save this plan as CSV…": "Spara den här planen som CSV…",
+  "Stays on this computer": "Stannar på den här datorn",
+  "Dictation language": "Dikteringsspråk"
 }
