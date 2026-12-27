@@ -310,6 +310,7 @@
   "Writing…": "Запись…",
   "Listening…": "Слушаю…",
   "That was missed. Say it again.": "Не удалось расслышать. Повторите.",
+  "Click where the words should go, then speak.": "Щёлкните там, где должны быть слова, затем говорите.",
   "Print all tasks": "Печатать все задачи",
   "Print a short list": "Печатать краткий список",
   "Names, people, dates and progress": "Названия, люди, даты и ход работы",
@@ -322,7 +323,6 @@
   "Not taking jobs": "Не принимает задания",
   "Sent, but the printer is paused. It prints when the printer starts again.": "Отправлено, но принтер приостановлен. Печать начнётся, когда он возобновит работу.",
   "Sent, but the printer is offline. It prints when the printer is back.": "Отправлено, но принтер не в сети. Печать начнётся, когда он снова появится.",
-  "Click where the words should go, then speak.": "Щёлкните там, где должны быть слова, затем говорите.",
   "PDF saved": "PDF сохранён",
   "Drag the PDF into your new email": "Перетащите PDF в новое письмо",
   "Email opened. It was too long, so only the start is in it": "Письмо открыто. Оно было слишком длинным, поэтому в нём только начало",
@@ -633,5 +633,7 @@
   "Remove from your templates": "Удалить из ваших шаблонов",
   "Your templates are kept on this device and work without the internet.": "Ваши шаблоны хранятся на этом устройстве и работают без интернета.",
   "Your template": "Ваш шаблон",
-  "Remove this template? The file you downloaded is not changed.": "Удалить этот шаблон? Скачанный файл не изменится."
+  "Remove this template? The file you downloaded is not changed.": "Удалить этот шаблон? Скачанный файл не изменится.",
+  "Stays on this computer": "Остаётся на этом компьютере",
+  "Dictation language": "Язык диктовки"
 }

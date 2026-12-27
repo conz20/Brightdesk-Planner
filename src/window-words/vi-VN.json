@@ -310,6 +310,7 @@
   "Writing…": "Đang viết…",
   "Listening…": "Đang nghe…",
   "That was missed. Say it again.": "Chưa nghe rõ. Hãy nói lại.",
+  "Click where the words should go, then speak.": "Nhấp vào nơi cần đặt từ ngữ, rồi nói.",
   "Print all tasks": "In tất cả công việc",
   "Print a short list": "In danh sách ngắn",
   "Names, people, dates and progress": "Tên, người, ngày và tiến độ",
@@ -322,7 +323,6 @@
   "Not taking jobs": "Không nhận lệnh in",
   "Sent, but the printer is paused. It prints when the printer starts again.": "Đã gửi, nhưng máy in đang tạm dừng. Máy sẽ in khi hoạt động lại.",
   "Sent, but the printer is offline. It prints when the printer is back.": "Đã gửi, nhưng máy in đang ngoại tuyến. Máy sẽ in khi kết nối lại.",
-  "Click where the words should go, then speak.": "Nhấp vào nơi cần đặt từ ngữ, rồi nói.",
   "PDF saved": "Đã lưu PDF",
   "Drag the PDF into your new email": "Kéo PDF vào email mới của bạn",
   "Email opened. It was too long, so only the start is in it": "Đã mở email. Nội dung quá dài nên chỉ có phần đầu",
@@ -633,5 +633,7 @@
   "Remove from your templates": "Xóa khỏi mẫu của bạn",
   "Your templates are kept on this device and work without the internet.": "Mẫu của bạn được lưu trên thiết bị này và dùng được khi không có internet.",
   "Your template": "Mẫu của bạn",
-  "Remove this template? The file you downloaded is not changed.": "Xóa mẫu này? Tệp bạn đã tải về không bị thay đổi."
+  "Remove this template? The file you downloaded is not changed.": "Xóa mẫu này? Tệp bạn đã tải về không bị thay đổi.",
+  "Stays on this computer": "Chỉ lưu trên máy tính này",
+  "Dictation language": "Ngôn ngữ đọc chính tả"
 }

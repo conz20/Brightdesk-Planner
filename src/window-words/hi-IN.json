@@ -310,6 +310,7 @@
   "Writing…": "लिखा जा रहा है…",
   "Listening…": "सुना जा रहा है…",
   "That was missed. Say it again.": "यह छूट गया। फिर से बोलें।",
+  "Click where the words should go, then speak.": "जहाँ शब्द जाने हैं वहाँ क्लिक करें, फिर बोलें।",
   "Print all tasks": "सभी कार्य प्रिंट करें",
   "Print a short list": "छोटी सूची प्रिंट करें",
   "Names, people, dates and progress": "नाम, लोग, तारीखें और प्रगति",
@@ -322,7 +323,6 @@
   "Not taking jobs": "काम नहीं ले रहा",
   "Sent, but the printer is paused. It prints when the printer starts again.": "भेज दिया, पर प्रिंटर रुका हुआ है। फिर शुरू होने पर प्रिंट होगा।",
   "Sent, but the printer is offline. It prints when the printer is back.": "भेज दिया, पर प्रिंटर ऑफ़लाइन है। वापस आने पर प्रिंट होगा।",
-  "Click where the words should go, then speak.": "जहाँ शब्द जाने हैं वहाँ क्लिक करें, फिर बोलें।",
   "PDF saved": "PDF सेव हुआ",
   "Drag the PDF into your new email": "PDF को अपने नए ईमेल में ड्रैग करें",
   "Email opened. It was too long, so only the start is in it": "ईमेल खुला। यह बहुत लंबा था, इसलिए इसमें केवल शुरुआत है",
@@ -633,5 +633,7 @@
   "Remove from your templates": "अपने टेम्पलेट से हटाएँ",
   "Your templates are kept on this device and work without the internet.": "आपके टेम्पलेट इसी डिवाइस पर रहते हैं और इंटरनेट के बिना काम करते हैं।",
   "Your template": "आपका टेम्पलेट",
-  "Remove this template? The file you downloaded is not changed.": "यह टेम्पलेट हटाएँ? आपकी डाउनलोड की हुई फ़ाइल नहीं बदलेगी।"
+  "Remove this template? The file you downloaded is not changed.": "यह टेम्पलेट हटाएँ? आपकी डाउनलोड की हुई फ़ाइल नहीं बदलेगी।",
+  "Stays on this computer": "इसी कंप्यूटर पर रहता है",
+  "Dictation language": "श्रुतलेख की भाषा"
 }

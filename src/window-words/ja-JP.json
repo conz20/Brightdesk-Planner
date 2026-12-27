@@ -310,6 +310,7 @@
   "Writing…": "書き込んでいます…",
   "Listening…": "聞き取っています…",
   "That was missed. Say it again.": "聞き取れませんでした。もう一度話してください。",
+  "Click where the words should go, then speak.": "語句を入れる位置をクリックしてから話してください。",
   "Print all tasks": "すべてのタスクを印刷",
   "Print a short list": "短い一覧を印刷",
   "Names, people, dates and progress": "名前、担当者、日付、進捗",
@@ -322,7 +323,6 @@
   "Not taking jobs": "ジョブを受け付けていません",
   "Sent, but the printer is paused. It prints when the printer starts again.": "送信しましたが、プリンターは一時停止中です。再開すると印刷されます。",
   "Sent, but the printer is offline. It prints when the printer is back.": "送信しましたが、プリンターはオフラインです。戻ると印刷されます。",
-  "Click where the words should go, then speak.": "語句を入れる位置をクリックしてから話してください。",
   "PDF saved": "PDF を保存しました",
   "Drag the PDF into your new email": "PDF を新しいメールにドラッグしてください",
   "Email opened. It was too long, so only the start is in it": "メールを開きました。長すぎたため、最初の部分だけが入っています",
@@ -633,5 +633,7 @@
   "Remove from your templates": "自分のテンプレートから削除",
   "Your templates are kept on this device and work without the internet.": "自分のテンプレートはこのデバイスに保存され、インターネットなしで使えます。",
   "Your template": "自分のテンプレート",
-  "Remove this template? The file you downloaded is not changed.": "このテンプレートを削除しますか？ダウンロードしたファイルは変更されません。"
+  "Remove this template? The file you downloaded is not changed.": "このテンプレートを削除しますか？ダウンロードしたファイルは変更されません。",
+  "Stays on this computer": "このコンピューターから外に出ません",
+  "Dictation language": "音声入力の言語"
 }

@@ -310,6 +310,7 @@
   "Writing…": "正在书写…",
   "Listening…": "正在聆听…",
   "That was missed. Say it again.": "没有听清。请再说一遍。",
+  "Click where the words should go, then speak.": "单击文字要放置的位置，然后说话。",
   "Print all tasks": "打印所有任务",
   "Print a short list": "打印简短列表",
   "Names, people, dates and progress": "名称、人员、日期和进度",
@@ -322,7 +323,6 @@
   "Not taking jobs": "不接受任务",
   "Sent, but the printer is paused. It prints when the printer starts again.": "已发送，但打印机已暂停。恢复后会打印。",
   "Sent, but the printer is offline. It prints when the printer is back.": "已发送，但打印机处于离线状态。重新上线后会打印。",
-  "Click where the words should go, then speak.": "单击文字要放置的位置，然后说话。",
   "PDF saved": "已保存 PDF",
   "Drag the PDF into your new email": "将 PDF 拖到新邮件中",
   "Email opened. It was too long, so only the start is in it": "已打开邮件。内容太长，所以只放入了开头部分",
@@ -633,5 +633,7 @@
   "Remove from your templates": "从你的模板中移除",
   "Your templates are kept on this device and work without the internet.": "你的模板保存在这台设备上，无需联网即可使用。",
   "Your template": "你的模板",
-  "Remove this template? The file you downloaded is not changed.": "要移除此模板吗？你下载的文件不会改变。"
+  "Remove this template? The file you downloaded is not changed.": "要移除此模板吗？你下载的文件不会改变。",
+  "Stays on this computer": "仅保留在此计算机上",
+  "Dictation language": "听写语言"
 }

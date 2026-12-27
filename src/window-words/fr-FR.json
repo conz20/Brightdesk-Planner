@@ -310,6 +310,7 @@
   "Writing…": "Écriture…",
   "Listening…": "Écoute…",
   "That was missed. Say it again.": "Ce n’a pas été compris. Répétez.",
+  "Click where the words should go, then speak.": "Cliquez à l’endroit où les mots doivent aller, puis parlez.",
   "Print all tasks": "Imprimer toutes les tâches",
   "Print a short list": "Imprimer une liste courte",
   "Names, people, dates and progress": "Noms, personnes, dates et avancement",
@@ -322,7 +323,6 @@
   "Not taking jobs": "N’accepte pas de travaux",
   "Sent, but the printer is paused. It prints when the printer starts again.": "Envoyé, mais l’imprimante est en pause. L’impression se fera à la reprise.",
   "Sent, but the printer is offline. It prints when the printer is back.": "Envoyé, mais l’imprimante est hors ligne. L’impression se fera à son retour.",
-  "Click where the words should go, then speak.": "Cliquez à l’endroit où les mots doivent aller, puis parlez.",
   "PDF saved": "PDF enregistré",
   "Drag the PDF into your new email": "Faites glisser le PDF dans votre nouveau message",
   "Email opened. It was too long, so only the start is in it": "Message ouvert. Il était trop long : seul le début y figure",
@@ -633,5 +633,7 @@
   "Remove from your templates": "Retirer de vos modèles",
   "Your templates are kept on this device and work without the internet.": "Vos modèles restent sur cet appareil et fonctionnent sans internet.",
   "Your template": "Votre modèle",
-  "Remove this template? The file you downloaded is not changed.": "Retirer ce modèle ? Le fichier que vous avez téléchargé n’est pas modifié."
+  "Remove this template? The file you downloaded is not changed.": "Retirer ce modèle ? Le fichier que vous avez téléchargé n’est pas modifié.",
+  "Stays on this computer": "Reste sur cet ordinateur",
+  "Dictation language": "Langue de la dictée"
 }
