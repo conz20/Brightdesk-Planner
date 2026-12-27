@@ -59,6 +59,8 @@ jobs:
         run: |
           npm run check:node
           npm run lock:verify
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
       - name: Check Rust formatting, lint, tests and native build
         run: npm run rust:check
       - name: Run product tests with the native engine required
