@@ -463,8 +463,8 @@
     }
   }
 
-  const taskRows = plan =>
-    plan.tasks.map(task => [
+  const taskRows = (plan, tasks = plan.tasks) =>
+    tasks.map(task => [
       task.title,
       plan.buckets.find(item => item.id === task.bucketId)?.name || '',
       PROGRESS[task.progress],
@@ -523,6 +523,16 @@
       views.append(button);
     });
     panel.querySelector('.planner-heading > div').after(views);
+    const printing = window.BrightdeskPlannerPrint.create({
+      make,
+      printTable: frame.printTable,
+      current: () => ui().current(),
+      chosen: () => parts.chosen,
+      headings: allHeadings,
+      rows: taskRows,
+      progress: PROGRESS,
+      month: () => month || today().slice(0, 7)
+    });
     frame.start({
       id: 'planner',
       layout: 'bar',
@@ -534,6 +544,18 @@
       templates: {
         items: window.BrightdeskPlannerTemplates.items,
         open: id => ui().add(dialogs.readyPlan(id)),
+        own: window.brightdesk.templates && {
+          list: () => window.brightdesk.templates.list(),
+          import: () => window.brightdesk.templates.import(),
+          open: async id => {
+            const made = await window.brightdesk.templates.open(id);
+            if (!made?.source) throw new Error('This template could not be opened.');
+            ui().add(window.BrightdeskPlannerTemplates.build(made.source, { title: made.title || 'Imported template', start: today() }));
+          },
+          preview: id => window.brightdesk.templates.preview(id),
+          remove: id => window.brightdesk.templates.remove(id),
+          findOnline: () => window.brightdesk.templates.findOnline()
+        },
         note: 'The picture shows what opens. The first day is today, and you can change everything.',
         shape: '16 / 9',
         width: 250,
@@ -562,10 +584,9 @@
           )
           .join('\n\n');
       },
-      printed: () => {
-        const plan = ui().current();
-        return plan ? [make('h1', { text: plan.title }), frame.printTable(allHeadings(plan), taskRows(plan))] : [make('h1', { text: 'Plans' })];
-      },
+      scopes: printing.scopes,
+      chooseScope: printing.choose,
+      printed: printing.printed,
       tabs: () => window.BrightdeskProductWindow.tabs,
       currentTab: () => 'home',
       openTab: () => {},
