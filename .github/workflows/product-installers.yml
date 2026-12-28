@@ -5,6 +5,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '37 15 * * *'
   workflow_dispatch:
     inputs:
       build_installers:
@@ -74,19 +76,17 @@ jobs:
        github.actor == github.repository_owner &&
        github.ref == 'refs/heads/main' &&
        inputs.build_installers == true) ||
-      github.event_name == 'pull_request'
+      github.event_name == 'pull_request' || github.event_name == 'schedule'
     needs: quality
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: win
-            runner: windows-latest
-          - platform: mac
-            runner: macos-latest
-          - platform: linux
-            runner: ubuntu-latest
+        # Mac machines are scarce on the free plan, so Mac runs once a day and before a release, not on every change.
+        include: >-
+          ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+          && '[{"platform":"win","runner":"windows-latest"},{"platform":"mac","runner":"macos-latest"},{"platform":"linux","runner":"ubuntu-latest"}]'
+          || '[{"platform":"win","runner":"windows-latest"},{"platform":"linux","runner":"ubuntu-latest"}]') }}
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Check out approved main branch
@@ -138,6 +138,7 @@ jobs:
 
   intel-mac:
     name: Check the mac desktop installer on an Intel Mac
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: macos-15-intel
     timeout-minutes: 60
