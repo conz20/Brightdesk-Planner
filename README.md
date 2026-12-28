@@ -43,7 +43,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Languages
 
-The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 34 languages: English (Australia), Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), Czech, Dutch, Filipino, French, German, Greek, Hausa, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Persian, Polish, Portuguese (Brazil), Russian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu, Vietnamese and Yoruba. Arabic, Hebrew, Persian and Urdu are shown right to left.
+The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 52 languages: English (Australia), Amharic, Arabic, Bengali, Burmese, Chinese (Simplified and Traditional), Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Gujarati, Hausa, Hebrew, Hindi, Hungarian, Igbo, Indonesian, Italian, Japanese, Kannada, Khmer, Korean, Malay, Malayalam, Marathi, Nepali, Norwegian (Bokmål), Persian, Polish, Portuguese (Brazil), Punjabi, Romanian, Russian, Sinhala, Slovak, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese, Yoruba and Zulu. Arabic, Hebrew, Persian and Urdu are shown right to left.
 
 - The first time it opens, Planner uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
 - Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
@@ -54,6 +54,7 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - The start page is translated too: every template's name, group, description and list of what is inside. The words inside plans made from a template stay as they are.
 - **Menus in every language:** the Share menu's save items and the short line under each template are translated too.
 - **Template search in every language:** a template is found by the words shown in the chosen language, and by its English name.
+- **Clearer wording:** the label Colour now names a colour to choose in the eight languages where it meant “in colour”, and the start page calls New by its own name in Greek, Tamil and Urdu.
 - The Print page, the other File pages and the Fonts window are translated too. Names of fonts and of their styles stay as they are.
 - **Still in English:** the buckets and tasks of the ready-made plans, and a few messages of the older shared screens.
 - **Plan tools** opens its menu under the button again. It used to stop with an error and leave the menu unplaced (`tests/plan-tools-button.test.js`).
@@ -223,7 +224,7 @@ The desktop application uses Electron **45.8.2** (stable) and electron-builder *
 
 The repository has a separate, owner-requested installer workflow for Brightdesk Planner. The normal product quality workflow remains responsible for pull-request and main-branch quality checks. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every job. It runs quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
 
-The macOS installer is universal: it runs on Apple-chip and Intel Macs. After the installer matrix, a GitHub-hosted Intel Mac (`macos-15-intel`) takes the same macOS installer, checks that its Rust native engine loads there, and installs it, uses it without internet, installs it again and uninstalls it.
+The macOS installer is universal: it runs on Apple-chip and Intel Macs. After the installer matrix, a GitHub-hosted Intel Mac (`macos-15-intel`) takes the same macOS installer, checks that its Rust native engine loads there, and installs it, uses it without internet, installs it again and uninstalls it. Each installer also gets a SHA-256 checksum: it is written and checked on the machine that built it, checked again on the Intel Mac, and checked once more before an approved release, which then attaches only the installers and one `SHA256SUMS.txt` file.
 
 A change merged into `main` never cancels an installer build started by hand: each kind of start (push, pull request, manual) waits in its own lane, and `tests/installer-build-lane.test.js` checks this.
 
