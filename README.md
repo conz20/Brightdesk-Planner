@@ -263,7 +263,11 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 ### Spelling dictionaries and the network
 
-On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. The automatic red underlines therefore no longer appear there. Spelling can be checked only with a dictionary installed through Brightdesk, and no Brightdesk dictionary pack has been released yet. macOS keeps its own spell checker.
+On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. English word lists (Australia, Canada, United Kingdom and United States) come with Brightdesk Planner in `src/spelling/` instead, and `src/bundled-spelling.js` puts them where the checker looks. Spelling follows the English of the computer. Windows uses its own list where it has one. macOS uses its own spell checker.
+
+Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. Linux does not check other languages. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
+
+The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). They are made from SCOWL. Their licences are beside them.
 
 ### Saved work after a sudden stop
 
@@ -335,7 +339,7 @@ The test runs Planner from its source code.
 - OF-005: while Planner is closed, the local storage journal is cut in the middle of the record of the last change, as a write stopped part way through leaves it, and a language file is cut half way. Planner opens with every earlier plan, the cut change dropped and the language file put back whole; a new save then lasts another sudden stop;
 - OF-007 and OF-008: an optional font download fails cleanly offline while a task is still added and saved. After reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart. Automatic updates are not configured in these builds, so the update check answers without contacting anything; a real update feed failing is **not run**;
 - OF-010: the marker words appear in no request, and only the Brightdesk-Fonts address is asked for, and only after fonts were asked for;
-- OF-011: bundled fonts and language packs work offline, a plan font is chosen and kept, and a language that is not provided gives only its own message. Spelling is a **gap** on Windows and Linux, because no dictionary comes with this build (see "Spelling dictionaries and the network"); on macOS it is **not run**, because macOS uses its own checker;
+- OF-011: bundled fonts and language packs work offline, a plan font is chosen and kept, and a language that is not provided gives only its own message. A wrong word typed in a text box gets a correction from the right-click menu;
 - OF-012: a plan in the shape the first Planner saved opens, shows on the board and schedule, takes a start date and keeps it through another restart. Planner has no separate migration step, so an interrupted migration is **not run**, and no earlier release exists to upgrade from.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
