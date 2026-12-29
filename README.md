@@ -20,6 +20,7 @@
 This repository contains the desktop source for Brightdesk Planner. Electron hosts the desktop interface, the product module is maintained in `src/planner-workspace.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - [Desktop interface](src/index.html)
+- The ribbon always fits the window: when it is narrow, small buttons keep only their icons (their names stay as tips), then whole groups fold into one button that opens them.
 - [Brightdesk Planner feature module](src/planner-workspace.js)
 - [Brightdesk visual system](src/design-system.css)
 - [Interface integration tests](tests/planner-ui-integration.test.js)
@@ -43,7 +44,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Languages
 
-The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 34 languages: English (Australia), Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), Czech, Dutch, Filipino, French, German, Greek, Hausa, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Persian, Polish, Portuguese (Brazil), Russian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu, Vietnamese and Yoruba. Arabic, Hebrew, Persian and Urdu are shown right to left.
+The Planner window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 52 languages: English (Australia), Amharic, Arabic, Bengali, Burmese, Chinese (Simplified and Traditional), Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Gujarati, Hausa, Hebrew, Hindi, Hungarian, Igbo, Indonesian, Italian, Japanese, Kannada, Khmer, Korean, Malay, Malayalam, Marathi, Nepali, Norwegian (Bokmål), Persian, Polish, Portuguese (Brazil), Punjabi, Romanian, Russian, Sinhala, Slovak, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese, Yoruba and Zulu. Arabic, Hebrew, Persian and Urdu are shown right to left.
 
 - The first time it opens, Planner uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
 - Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
@@ -106,7 +107,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - Every part of a task can now be changed after it is made, not only its title. Plans can be saved as a CSV file.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
-- Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept.
+- Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept. Accuracy differs between languages. If unclear sound makes the speech files repeat themselves, the repeat is typed once.
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
 - The Print page starts with the default printer of the computer and says when a printer is paused or offline. It leaves out colour or two-sided printing when the printer has said it cannot do them, takes margins of your own in centimetres, and opens the printer settings of the computer to add a printer. What comes out of the printer is the same paper as the preview.
@@ -130,7 +131,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Opens on Home, like Word**: the window starts on the Home page, with a blank file, the template pictures and recent work. Back or Esc goes straight to your work, and File > Options > Start up turns this off. `tests/start-on-home.test.js` covers it.
 - **The empty file on top, with a real picture**: like Word, the empty file sits on its own "Start new" row above the templates on Home and New, as a large card with a picture of what opens, taken from the product itself in light and dark. `npm run templates:pictures blank` takes it again.
 - **Light pictures, templates that follow your mode**: the template pictures you click on are always the light version, in light and dark mode alike. Once opened, a template follows your mode, so in dark mode it shows dark.
-- **Your own templates**: import a template downloaded from Microsoft, Google, Canva or any other site (.xlsx, .xltx, .xlsm or .xltm). It is checked first: the file must really be what its name says, nothing inside may try to escape the file or swell to a huge size, and files holding programs are refused. Macros, ActiveX controls and objects from other programs are removed, and links that would fetch something are dropped. The computer's own virus scanner checks it too where one can be used (Microsoft Defender on Windows, ClamAV on Linux; macOS has none a program can call). A file that fails is moved to a quarantine folder and never opened. Imported templates appear under **Your templates** on the New page with a preview, open as new work and can be removed. They are kept in this product's user-data folder (`Templates/Imported`), apart from the built-in templates, so updates and reinstalling leave them in place, and they work offline. **Find templates online** opens template websites in your web browser; Brightdesk downloads nothing itself. Every installer build checks that an imported template is still there after installing again, after uninstalling and after installing fresh, on Windows, macOS and Linux.
+- **Your own templates**: import a template downloaded from Microsoft, Google, Canva or any other site (.xlsx, .xltx, .xlsm or .xltm). It is checked first: the file must really be what its name says, nothing inside may try to escape the file or swell to a huge size, and files holding programs are refused. Macros, ActiveX controls and objects from other programs are removed, and links that would fetch something are dropped. The computer's own virus scanner checks it too where one can be used (Microsoft Defender on Windows, ClamAV on Linux; macOS has none a program can call). A file that fails is moved to a quarantine folder and never opened. Imported templates appear under **Your templates** on the New page with a preview, open as new work and can be removed. They are kept in this product's user-data folder (`Templates/Imported`), apart from the built-in templates, so updates and reinstalling leave them in place, and they work offline. **Find templates online** opens template websites in your web browser; Brightdesk downloads nothing itself. Every installer build checks that an imported template is still there after installing again, after uninstalling and after installing fresh, on Windows, macOS and Linux. The reasons for refusing or changing a template are shown in every language Brightdesk speaks.
 - **Subtasks**: tasks inside tasks, up to ten deep. Dates, progress and hours of the large task come from its subtasks. Grid folds them, and the timeline draws a bracket over them.
 - **Effort and workload**: give tasks their hours, and People shows for each person and week how much work there is and how much fits. Too much is marked.
 - **People** (Ctrl+7): the tasks of each person beside each other. Drag a task to give it to somebody else. People who share a task are written with a comma between them.
@@ -212,6 +213,10 @@ The Electron main process validates the configured product ID against the shared
 This quality workflow does not use a private runner. GitHub-hosted Ubuntu is the only supported CI runner for this product's routine checks.
 
 
+### App folder tests and build output
+
+The app folder script and its tests copy the repository into ten folders. They leave out `rust/target` and the built `native/*.node`, which git never keeps. After `npm run rust:check` the Rust build folder is about 270 MB, and copying it ten times made the same tests run past the 15-minute CI limit in Brightdesk Sheets on 28 December 2026.
+
 ## Local image preview fallbacks
 
 App Centre preview cards now use a shared Brightdesk placeholder when a local preview image cannot be loaded. The browser component, stylesheet and eight original SVG placeholder files are bundled locally under `src/vendor/brightdesk-design-system/`; they do not use a CDN, remote image service or runtime network request. The `UPSTREAM.json` file records the exact Design System source commit and file hashes. The fallback is for unavailable preview media and is not a verified product screenshot.
@@ -260,7 +265,11 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 ### Spelling dictionaries and the network
 
-On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. The automatic red underlines therefore no longer appear there. Spelling can be checked only with a dictionary installed through Brightdesk, and no Brightdesk dictionary pack has been released yet. macOS keeps its own spell checker.
+On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. English word lists (Australia, Canada, United Kingdom and United States) come with Brightdesk Planner in `src/spelling/` instead, and `src/bundled-spelling.js` puts them where the checker looks. Spelling follows the English of the computer. Windows uses its own list where it has one. macOS uses its own spell checker.
+
+Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. Linux does not check other languages. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
+
+The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). They are made from SCOWL. Their licences are beside them.
 
 ### Saved work after a sudden stop
 
@@ -321,4 +330,22 @@ Search first runs in JavaScript. For very large plans (at least 100 tasks and 5 
 
 It needs a display, so `npm test` skips it. To run it on Windows or macOS, use `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline`. On Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Planner, and keeps the evidence for 30 days.
 
-The test runs Planner from its source code. The installed builds and update checks against a real release have not been tested offline yet, so the offline-first status stays **Not yet evidenced** until they are.
+The test runs Planner from its source code.
+
+### Offline acceptance on the installed program
+
+`scripts/verify-installed-acceptance.js` runs the cases of the Brightdesk offline-first test matrix on the program the installer puts in place. `scripts/verify-installer.js` calls it for every installed form (Windows installer, macOS disk image and package, Linux deb package and AppImage), and the installer workflow keeps a report of every case for 30 days (the `Brightdesk-planner-offline-evidence-<platform>` files of each run). The internet is replaced by a stand-in that refuses requests, or later lets a secure connection begin and hangs up, and keeps the first bytes of each request. Every plan, bucket, task, file name and folder carries a unique marker word. It checks:
+
+- OF-003: a plan is made with the New plan window, a second bucket is added, and three tasks are added through the task pane with start and due dates, priorities and a person. Priority and progress are changed through the task pane, the progress list on a card and its check button. The priority and progress filters and search show the right tasks, and the grid, schedule, timeline and charts views draw them. Everything is still there after a sudden stop and a restart. Dictation: the bundled speech model starts, processes one second of generated sound and stops without any network request. It gives no words for that sound, as expected, so speech recognition itself is not verified (the test computers have no microphone);
+- OF-004: a Microsoft Project XML file is opened through Plan tools and the product's own file field; its tasks, priority and link are kept and search finds them. Export makes the plan into CSV inside the window. Writing the CSV file opens the system's Save window, which an unattended test cannot answer, so the file itself is **not run**. Project `.mpp` files are covered only by `tests/planner-project-file.test.js`;
+- OF-005: while Planner is closed, the local storage journal is cut in the middle of the record of the last change, as a write stopped part way through leaves it, and a language file is cut half way. Planner opens with every earlier plan, the cut change dropped and the language file put back whole; a new save then lasts another sudden stop;
+- OF-007 and OF-008: an optional font download fails cleanly offline while a task is still added and saved. After reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart. Automatic updates are not configured in these builds, so the update check answers without contacting anything; a real update feed failing is **not run**;
+- OF-010: the marker words appear in no request, and only the Brightdesk-Fonts address is asked for, and only after fonts were asked for;
+- OF-011: bundled fonts and language packs work offline, a plan font is chosen and kept, and a language that is not provided gives only its own message. A wrong word typed in a text box gets a correction from the right-click menu;
+- OF-012: a plan in the shape the first Planner saved opens, shows on the board and schedule, takes a start date and keeps it through another restart. Planner has no separate migration step, so an interrupted migration is **not run**, and no earlier release exists to upgrade from.
+
+`tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
+
+## When the Mac checks run
+
+Windows and Linux checks run on every change to Brightdesk Planner. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
