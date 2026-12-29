@@ -20,6 +20,7 @@
 This repository contains the desktop source for Brightdesk Planner. Electron hosts the desktop interface, the product module is maintained in `src/planner-workspace.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - [Desktop interface](src/index.html)
+- The ribbon always fits the window: when it is narrow, small buttons keep only their icons (their names stay as tips), then whole groups fold into one button that opens them.
 - [Brightdesk Planner feature module](src/planner-workspace.js)
 - [Brightdesk visual system](src/design-system.css)
 - [Interface integration tests](tests/planner-ui-integration.test.js)
