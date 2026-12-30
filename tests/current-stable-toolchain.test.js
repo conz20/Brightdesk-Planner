@@ -35,7 +35,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   assert.equal(packages['node_modules/exceljs/node_modules/unzipper/node_modules/fs-extra'].version, '11.3.1');
   assert.equal(manifest.overrides['minimatch@^10.2.5'], '11.0.10');
   assert.equal(manifest.overrides['minimatch@^9.0.3'], '11.0.10');
-  assert.equal(manifest.overrides.tar, '8.1.6');
+  assert.equal(manifest.overrides.tar, '8.2.3');
 
   assert.ok(lockedRoot, 'package-lock.json must contain its root package record');
   assert.equal(lockedRoot.engines.node, manifest.engines.node);
@@ -47,7 +47,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   assert.equal(packages['node_modules/fast-xml-parser'].version, '5.12.1');
   assert.equal(packages['node_modules/minimatch'].version, '11.0.10');
   assert.equal(packages['node_modules/uuid'].version, '11.1.1');
-  assert.equal(packages['node_modules/tar'].version, '8.1.6');
+  assert.equal(packages['node_modules/tar'].version, '8.2.3');
   assert.equal(packages['node_modules/mammoth'].version, '1.13.1');
   assert.equal(packages['node_modules/builder-util-runtime'].version, '9.7.1');
   const updater = packages['node_modules/electron-updater'];
