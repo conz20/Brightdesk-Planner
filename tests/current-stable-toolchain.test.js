@@ -22,7 +22,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   const packages = lock.packages || {};
   const lockedRoot = packages[''];
 
-  assert.equal(manifest.engines.node, '26.14.0');
+  assert.equal(manifest.engines.node, '26.15.1');
   assert.equal(manifest.devDependencies.electron, '45.8.2');
   assert.equal(manifest.devDependencies['electron-builder'], '26.18.1');
   assert.equal(manifest.dependencies['fast-xml-parser'], '5.12.1');
@@ -58,7 +58,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   const workflows = fs.readdirSync(workflowDir)
     .filter(file => /\.ya?ml$/i.test(file))
     .map(file => fs.readFileSync(path.join(workflowDir, file), 'utf8'));
-  assert.ok(workflows.some(source => /node-version:\s*['"]?26\.14\.0/.test(source)), 'CI must use Node.js 26.14.0');
+  assert.ok(workflows.some(source => /node-version:\s*['"]?26\.15\.1/.test(source)), 'CI must use Node.js 26.15.1');
   if (hasRustManifest(root)) {
     assert.ok(workflows.some(source => /toolchain:\s*1\.100\.1/.test(source)), 'Rust projects must use Rust 1.100.1');
   }
@@ -85,7 +85,7 @@ test('all Node.js setup helpers and installation guidance use the exact current 
     const absolute = path.join(root, relative);
     if (!fs.existsSync(absolute)) continue;
     const source = fs.readFileSync(absolute, 'utf8');
-    assert.ok(source.includes('26.14.0'), relative + ' must state Node.js 26.14.0');
+    assert.ok(source.includes('26.15.1'), relative + ' must state Node.js 26.15.1');
     assert.doesNotMatch(source, /26\.13\.1|24\.22\.2|24\.22\.3/, relative + ' must not retain an older Node.js pin');
   }
 });
