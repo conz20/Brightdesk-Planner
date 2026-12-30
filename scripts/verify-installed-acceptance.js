@@ -9,7 +9,8 @@
 //   OF-003 a plan with buckets and tasks, dates, priorities and progress; board, grid, schedule, timeline and
 //          charts; priority and progress filters and search; dictation with the bundled speech model
 //   OF-004 a Microsoft Project file opened through the product's own file field, searched, and the plan made
-//          into CSV locally
+//          into CSV locally; the plan exported through Plan tools > Export and the system's Save window, and the
+//          CSV file read back from disk
 //   OF-005 the last change cut half way through its write in the local storage journal, and a language file cut
 //          half way through its write: the last complete state opens, and a new save works and lasts
 //   OF-007 the update check and an optional font download fail cleanly while work carries on and saves
@@ -28,6 +29,47 @@ const path = require('node:path');
 const { UPDATE_HOSTS, FONT_HOST, Page, until, pause, standInInternet, freePort, start, cutPower, leaveHome } = require('./verify-offline-work.js');
 
 const KEY = 'brightdesk-planner-v1';
+
+// Answers the system's Save window inside the program's main process, as a person would, with the files this check
+// chose. Planner's Export hands the CSV to the window as a download, and a download asks for the Save window unless
+// its place is already set, so setting the place answers the window. It runs there through Node's inspector
+// (--inspect), so nothing in Brightdesk Planner is changed for the test. Each chosen file answers one download, in
+// order; any other download is cancelled. Every download is noted with how it ended, so the check sees what Planner
+// really wrote.
+function answerSaveWindows(electron, chosen) {
+  const downloads = electron.session.defaultSession;
+  const store = (globalThis.brightdeskTestDownloads ||= {});
+  if (store.listener) downloads.off('will-download', store.listener);
+  store.asked = [];
+  const queue = [...(chosen?.save || [])];
+  store.listener = (event, item) => {
+    const file = queue.shift() || null;
+    const note = { suggested: String(item.getFilename()), type: String(item.getMimeType()), answered: file, state: 'progressing' };
+    store.asked.push(note);
+    if (!file) {
+      note.state = 'cancelled';
+      item.cancel();
+      return;
+    }
+    item.setSavePath(file);
+    item.once('done', (done, state) => {
+      note.state = state;
+    });
+  };
+  downloads.on('will-download', store.listener);
+  return true;
+}
+
+// Gives downloads back their own Save window.
+function restoreSaveWindows(electron) {
+  const store = globalThis.brightdeskTestDownloads;
+  if (!store?.listener) return false;
+  electron.session.defaultSession.off('will-download', store.listener);
+  store.listener = null;
+  return true;
+}
+
+const inMain = action => `value => (${action})(process.mainModule.require('electron'), value)`;
 
 // Looks for any of the words in what the stand-in internet received, in the spellings a request could carry them.
 function findWords(carried, words) {
@@ -124,7 +166,8 @@ class Cases {
 // Accepts the Terms when the program asks for them (Linux packages do on first launch) and opens the Planner window.
 async function openProduct(program, profile, internet) {
   const port = await freePort();
-  const child = start(program, profile, port, internet.port);
+  const mainPort = await freePort();
+  const child = start(program, profile, port, internet.port, [`--inspect=127.0.0.1:${mainPort}`]);
   const first = await Page.open(port, /(terms|index)\.html/i);
   // The window is found by its address before its page has loaded, so its own address is waited for.
   const where = await until('the first window to load', async () => {
@@ -147,6 +190,7 @@ async function openProduct(program, profile, internet) {
   }
   first.close();
   const page = await Page.open(port, /index\.html/i);
+  page.mainPort = mainPort;
   await until('Brightdesk Planner to finish opening', () => page.run("() => document.readyState === 'complete' && !!window.BrightdeskPlannerUI && window.BrightdeskFrame?.isStarted() && !!document.getElementById('planner-board')"), 60);
   await pause(1500);
   await leaveHome(page);
@@ -448,10 +492,10 @@ async function main() {
       await search(page, '');
       if (found.join('|') !== `Imported second ${M}`) throw new Error(`Search showed ${JSON.stringify(found)}`);
 
-      // Export: the CSV is made in the window; the file itself would go through the system Save window.
+      // Export: the CSV made in the window is read here; "OF-004 export file" writes it through the Save window.
       await openPlan(page, words.plan);
       await page.run(`() => {
-        window.__acceptance = { blobs: [], downloads: [] };
+        window.__acceptance = { blobs: [], downloads: [], make: URL.createObjectURL, click: HTMLAnchorElement.prototype.click };
         const make = URL.createObjectURL.bind(URL);
         URL.createObjectURL = blob => { window.__acceptance.blobs.push(blob); return make(blob); };
         const click = HTMLAnchorElement.prototype.click;
@@ -460,12 +504,49 @@ async function main() {
           return click.call(this);
         };
       }`);
-      await pressTool(page, 'Export');
-      const csv = await until('the CSV', () => page.run('async () => window.__acceptance.downloads.length && { name: window.__acceptance.downloads[0], text: await window.__acceptance.blobs.at(-1).text() }'), 10);
+      let csv;
+      try {
+        await pressTool(page, 'Export');
+        csv = await until('the CSV', () => page.run('async () => window.__acceptance.downloads.length && { name: window.__acceptance.downloads[0], text: await window.__acceptance.blobs.at(-1).text() }'), 10);
+      } finally {
+        // The window gets its own downloads back, so the next case uses the real Export.
+        await page.run('() => { URL.createObjectURL = window.__acceptance.make; HTMLAnchorElement.prototype.click = window.__acceptance.click; }');
+      }
       const lines = csv.text.replace(/^\ufeff/, '').split('\r\n');
       if (!lines[0].startsWith('Task,Bucket,Progress,Priority') || tasks.some(task => !lines.some(line => line.startsWith(task.title)))) throw new Error(`The CSV was ${csv.text.slice(0, 300)}`);
       if (!lines.some(line => line.startsWith(words.first) && line.includes('Completed') && line.includes('high'))) throw new Error('The CSV lost the progress or priority of the first task.');
-      return `the Project file became the plan "${title}" with ${imported.tasks.length} tasks, its high priority and its link kept, and search found it; Export made "${csv.name}" with ${lines.length - 1} task rows, read back here from the window. Writing the CSV file to disk opens the system's Save window, which an unattended test cannot answer, so the file itself was not written.`;
+      return `the Project file became the plan "${title}" with ${imported.tasks.length} tasks, its high priority and its link kept, and search found it; Export made "${csv.name}" with ${lines.length - 1} task rows, read back here from the window.`;
+    });
+
+    await cases.check('OF-004 export file', 'Export the plan as a CSV file through Plan tools > Export and the system\u2019s Save window, and read the file back from disk', async () => {
+      let main;
+      try {
+        main = await Page.open(page.mainPort, /./, 'node');
+      } catch (error) {
+        return { notRun: `The program's main process could not be reached with --inspect (${error.message}), so the system's Save window could not be answered.` };
+      }
+      const folder = path.join(work, `Exported ${M}`);
+      fs.mkdirSync(folder, { recursive: true });
+      const file = path.join(folder, `Plan ${M}.csv`);
+      try {
+        await main.run(inMain(answerSaveWindows), { save: [file] });
+        await openPlan(page, words.plan);
+        await pressTool(page, 'Export');
+        const asked = await until("the system's Save window and the file", async () => {
+          const list = await main.run('() => globalThis.brightdeskTestDownloads.asked');
+          return list.length && list.every(item => item.state !== 'progressing') && list;
+        }, 30);
+        if (asked.length !== 1 || asked[0].state !== 'completed') throw new Error(`Planner's Save window was asked for ${JSON.stringify(asked)}`);
+        if (!/\.csv$/i.test(asked[0].suggested)) throw new Error(`The Save window suggested "${asked[0].suggested}", not a CSV file.`);
+        const text = fs.readFileSync(file, 'utf8');
+        const lines = text.replace(/^\ufeff/, '').split('\r\n');
+        if (!lines[0].startsWith('Task,Bucket,Progress,Priority') || tasks.some(task => !lines.some(line => line.startsWith(task.title)))) throw new Error(`The CSV file was ${text.slice(0, 300)}`);
+        if (!lines.some(line => line.startsWith(words.first) && line.includes('Completed') && line.includes('high'))) throw new Error('The CSV file lost the progress or priority of the first task.');
+        return `in the installed program, Plan tools > Export opened the system's Save window for "${asked[0].suggested}" (${asked[0].type || 'no type given'}); the test answered it with "${path.basename(file)}" in a folder of its own, and Planner wrote a CSV file of ${Buffer.byteLength(text)} bytes with the heading row and ${lines.length - 1} task rows, read back here from disk with the first task's progress and priority. The window was answered inside the program's main process, reached with --inspect, because an unattended test cannot click it.`;
+      } finally {
+        await main.run(inMain(restoreSaveWindows)).catch(() => {});
+        main.close();
+      }
     });
 
     // A bundled language pack is installed now, for the interrupted-write case after the restart.
@@ -706,7 +787,6 @@ async function main() {
     });
 
     report.notRun = [
-      { id: 'OF-004 export file', reason: 'Writing the CSV file needs the system Save window; the CSV text was made and read back in the window instead.' },
       { id: 'OF-004 Project .mpp file', reason: 'Only the Project XML form was opened here; .mpp files are read by the same code path and are covered by tests/planner-project-file.test.js, not on the installed program.' },
       { id: 'OF-007 update check against a real feed', reason: 'Automatic updates are not configured in these builds (no release exists yet), so the update check answers without contacting anything.' },
       { id: 'OF-007 language-resource download', reason: 'Brightdesk Planner offers no online language-resource download; its language packs are bundled.' },
@@ -736,7 +816,7 @@ async function main() {
   console.log(`No offline acceptance case failed on ${label} (${report.platform}).${open.length ? ` Not passed and recorded as such: ${open.join(', ')}.` : ''}`);
 }
 
-module.exports = { findWords, cutLastWrite, firstPlannerPlan, projectXml, dayAfter, openProduct };
+module.exports = { findWords, cutLastWrite, firstPlannerPlan, projectXml, dayAfter, openProduct, answerSaveWindows, restoreSaveWindows };
 
 if (require.main === module)
   main().then(
