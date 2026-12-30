@@ -190,7 +190,7 @@ Once installed, this product uses the internet for two things: to check for, dow
 
 ## GitHub-hosted CI
 
-Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.14.0 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
+Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.15.1 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
 
 
 ## Installer and platform verification
@@ -228,7 +228,7 @@ App Centre preview cards now use a shared Brightdesk placeholder when a local pr
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
+The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 ## Desktop installer workflow
 
