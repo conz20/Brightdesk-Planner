@@ -266,6 +266,8 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 The installer builder uses `tar` 8.1.6, the first version with fixes for the high-severity `tar` notices of December 2026. `tar` is a build tool only and is not part of the installed app.
 
+Saving and exporting never write into the old file. `src/safe-save.js` writes a complete new file beside it, flushes it to the disk and only then gives it the old file's name, so a save that stops half-way leaves the last saved file whole.
+
 ## Page start-up check
 
 `tests/page-startup.test.js` loads every page script from `src/index.html` together, the way the window does, and fails if one script stops another from loading, if a script looks up an element the page lacks, or if the Forms workspace markup is left unclosed. The shared service scripts now keep their names out of the global scope, so the Forms, Planner, Database and Workspace modules all load.
