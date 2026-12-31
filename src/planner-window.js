@@ -463,8 +463,8 @@
     }
   }
 
-  const taskRows = plan =>
-    plan.tasks.map(task => [
+  const taskRows = (plan, tasks = plan.tasks) =>
+    tasks.map(task => [
       task.title,
       plan.buckets.find(item => item.id === task.bucketId)?.name || '',
       PROGRESS[task.progress],
@@ -523,6 +523,16 @@
       views.append(button);
     });
     panel.querySelector('.planner-heading > div').after(views);
+    const printing = window.BrightdeskPlannerPrint.create({
+      make,
+      printTable: frame.printTable,
+      current: () => ui().current(),
+      chosen: () => parts.chosen,
+      headings: allHeadings,
+      rows: taskRows,
+      progress: PROGRESS,
+      month: () => month || today().slice(0, 7)
+    });
     frame.start({
       id: 'planner',
       layout: 'bar',
@@ -574,10 +584,9 @@
           )
           .join('\n\n');
       },
-      printed: () => {
-        const plan = ui().current();
-        return plan ? [make('h1', { text: plan.title }), frame.printTable(allHeadings(plan), taskRows(plan))] : [make('h1', { text: 'Plans' })];
-      },
+      scopes: printing.scopes,
+      chooseScope: printing.choose,
+      printed: printing.printed,
       tabs: () => window.BrightdeskProductWindow.tabs,
       currentTab: () => 'home',
       openTab: () => {},

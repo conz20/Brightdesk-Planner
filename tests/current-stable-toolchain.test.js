@@ -22,7 +22,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   const packages = lock.packages || {};
   const lockedRoot = packages[''];
 
-  assert.equal(manifest.engines.node, '26.14.0');
+  assert.equal(manifest.engines.node, '26.15.1');
   assert.equal(manifest.devDependencies.electron, '45.8.2');
   assert.equal(manifest.devDependencies['electron-builder'], '26.18.1');
   assert.equal(manifest.dependencies['fast-xml-parser'], '5.12.1');
@@ -35,7 +35,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   assert.equal(packages['node_modules/exceljs/node_modules/unzipper/node_modules/fs-extra'].version, '11.3.1');
   assert.equal(manifest.overrides['minimatch@^10.2.5'], '11.0.10');
   assert.equal(manifest.overrides['minimatch@^9.0.3'], '11.0.10');
-  assert.equal(manifest.overrides.tar, '8.0.4');
+  assert.equal(manifest.overrides.tar, '8.2.3');
 
   assert.ok(lockedRoot, 'package-lock.json must contain its root package record');
   assert.equal(lockedRoot.engines.node, manifest.engines.node);
@@ -47,7 +47,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   assert.equal(packages['node_modules/fast-xml-parser'].version, '5.12.1');
   assert.equal(packages['node_modules/minimatch'].version, '11.0.10');
   assert.equal(packages['node_modules/uuid'].version, '11.1.1');
-  assert.equal(packages['node_modules/tar'].version, '8.0.4');
+  assert.equal(packages['node_modules/tar'].version, '8.2.3');
   assert.equal(packages['node_modules/mammoth'].version, '1.13.1');
   assert.equal(packages['node_modules/builder-util-runtime'].version, '9.7.1');
   const updater = packages['node_modules/electron-updater'];
@@ -58,7 +58,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   const workflows = fs.readdirSync(workflowDir)
     .filter(file => /\.ya?ml$/i.test(file))
     .map(file => fs.readFileSync(path.join(workflowDir, file), 'utf8'));
-  assert.ok(workflows.some(source => /node-version:\s*['"]?26\.14\.0/.test(source)), 'CI must use Node.js 26.14.0');
+  assert.ok(workflows.some(source => /node-version:\s*['"]?26\.15\.1/.test(source)), 'CI must use Node.js 26.15.1');
   if (hasRustManifest(root)) {
     assert.ok(workflows.some(source => /toolchain:\s*1\.100\.1/.test(source)), 'Rust projects must use Rust 1.100.1');
   }
@@ -85,7 +85,7 @@ test('all Node.js setup helpers and installation guidance use the exact current 
     const absolute = path.join(root, relative);
     if (!fs.existsSync(absolute)) continue;
     const source = fs.readFileSync(absolute, 'utf8');
-    assert.ok(source.includes('26.14.0'), relative + ' must state Node.js 26.14.0');
+    assert.ok(source.includes('26.15.1'), relative + ' must state Node.js 26.15.1');
     assert.doesNotMatch(source, /26\.13\.1|24\.22\.2|24\.22\.3/, relative + ' must not retain an older Node.js pin');
   }
 });
