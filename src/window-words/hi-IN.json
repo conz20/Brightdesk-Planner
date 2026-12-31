@@ -668,5 +668,11 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "मेनू, वर्तनी, डिक्टेशन और टाइपिंग फ़ॉन्ट इस कंप्यूटर की भाषा और क्षेत्र के अनुसार सेट होते हैं। इनमें से कोई भी बदलने पर आपकी पसंद रखी जाती है।",
   "Menus are shown in English because there is no translation for {name} yet.": "मेनू अंग्रेज़ी में दिख रहे हैं क्योंकि {name} का अनुवाद अभी उपलब्ध नहीं है।",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "{name} में डिक्टेशन अभी ऑफ़लाइन उपलब्ध नहीं है। डिक्टेशन अब भी अंग्रेज़ी में लिखता है।",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} के लिए निःशुल्क फ़ॉन्ट फ़ॉन्ट सूची में हैं, जैसे {name2}। फ़ॉन्ट केवल तभी डाउनलोड होता है जब आप उसे चुनते हैं।"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} के लिए निःशुल्क फ़ॉन्ट फ़ॉन्ट सूची में हैं, जैसे {name2}। फ़ॉन्ट केवल तभी डाउनलोड होता है जब आप उसे चुनते हैं।",
+  "{name} stopped and needs to restart": "{name} बंद हो गया है और इसे फिर से शुरू करना होगा",
+  "{name} keeps stopping": "{name} बार-बार बंद हो रहा है",
+  "Work you have saved is safe.": "आपका सहेजा गया काम सुरक्षित है।",
+  "Changes you had not saved may be lost.": "जो बदलाव आपने नहीं सहेजे थे, वे खो सकते हैं।",
+  "If it stops again, close {name}, restart your computer and open it again.": "अगर यह फिर बंद हो, तो {name} को बंद करें, अपना कंप्यूटर फिर से शुरू करें और इसे दोबारा खोलें।",
+  "Restart": "फिर से शुरू करें"
 }

@@ -668,5 +668,11 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu, ejaan, imlak dan fon taipan ditetapkan mengikut bahasa dan rantau komputer ini. Jika anda menukar mana-mana satu, pilihan anda dikekalkan.",
   "Menus are shown in English because there is no translation for {name} yet.": "Menu dipaparkan dalam bahasa Inggeris kerana belum ada terjemahan untuk {name}.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Imlak dalam {name} belum tersedia di luar talian. Imlak masih menaip bahasa Inggeris.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fon percuma untuk {name} ada dalam senarai fon, contohnya {name2}. Fon hanya dimuat turun apabila anda memilihnya."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fon percuma untuk {name} ada dalam senarai fon, contohnya {name2}. Fon hanya dimuat turun apabila anda memilihnya.",
+  "{name} stopped and needs to restart": "{name} terhenti dan perlu dimulakan semula",
+  "{name} keeps stopping": "{name} kerap terhenti",
+  "Work you have saved is safe.": "Kerja yang telah anda simpan adalah selamat.",
+  "Changes you had not saved may be lost.": "Perubahan yang belum anda simpan mungkin hilang.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Jika ia terhenti lagi, tutup {name}, mulakan semula komputer anda dan buka semula.",
+  "Restart": "Mulakan semula"
 }

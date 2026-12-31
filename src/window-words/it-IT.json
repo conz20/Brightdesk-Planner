@@ -668,5 +668,11 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu, controllo ortografico, dettatura e carattere di scrittura vengono impostati in base alla lingua e alla zona di questo computer. Se ne modifichi uno, la tua scelta viene mantenuta.",
   "Menus are shown in English because there is no translation for {name} yet.": "I menu sono in inglese perché non esiste ancora una traduzione in {name}.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "La dettatura in {name} non è ancora disponibile offline. La dettatura continua a scrivere in inglese.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Nell’elenco dei caratteri ci sono caratteri gratuiti per {name}, per esempio {name2}. Un carattere viene scaricato solo quando lo scegli."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Nell’elenco dei caratteri ci sono caratteri gratuiti per {name}, per esempio {name2}. Un carattere viene scaricato solo quando lo scegli.",
+  "{name} stopped and needs to restart": "{name} si è arrestato e deve essere riavviato",
+  "{name} keeps stopping": "{name} continua ad arrestarsi",
+  "Work you have saved is safe.": "Il lavoro salvato è al sicuro.",
+  "Changes you had not saved may be lost.": "Le modifiche non salvate potrebbero andare perse.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Se si arresta di nuovo, chiudi {name}, riavvia il computer e aprilo di nuovo.",
+  "Restart": "Riavvia"
 }

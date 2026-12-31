@@ -20,6 +20,7 @@ contextBridge.exposeInMainWorld('brightdesk', {
   searchTextMatchesPacked: (query, candidates) => ipcRenderer.invoke('native:search-text-matches-packed', query, candidates),
   setUnsavedChanges: unsaved => ipcRenderer.invoke('window:unsaved', unsaved === true),
   setTitleBarDark: dark => ipcRenderer.invoke('window:title-bar-dark', dark === true),
+  setWindowLanguage: code => ipcRenderer.invoke('window:language', String(code)),
   onFinishClose: finish => ipcRenderer.on('window:finish-close', async (_event, choice) => {
     let ready = false;
     try { ready = await finish(choice) === true; } catch (error) { console.error('The file could not be saved before closing.', error); }

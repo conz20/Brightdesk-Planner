@@ -668,5 +668,11 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Ponuky, pravopis, diktovanie a písmo na písanie sa nastavia podľa jazyka a oblasti tohto počítača. Ak niečo z toho zmeníte, vaša voľba zostane zachovaná.",
   "Menus are shown in English because there is no translation for {name} yet.": "Ponuky sa zobrazujú v angličtine, pretože pre jazyk {name} zatiaľ nie je preklad.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Diktovanie v jazyku {name} zatiaľ nie je dostupné offline. Diktovanie stále píše po anglicky.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Bezplatné písma pre jazyk {name} sú v zozname písiem, napríklad {name2}. Písmo sa stiahne, len keď ho vyberiete."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Bezplatné písma pre jazyk {name} sú v zozname písiem, napríklad {name2}. Písmo sa stiahne, len keď ho vyberiete.",
+  "{name} stopped and needs to restart": "{name} prestal fungovať a je potrebné ho reštartovať",
+  "{name} keeps stopping": "{name} opakovane prestáva fungovať",
+  "Work you have saved is safe.": "Uložená práca je v bezpečí.",
+  "Changes you had not saved may be lost.": "Neuložené zmeny sa môžu stratiť.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Ak sa to stane znova, zatvorte {name}, reštartujte počítač a otvorte ho znova.",
+  "Restart": "Reštartovať"
 }

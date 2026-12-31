@@ -668,5 +668,11 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu, ejaan, dikte, dan font pengetikan diatur menurut bahasa dan wilayah komputer ini. Jika Anda mengubah salah satunya, pilihan Anda tetap disimpan.",
   "Menus are shown in English because there is no translation for {name} yet.": "Menu ditampilkan dalam bahasa Inggris karena belum ada terjemahan untuk {name}.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Dikte dalam {name} belum tersedia secara offline. Dikte tetap mengetik dalam bahasa Inggris.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Font gratis untuk {name} ada di daftar font, misalnya {name2}. Font hanya diunduh saat Anda memilihnya."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Font gratis untuk {name} ada di daftar font, misalnya {name2}. Font hanya diunduh saat Anda memilihnya.",
+  "{name} stopped and needs to restart": "{name} berhenti dan perlu dimulai ulang",
+  "{name} keeps stopping": "{name} terus berhenti",
+  "Work you have saved is safe.": "Pekerjaan yang sudah Anda simpan aman.",
+  "Changes you had not saved may be lost.": "Perubahan yang belum Anda simpan mungkin hilang.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Jika berhenti lagi, tutup {name}, mulai ulang komputer Anda, lalu buka kembali.",
+  "Restart": "Mulai ulang"
 }

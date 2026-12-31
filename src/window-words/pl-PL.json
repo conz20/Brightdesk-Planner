@@ -668,5 +668,11 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu, sprawdzanie pisowni, dyktowanie i czcionka pisania są ustawiane według języka i regionu tego komputera. Jeśli zmienisz którekolwiek z nich, Twój wybór zostanie zachowany.",
   "Menus are shown in English because there is no translation for {name} yet.": "Menu są wyświetlane po angielsku, ponieważ nie ma jeszcze tłumaczenia na język {name}.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Dyktowanie w języku {name} nie jest jeszcze dostępne offline. Dyktowanie nadal pisze po angielsku.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Bezpłatne czcionki dla języka {name} są na liście czcionek, na przykład {name2}. Czcionka jest pobierana tylko wtedy, gdy ją wybierzesz."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Bezpłatne czcionki dla języka {name} są na liście czcionek, na przykład {name2}. Czcionka jest pobierana tylko wtedy, gdy ją wybierzesz.",
+  "{name} stopped and needs to restart": "{name} przestał działać i wymaga ponownego uruchomienia",
+  "{name} keeps stopping": "{name} ciągle przestaje działać",
+  "Work you have saved is safe.": "Zapisana praca jest bezpieczna.",
+  "Changes you had not saved may be lost.": "Niezapisane zmiany mogą zostać utracone.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Jeśli to się powtórzy, zamknij {name}, uruchom ponownie komputer i otwórz go jeszcze raz.",
+  "Restart": "Uruchom ponownie"
 }
