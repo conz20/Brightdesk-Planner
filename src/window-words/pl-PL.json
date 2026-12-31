@@ -676,9 +676,16 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu, sprawdzanie pisowni, dyktowanie i czcionka pisania są ustawiane według języka i regionu tego komputera. Jeśli zmienisz którekolwiek z nich, Twój wybór zostanie zachowany.",
   "Menus are shown in English because there is no translation for {name} yet.": "Menu są wyświetlane po angielsku, ponieważ nie ma jeszcze tłumaczenia na język {name}.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Dyktowanie w języku {name} nie jest jeszcze dostępne offline. Dyktowanie nadal pisze po angielsku.",
+  "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.": "Nie można otworzyć tego rodzaju pliku. Wybierz plik DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML lub BDESK.",
+  "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Powstałoby ponad 250 000 komórek.",
+  "This file has more than 256 sheets.": "Ten plik ma ponad 256 arkuszy.",
+  "This file could not be imported.": "Nie udało się zaimportować tego pliku.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Bezpłatne czcionki dla języka {name} są na liście czcionek, na przykład {name2}. Czcionka jest pobierana tylko wtedy, gdy ją wybierzesz.",
   "Mark as not started": "Oznacz jako nierozpoczęte",
   "Mark as in progress": "Oznacz jako w toku",
   "Move to bucket…": "Przenieś do zasobnika…",
-  "Delete task": "Usuń zadanie"
+  "Delete task": "Usuń zadanie",
+  "Rename bucket…": "Zmień nazwę zasobnika…",
+  "Bucket name": "Nazwa zasobnika",
+  "Rename": "Zmień nazwę"
 }
