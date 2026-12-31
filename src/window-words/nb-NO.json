@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Dette ville gitt mer enn 250 000 celler.",
   "This file has more than 256 sheets.": "Filen har mer enn 256 ark.",
   "This file could not be imported.": "Filen kunne ikke importeres.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis skrifter for {name} finnes i skriftlisten, for eksempel {name2}. En skrift lastes bare ned når du velger den."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis skrifter for {name} finnes i skriftlisten, for eksempel {name2}. En skrift lastes bare ned når du velger den.",
+  "Mark as not started": "Merk som ikke startet",
+  "Mark as in progress": "Merk som pågår",
+  "Move to bucket…": "Flytt til bøtte…",
+  "Delete task": "Slett oppgave"
 }

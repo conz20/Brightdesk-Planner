@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "यामुळे 2,50,000 पेक्षा जास्त सेल होतील.",
   "This file has more than 256 sheets.": "या फाइलमध्ये 256 पेक्षा जास्त शीट आहेत.",
   "This file could not be imported.": "ही फाइल आयात करता आली नाही.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} साठी मोफत फॉन्ट फॉन्ट सूचीत आहेत, उदाहरणार्थ {name2}. फॉन्ट तुम्ही निवडल्यावरच डाउनलोड होतो."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} साठी मोफत फॉन्ट फॉन्ट सूचीत आहेत, उदाहरणार्थ {name2}. फॉन्ट तुम्ही निवडल्यावरच डाउनलोड होतो.",
+  "Mark as not started": "सुरू न झालेले म्हणून चिन्हांकित करा",
+  "Mark as in progress": "प्रगतीपथावर म्हणून चिन्हांकित करा",
+  "Move to bucket…": "बकेटमध्ये हलवा…",
+  "Delete task": "कार्य हटवा"
 }

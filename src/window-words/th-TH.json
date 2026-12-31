@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "จะทำให้มีมากกว่า 250,000 เซลล์",
   "This file has more than 256 sheets.": "ไฟล์นี้มีมากกว่า 256 แผ่นงาน",
   "This file could not be imported.": "นำเข้าไฟล์นี้ไม่ได้",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "มีแบบอักษรฟรีสำหรับ{name}ในรายการแบบอักษร เช่น {name2} แบบอักษรจะดาวน์โหลดเมื่อคุณเลือกเท่านั้น"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "มีแบบอักษรฟรีสำหรับ{name}ในรายการแบบอักษร เช่น {name2} แบบอักษรจะดาวน์โหลดเมื่อคุณเลือกเท่านั้น",
+  "Mark as not started": "ทำเครื่องหมายว่ายังไม่เริ่ม",
+  "Mark as in progress": "ทำเครื่องหมายว่ากำลังดำเนินการ",
+  "Move to bucket…": "ย้ายไปยังบักเก็ต…",
+  "Delete task": "ลบงาน"
 }

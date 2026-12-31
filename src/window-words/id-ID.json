@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Ini akan menghasilkan lebih dari 250.000 sel.",
   "This file has more than 256 sheets.": "File ini memiliki lebih dari 256 lembar.",
   "This file could not be imported.": "File ini tidak dapat diimpor.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Font gratis untuk {name} ada di daftar font, misalnya {name2}. Font hanya diunduh saat Anda memilihnya."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Font gratis untuk {name} ada di daftar font, misalnya {name2}. Font hanya diunduh saat Anda memilihnya.",
+  "Mark as not started": "Tandai belum dimulai",
+  "Mark as in progress": "Tandai sedang berlangsung",
+  "Move to bucket…": "Pindahkan ke wadah…",
+  "Delete task": "Hapus tugas"
 }

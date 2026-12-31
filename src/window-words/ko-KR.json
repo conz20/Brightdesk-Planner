@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "셀이 250,000개를 넘게 됩니다.",
   "This file has more than 256 sheets.": "이 파일에는 시트가 256개보다 많습니다.",
   "This file could not be imported.": "이 파일을 가져올 수 없습니다.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name}용 무료 글꼴은 글꼴 목록에 있습니다(예: {name2}). 글꼴은 선택할 때만 다운로드됩니다."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name}용 무료 글꼴은 글꼴 목록에 있습니다(예: {name2}). 글꼴은 선택할 때만 다운로드됩니다.",
+  "Mark as not started": "시작 안 함으로 표시",
+  "Mark as in progress": "진행 중으로 표시",
+  "Move to bucket…": "버킷으로 이동…",
+  "Delete task": "작업 삭제"
 }

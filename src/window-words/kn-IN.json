@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "ಇದರಿಂದ 2,50,000 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಸೆಲ್‌ಗಳಾಗುತ್ತವೆ.",
   "This file has more than 256 sheets.": "ಈ ಫೈಲ್‌ನಲ್ಲಿ 256 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಹಾಳೆಗಳಿವೆ.",
   "This file could not be imported.": "ಈ ಫೈಲ್ ಆಮದು ಮಾಡಲು ಆಗಲಿಲ್ಲ.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} ಗಾಗಿ ಉಚಿತ ಫಾಂಟ್‌ಗಳು ಫಾಂಟ್ ಪಟ್ಟಿಯಲ್ಲಿವೆ, ಉದಾಹರಣೆಗೆ {name2}. ನೀವು ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಮಾತ್ರ ಫಾಂಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} ಗಾಗಿ ಉಚಿತ ಫಾಂಟ್‌ಗಳು ಫಾಂಟ್ ಪಟ್ಟಿಯಲ್ಲಿವೆ, ಉದಾಹರಣೆಗೆ {name2}. ನೀವು ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಮಾತ್ರ ಫಾಂಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ.",
+  "Mark as not started": "ಪ್ರಾರಂಭಿಸಿಲ್ಲ ಎಂದು ಗುರುತಿಸಿ",
+  "Mark as in progress": "ಪ್ರಗತಿಯಲ್ಲಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  "Move to bucket…": "ಬಕೆಟ್‌ಗೆ ಸರಿಸಿ…",
+  "Delete task": "ಕಾರ್ಯ ಅಳಿಸಿ"
 }

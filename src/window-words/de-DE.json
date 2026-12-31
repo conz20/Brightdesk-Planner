@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Das ergäbe mehr als 250.000 Zellen.",
   "This file has more than 256 sheets.": "Diese Datei hat mehr als 256 Blätter.",
   "This file could not be imported.": "Diese Datei konnte nicht importiert werden.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostenlose Schriftarten für {name} finden Sie in der Schriftartenliste, zum Beispiel {name2}. Eine Schriftart wird nur heruntergeladen, wenn Sie sie auswählen."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostenlose Schriftarten für {name} finden Sie in der Schriftartenliste, zum Beispiel {name2}. Eine Schriftart wird nur heruntergeladen, wenn Sie sie auswählen.",
+  "Mark as not started": "Als nicht begonnen markieren",
+  "Mark as in progress": "Als in Bearbeitung markieren",
+  "Move to bucket…": "In Bucket verschieben…",
+  "Delete task": "Aufgabe löschen"
 }

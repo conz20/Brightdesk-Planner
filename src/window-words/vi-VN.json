@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Việc này sẽ tạo hơn 250.000 ô.",
   "This file has more than 256 sheets.": "Tệp này có hơn 256 trang tính.",
   "This file could not be imported.": "Không thể nhập tệp này.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Có phông chữ miễn phí cho {name} trong danh sách phông chữ, ví dụ {name2}. Phông chữ chỉ được tải xuống khi bạn chọn."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Có phông chữ miễn phí cho {name} trong danh sách phông chữ, ví dụ {name2}. Phông chữ chỉ được tải xuống khi bạn chọn.",
+  "Mark as not started": "Đánh dấu là chưa bắt đầu",
+  "Mark as in progress": "Đánh dấu là đang thực hiện",
+  "Move to bucket…": "Chuyển vào nhóm…",
+  "Delete task": "Xóa tác vụ"
 }

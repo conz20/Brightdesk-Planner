@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Èyí máa ṣe ju sẹ́ẹ̀lì 250,000 lọ.",
   "This file has more than 256 sheets.": "Fáìlì yìí ní ju ìwé 256 lọ.",
   "This file could not be imported.": "A kò lè kó fáìlì yìí wọlé.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Àwọn fọ́ǹtì ọ̀fẹ́ fún {name} wà nínú àkójọ fọ́ǹtì, fún àpẹẹrẹ {name2}. A máa ń ṣe ìgbàsílẹ̀ fọ́ǹtì nígbà tí o bá yàn án nìkan."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Àwọn fọ́ǹtì ọ̀fẹ́ fún {name} wà nínú àkójọ fọ́ǹtì, fún àpẹẹrẹ {name2}. A máa ń ṣe ìgbàsílẹ̀ fọ́ǹtì nígbà tí o bá yàn án nìkan.",
+  "Mark as not started": "Sàmì sí bí èyí tí a kò tíì bẹ̀rẹ̀",
+  "Mark as in progress": "Sàmì sí bí èyí tí ó ń lọ lọ́wọ́",
+  "Move to bucket…": "Gbé lọ sí garawa…",
+  "Delete task": "Pa iṣẹ́ rẹ́"
 }

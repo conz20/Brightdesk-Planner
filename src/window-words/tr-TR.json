@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Bu, 250.000’den fazla hücre oluşturur.",
   "This file has more than 256 sheets.": "Bu dosyada 256’dan fazla sayfa var.",
   "This file could not be imported.": "Bu dosya içe aktarılamadı.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} için ücretsiz yazı tipleri yazı tipi listesinde bulunur, örneğin {name2}. Yazı tipi yalnızca siz seçtiğinizde indirilir."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} için ücretsiz yazı tipleri yazı tipi listesinde bulunur, örneğin {name2}. Yazı tipi yalnızca siz seçtiğinizde indirilir.",
+  "Mark as not started": "Başlanmadı olarak işaretle",
+  "Mark as in progress": "Devam ediyor olarak işaretle",
+  "Move to bucket…": "Kovaya taşı…",
+  "Delete task": "Görevi sil"
 }

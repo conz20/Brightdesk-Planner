@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Nke a ga-eme ihe karịrị cell 250,000.",
   "This file has more than 256 sheets.": "Faịlụ a nwere ihe karịrị mpempe akwụkwọ 256.",
   "This file could not be imported.": "Enweghị ike ibubata faịlụ a.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Mkpụrụedemede efu maka {name} dị na ndepụta mkpụrụedemede, dịka ọmụmaatụ {name2}. A na-ebudata mkpụrụedemede naanị mgbe ị họọrọ ya."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Mkpụrụedemede efu maka {name} dị na ndepụta mkpụrụedemede, dịka ọmụmaatụ {name2}. A na-ebudata mkpụrụedemede naanị mgbe ị họọrọ ya.",
+  "Mark as not started": "Kaa dị ka amalitebeghị",
+  "Mark as in progress": "Kaa dị ka ọ na-aga n'ihu",
+  "Move to bucket…": "Bufee na bọket…",
+  "Delete task": "Hichapụ ọrụ"
 }

@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Lokhu kungenza amaseli angaphezu kuka-250,000.",
   "This file has more than 256 sheets.": "Leli fayela linamashidi angaphezu kuka-256.",
   "This file could not be imported.": "Leli fayela alikwazanga ukungeniswa.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Amafonti amahhala e-{name} asohlwini lwamafonti, isibonelo {name2}. Ifonti ilandwa kuphela lapho uyikhetha."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Amafonti amahhala e-{name} asohlwini lwamafonti, isibonelo {name2}. Ifonti ilandwa kuphela lapho uyikhetha.",
+  "Mark as not started": "Maka njengokungaqalwanga",
+  "Mark as in progress": "Maka njengokuqhubekayo",
+  "Move to bucket…": "Hambisa ebhakedeni…",
+  "Delete task": "Susa umsebenzi"
 }

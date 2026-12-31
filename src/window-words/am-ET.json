@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "ይህ ከ250,000 በላይ ሕዋሶችን ይሠራል።",
   "This file has more than 256 sheets.": "ይህ ፋይል ከ256 በላይ ሉሆች አሉት።",
   "This file could not be imported.": "ይህን ፋይል ማስመጣት አልተቻለም።",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ለ{name} ነፃ ፊደላት በፊደል ዝርዝሩ ውስጥ አሉ፤ ለምሳሌ {name2}። ፊደል የሚወርደው ሲመርጡት ብቻ ነው።"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ለ{name} ነፃ ፊደላት በፊደል ዝርዝሩ ውስጥ አሉ፤ ለምሳሌ {name2}። ፊደል የሚወርደው ሲመርጡት ብቻ ነው።",
+  "Mark as not started": "እንዳልተጀመረ ምልክት አድርግ",
+  "Mark as in progress": "በሂደት ላይ እንዳለ ምልክት አድርግ",
+  "Move to bucket…": "ወደ ባልዲ አንቀሳቅስ…",
+  "Delete task": "ተግባሩን ሰርዝ"
 }

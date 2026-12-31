@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Получится более 250 000 ячеек.",
   "This file has more than 256 sheets.": "В этом файле больше 256 листов.",
   "This file could not be imported.": "Не удалось импортировать этот файл.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Бесплатные шрифты для языка «{name}» есть в списке шрифтов, например {name2}. Шрифт скачивается только тогда, когда вы его выбираете."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Бесплатные шрифты для языка «{name}» есть в списке шрифтов, например {name2}. Шрифт скачивается только тогда, когда вы его выбираете.",
+  "Mark as not started": "Отметить как не начатое",
+  "Mark as in progress": "Отметить как выполняемое",
+  "Move to bucket…": "Переместить в сегмент…",
+  "Delete task": "Удалить задачу"
 }

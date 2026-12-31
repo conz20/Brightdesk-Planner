@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Wannan zai yi fiye da sel 250,000.",
   "This file has more than 256 sheets.": "Wannan fayil yana da takardu fiye da 256.",
   "This file could not be imported.": "Ba a iya shigo da wannan fayil ba.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Akwai rubutun kyauta na {name} a jerin rubutun, misali {name2}. Ana sauke rubutu ne kawai idan ka zaɓe shi."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Akwai rubutun kyauta na {name} a jerin rubutun, misali {name2}. Ana sauke rubutu ne kawai idan ka zaɓe shi.",
+  "Mark as not started": "Yi alama ba a fara ba",
+  "Mark as in progress": "Yi alama ana kan aiki",
+  "Move to bucket…": "Matsar zuwa rukuni…",
+  "Delete task": "Share aiki"
 }

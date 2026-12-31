@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Ini akan menghasilkan lebih daripada 250,000 sel.",
   "This file has more than 256 sheets.": "Fail ini mempunyai lebih daripada 256 helaian.",
   "This file could not be imported.": "Fail ini tidak dapat diimport.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fon percuma untuk {name} ada dalam senarai fon, contohnya {name2}. Fon hanya dimuat turun apabila anda memilihnya."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fon percuma untuk {name} ada dalam senarai fon, contohnya {name2}. Fon hanya dimuat turun apabila anda memilihnya.",
+  "Mark as not started": "Tandakan sebagai belum dimulakan",
+  "Mark as in progress": "Tandakan sebagai sedang berjalan",
+  "Move to bucket…": "Alih ke baldi…",
+  "Delete task": "Padam tugas"
 }

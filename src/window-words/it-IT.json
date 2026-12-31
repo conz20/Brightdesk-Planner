@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Si creerebbero più di 250.000 celle.",
   "This file has more than 256 sheets.": "Questo file ha più di 256 fogli.",
   "This file could not be imported.": "Impossibile importare questo file.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Nell’elenco dei caratteri ci sono caratteri gratuiti per {name}, per esempio {name2}. Un carattere viene scaricato solo quando lo scegli."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Nell’elenco dei caratteri ci sono caratteri gratuiti per {name}, per esempio {name2}. Un carattere viene scaricato solo quando lo scegli.",
+  "Mark as not started": "Segna come non iniziata",
+  "Mark as in progress": "Segna come in corso",
+  "Move to bucket…": "Sposta nel bucket…",
+  "Delete task": "Elimina attività"
 }

@@ -680,5 +680,9 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "اس سے 250,000 سے زیادہ خانے بن جائیں گے۔",
   "This file has more than 256 sheets.": "اس فائل میں 256 سے زیادہ شیٹس ہیں۔",
   "This file could not be imported.": "یہ فائل امپورٹ نہیں ہو سکی۔",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔",
+  "Mark as not started": "شروع نہیں ہوا کے طور پر نشان لگائیں",
+  "Mark as in progress": "جاری کے طور پر نشان لگائیں",
+  "Move to bucket…": "بکٹ میں منتقل کریں…",
+  "Delete task": "کام حذف کریں"
 }
