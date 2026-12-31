@@ -10,7 +10,7 @@
 //          charts; priority and progress filters and search; dictation with the bundled speech model
 //   OF-004 a Microsoft Project file opened through the product's own file field, searched, and the plan made
 //          into CSV locally; the plan exported through Plan tools > Export and the system's Save window, and the
-//          CSV file read back from disk
+//          CSV file read back from disk; the plan saved as a PDF through File > Export and the system's Save window
 //   OF-005 the last change cut half way through its write in the local storage journal, and a language file cut
 //          half way through its write: the last complete state opens, and a new save works and lasts
 //   OF-007 the update check and an optional font download fail cleanly while work carries on and saves
@@ -67,6 +67,36 @@ function restoreSaveWindows(electron) {
   if (!store?.listener) return false;
   electron.session.defaultSession.off('will-download', store.listener);
   store.listener = null;
+  return true;
+}
+
+// Answers the system's Save window that Planner opens itself (File > Export > PDF document asks for it with
+// dialog.showSaveDialog in the main process), inside that process and with the files this check chose. Each chosen file
+// answers one window, in order; any other window is cancelled. Every window asked for is noted, so the check sees what
+// Planner really asked. Nothing in Brightdesk Planner is changed for the test.
+function answerSaveDialogs(electron, chosen) {
+  const { dialog } = electron;
+  const store = (globalThis.brightdeskTestDialogs ||= { own: dialog.showSaveDialog });
+  store.asked = [];
+  const queue = [...(chosen?.save || [])];
+  dialog.showSaveDialog = async (...given) => {
+    const options = (given.length > 1 ? given[given.length - 1] : given[0]) || {};
+    const file = queue.shift() || null;
+    store.asked.push({
+      defaultPath: String(options.defaultPath || ''),
+      extensions: (options.filters || []).flatMap(filter => filter.extensions || []),
+      answered: file
+    });
+    return file ? { canceled: false, filePath: file } : { canceled: true, filePath: '' };
+  };
+  return true;
+}
+
+// Gives Planner its own Save window back.
+function restoreSaveDialogs(electron) {
+  const store = globalThis.brightdeskTestDialogs;
+  if (!store) return false;
+  electron.dialog.showSaveDialog = store.own;
   return true;
 }
 
@@ -577,6 +607,59 @@ async function main() {
       }
     });
 
+    await cases.check('OF-004 PDF file', 'Save the plan as a PDF through File > Export > PDF document and the system\u2019s Save window, and read the file back from disk', async () => {
+      let main;
+      try {
+        main = await Page.open(page.mainPort, /./, 'node');
+      } catch (error) {
+        return { notRun: `The program's main process could not be reached with --inspect (${error.message}), so the system's Save window could not be answered.` };
+      }
+      const folder = path.join(work, `PDF ${M}`);
+      fs.mkdirSync(folder, { recursive: true });
+      const file = path.join(folder, `Plan ${M}.pdf`);
+      const before = internet.asked.length;
+      try {
+        await main.run(inMain(answerSaveDialogs), { save: [file] });
+        await openPlan(page, words.plan);
+        await page.click('File');
+        await until('the File Export page', () =>
+          page.run(`() => {
+            const rail = document.querySelector('.bd-file-area:not([hidden]) .bd-file-rail button[data-page="export"]');
+            if (!rail) return false;
+            rail.click();
+            return rail.getAttribute('aria-current') === 'page';
+          }`), 15);
+        await until('the PDF document choice and its Save button', () =>
+          page.run(`() => {
+            const area = document.querySelector('.bd-file-area:not([hidden]) .bd-file-export');
+            const choice = area && [...area.querySelectorAll('.bd-file-row')].find(item => item.querySelector('b')?.textContent === 'PDF document');
+            if (!choice) return false;
+            choice.click();
+            const go = area.querySelector('.bd-print-go');
+            if (!go || area.querySelector('h2')?.textContent !== 'PDF document') return false;
+            go.click();
+            return true;
+          }`), 15);
+        const bytes = await until('the saved PDF to be complete', () => {
+          if (!fs.existsSync(file)) return false;
+          const data = fs.readFileSync(file);
+          return data.subarray(0, 5).toString('latin1') === '%PDF-' && data.subarray(-1024).toString('latin1').includes('%%EOF') && data;
+        }, 30);
+        const asked = await main.run('() => globalThis.brightdeskTestDialogs.asked');
+        if (asked.length !== 1 || asked[0].answered !== file) throw new Error(`Planner's Save window was asked for ${JSON.stringify(asked)}`);
+        if (!asked[0].extensions.includes('pdf') || !/\.pdf$/i.test(asked[0].defaultPath)) throw new Error(`The Save window offered ${JSON.stringify(asked[0])}, not a PDF file.`);
+        const pages = (bytes.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+        if (pages < 1) throw new Error(`The PDF of ${bytes.length} bytes has no page.`);
+        const left = fs.readdirSync(folder).filter(name => name !== path.basename(file));
+        if (left.length) throw new Error(`Saving the PDF left other files beside it: ${left.join(', ')}`);
+        if (internet.asked.length !== before) throw new Error(`Saving the PDF asked the internet for: ${JSON.stringify(internet.asked.slice(before))}`);
+        return `in the installed program, File > Export > PDF document > Save opened the system's Save window (file types: ${asked[0].extensions.join(', ')}; suggested "${path.basename(asked[0].defaultPath)}"); the test answered it with "${path.basename(file)}" in a folder of its own, and Planner wrote a complete PDF of ${bytes.length} bytes with ${pages} page${pages === 1 ? '' : 's'}, read back here from disk, with no temporary file left beside it and nothing asked of the internet. The window was answered inside the program's main process, reached with --inspect, because an unattended test cannot click it.`;
+      } finally {
+        await main.run(inMain(restoreSaveDialogs)).catch(() => {});
+        main.close();
+      }
+    });
+
     // A bundled language pack is installed now, for the interrupted-write case after the restart.
     const packs = await page.run('() => window.brightdesk.listLanguagePacks()');
     const packCode = (packs.available || []).map(pack => pack.code).find(code => !/^en/i.test(code));
@@ -843,7 +926,7 @@ async function main() {
   console.log(`No offline acceptance case failed on ${label} (${report.platform}).${open.length ? ` Not passed and recorded as such: ${open.join(', ')}.` : ''}`);
 }
 
-module.exports = { findWords, cutLastWrite, firstPlannerPlan, projectXml, dayAfter, openProduct, answerSaveWindows, restoreSaveWindows };
+module.exports = { findWords, cutLastWrite, firstPlannerPlan, projectXml, dayAfter, openProduct, answerSaveWindows, restoreSaveWindows, answerSaveDialogs, restoreSaveDialogs };
 
 if (require.main === module)
   main().then(

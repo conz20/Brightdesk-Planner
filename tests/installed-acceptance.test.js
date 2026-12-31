@@ -194,3 +194,56 @@ test("putting the Save window back without having answered it changes nothing", 
   assert.equal(main.run(restoreSaveWindows), false);
   assert.equal(main.defaultSession.listenerCount("will-download"), 0);
 });
+
+// File > Export > PDF document asks for the Save window with dialog.showSaveDialog in the main process.
+const {
+  answerSaveDialogs,
+  restoreSaveDialogs,
+} = require("../scripts/verify-installed-acceptance.js");
+
+function freshDialogProcess() {
+  const own = async () => ({ canceled: true, filePath: "own" });
+  const electron = { dialog: { showSaveDialog: own } };
+  const context = vm.createContext({});
+  const run = (helper, value) =>
+    vm.runInContext(`(${helper})`, context)(electron, value);
+  return {
+    own,
+    electron,
+    run,
+    asked: () =>
+      plain(vm.runInContext("globalThis.brightdeskTestDialogs.asked", context)),
+  };
+}
+
+test("the PDF Save window is answered with the chosen file, and what it offered is noted", async () => {
+  const main = freshDialogProcess();
+  assert.equal(main.run(answerSaveDialogs, { save: ["/work/Plan.pdf"] }), true);
+  const window = {};
+  const answer = await main.electron.dialog.showSaveDialog(window, {
+    defaultPath: "Plan BDP1.pdf",
+    filters: [{ name: "PDF document", extensions: ["pdf"] }],
+  });
+  assert.deepEqual(plain(answer), { canceled: false, filePath: "/work/Plan.pdf" });
+  assert.deepEqual(main.asked(), [
+    { defaultPath: "Plan BDP1.pdf", extensions: ["pdf"], answered: "/work/Plan.pdf" },
+  ]);
+});
+
+test("a Save window nobody expected is cancelled, and Planner gets its own Save window back afterwards", async () => {
+  const main = freshDialogProcess();
+  main.run(answerSaveDialogs, { save: [] });
+  const answer = await main.electron.dialog.showSaveDialog({ defaultPath: "x.pdf" });
+  assert.equal(answer.canceled, true);
+  assert.equal(main.asked()[0].answered, null);
+  main.run(answerSaveDialogs, { save: ["/work/again.pdf"] });
+  assert.equal(main.asked().length, 0);
+  assert.equal(main.run(restoreSaveDialogs), true);
+  assert.equal(main.electron.dialog.showSaveDialog, main.own);
+});
+
+test("putting the PDF Save window back without having answered it changes nothing", () => {
+  const main = freshDialogProcess();
+  assert.equal(main.run(restoreSaveDialogs), false);
+  assert.equal(main.electron.dialog.showSaveDialog, main.own);
+});
