@@ -312,7 +312,7 @@ The installer includes the Brightdesk Voice engine, which is compiled during the
 
 ### Installer icon
 
-The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/planner.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer. The small Brightdesk logo, `assets/branding/mark.svg`, matches the new Brightdesk Office Suite icon: the same four panels on a deep ink tile.
+The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/planner.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer. The small Brightdesk logo, `assets/branding/mark.svg`, matches the new Brightdesk Office Suite icon: the same four panels on a deep ink tile. The 16 and 32 pixel Mac icons are stored in macOS's classic colour and mask form, because macOS can misread PNG pictures at those sizes. `tests/installer-icon.test.js` checks this, and the daily Mac job asks macOS itself to open every size.
 
 ### Recent work
 
