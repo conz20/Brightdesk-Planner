@@ -64,6 +64,15 @@ html.bd-planner .planner-line-rest .planner-chip { width: auto; max-width: 220px
   html.bd-planner .planner-font-setting { flex-wrap: nowrap; width: auto; }
 }
 
+/* An open task pane takes 290 pixels, so beside it they go onto more lines whenever they do not fit. */
+html.bd-planner .has-pane .planner-heading { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 1613px) {
+  html.bd-planner .has-pane .planner-font-setting { flex-wrap: nowrap; width: auto; }
+}
+@media (min-width: 1614px) and (max-width: 1760px) {
+  html.bd-planner .has-pane .planner-font-setting { width: min-content; }
+}
+
 /* Labels, waiting, milestones, the critical path, sprints, fields and templates */
 html.bd-planner :is(.planner-label, .planner-dot) { --label: #7d828b; }
 html.bd-planner :is(.planner-label, .planner-dot).is-pink { --label: #e45fa0; }
