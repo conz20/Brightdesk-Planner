@@ -27,6 +27,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const { UPDATE_HOSTS, FONT_HOST, Page, until, pause, standInInternet, freePort, start, cutPower, leaveHome } = require('./verify-offline-work.js');
+const { mpp } = require('./make-mpp.js');
 
 const KEY = 'brightdesk-planner-v1';
 
@@ -518,6 +519,33 @@ async function main() {
       return `the Project file became the plan "${title}" with ${imported.tasks.length} tasks, its high priority and its link kept, and search found it; Export made "${csv.name}" with ${lines.length - 1} task rows, read back here from the window.`;
     });
 
+    await cases.check('OF-004 Project .mpp file', 'Open a Microsoft Project .mpp file through the product\u2019s own file field', async () => {
+      // A real .mpp file, written here: Hull with Planks and Paint, then the milestone Launch; Paint waits for Planks.
+      const title = `Boat ${M}`;
+      const file = path.join(work, `${title}.mpp`);
+      fs.writeFileSync(file, mpp({ title }));
+      const asked = internet.asked.length;
+      await page.send('Page.enable');
+      await page.send('Page.setInterceptFileChooserDialog', { enabled: true });
+      const seen = page.events.length;
+      try {
+        await pressTool(page, 'Plan tools');
+        await page.click('Open a Microsoft Project file\u2026');
+        const chooser = await until('the file window to open', () => page.events.slice(seen).find(event => event.method === 'Page.fileChooserOpened'), 15);
+        await page.send('DOM.setFileInputFiles', { files: [file], backendNodeId: chooser.params.backendNodeId });
+      } finally {
+        await page.send('Page.setInterceptFileChooserDialog', { enabled: false });
+      }
+      const opened = await until('the opened .mpp plan', () => planNamed(page, title), 20);
+      const get = name => opened.tasks.find(task => task.title === name);
+      const [hull, planks, paint, launch] = ['Hull', 'Planks', 'Paint', 'Launch'].map(get);
+      if (!hull || !planks || !paint || !launch) throw new Error(`The opened plan was ${JSON.stringify(opened).slice(0, 400)}`);
+      if (planks.progress !== 'completed' || planks.priority !== 'high' || planks.assignedTo !== 'Ann, Ben') throw new Error(`Planks was ${JSON.stringify(planks)}`);
+      if (!(paint.waits || []).includes(planks.id) || planks.parent !== hull.id || !launch.milestone) throw new Error(`The links were ${JSON.stringify({ paint, planks, launch })}`);
+      if (internet.asked.length !== asked) throw new Error(`Opening the file asked the internet for: ${JSON.stringify(internet.asked.slice(asked))}`);
+      return `in the installed program, Plan tools > Open a Microsoft Project file\u2026 opened "${path.basename(file)}", a real .mpp file made here, as the plan "${title}" with ${opened.tasks.length} tasks; Planks kept its done state, high priority and both people and sits under Hull, Paint still waits for Planks, Launch is a milestone, and nothing was asked of the internet.`;
+    });
+
     await cases.check('OF-004 export file', 'Export the plan as a CSV file through Plan tools > Export and the system\u2019s Save window, and read the file back from disk', async () => {
       let main;
       try {
@@ -787,7 +815,6 @@ async function main() {
     });
 
     report.notRun = [
-      { id: 'OF-004 Project .mpp file', reason: 'Only the Project XML form was opened here; .mpp files are read by the same code path and are covered by tests/planner-project-file.test.js, not on the installed program.' },
       { id: 'OF-007 update check against a real feed', reason: 'Automatic updates are not configured in these builds (no release exists yet), so the update check answers without contacting anything.' },
       { id: 'OF-007 language-resource download', reason: 'Brightdesk Planner offers no online language-resource download; its language packs are bundled.' },
       { id: 'OF-012 interrupted migration', reason: 'Planner has no separate migration write to interrupt; newer fields are written by the next ordinary save.' },
