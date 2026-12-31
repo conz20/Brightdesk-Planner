@@ -1,4 +1,6 @@
 /* Brightdesk Planner: plans, board, grid and task pane */
+/* Text that has to stay readable in light and dark mode. */
+html.bd-planner :is(input, textarea)::placeholder { color: var(--bd-quiet); opacity: 1; }
 html.bd-planner :is(#planner-new-plan, #planner-new-bucket, #planner-status, #planner-rename, #planner-new-task h3) { display: none; }
 html.bd-planner .planner-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0; background: var(--bd-field); overflow: hidden; }
 html.bd-planner.bd-dark .planner-main { background: var(--bd-desk); }

@@ -181,7 +181,7 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 ## Documentation freshness
 
-The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
+The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals. Dependabot pull requests that only change dependency and workflow files (`package.json`, `package-lock.json`, `Cargo.toml`, `Cargo.lock` and `.github/workflows`) are let through, because Dependabot cannot edit this README; anything else added to them still needs a README update.
 
 
 ## Customer network policy
@@ -190,7 +190,7 @@ Once installed, this product uses the internet for two things: to check for, dow
 
 ## GitHub-hosted CI
 
-Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.14.0 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
+Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.15.1 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
 
 
 ## Installer and platform verification
@@ -228,7 +228,7 @@ App Centre preview cards now use a shared Brightdesk placeholder when a local pr
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
+The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 ## Desktop installer workflow
 
@@ -264,7 +264,9 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 `scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
 
-The installer builder uses `tar` 8.1.6, the first version with fixes for the high-severity `tar` notices of December 2026. `tar` is a build tool only and is not part of the installed app.
+The installer builder uses `tar` 8.2.3, which fixes the high-severity `tar` notices of December 2026, including those published late in the month. `tar` is a build tool only and is not part of the installed app.
+
+Saving and exporting never write into the old file. `src/safe-save.js` writes a complete new file beside it, flushes it to the disk and only then gives it the old file's name, so a save that stops half-way leaves the last saved file whole.
 
 ## Page start-up check
 
@@ -306,6 +308,10 @@ The Files page of the Brightdesk Suite lists what was worked on last. For that, 
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
 
+### Readable text
+
+The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
+
 ### Mac microphone permission
 
 A signed Mac build blocks the microphone unless the installer declares it. `installer/entitlements.mac.plist` now does, so dictation and local voice conversion can ask for permission once the installers are signed. This has not been tested in a signed build, because signing credentials are not set up yet.
@@ -344,15 +350,19 @@ The test runs Planner from its source code.
 `scripts/verify-installed-acceptance.js` runs the cases of the Brightdesk offline-first test matrix on the program the installer puts in place. `scripts/verify-installer.js` calls it for every installed form (Windows installer, macOS disk image and package, Linux deb package and AppImage), and the installer workflow keeps a report of every case for 30 days (the `Brightdesk-planner-offline-evidence-<platform>` files of each run). The internet is replaced by a stand-in that refuses requests, or later lets a secure connection begin and hangs up, and keeps the first bytes of each request. Every plan, bucket, task, file name and folder carries a unique marker word. It checks:
 
 - OF-003: a plan is made with the New plan window, a second bucket is added, and three tasks are added through the task pane with start and due dates, priorities and a person. Priority and progress are changed through the task pane, the progress list on a card and its check button. The priority and progress filters and search show the right tasks, and the grid, schedule, timeline and charts views draw them. Everything is still there after a sudden stop and a restart. Dictation: the bundled speech model starts, processes one second of generated sound and stops without any network request. It gives no words for that sound, as expected, so speech recognition itself is not verified (the test computers have no microphone);
-- OF-004: a Microsoft Project XML file is opened through Plan tools and the product's own file field; its tasks, priority and link are kept and search finds them. Export makes the plan into CSV inside the window. Writing the CSV file opens the system's Save window, which an unattended test cannot answer, so the file itself is **not run**. Project `.mpp` files are covered only by `tests/planner-project-file.test.js`;
+- OF-004: a Microsoft Project XML file is opened through Plan tools and the product's own file field; its tasks, priority and link are kept and search finds them. Export makes the plan into CSV inside the window. "OF-004 export file" then presses Plan tools > Export in the installed program, answers the system's Save window inside the program's main process (reached with `--inspect`, nothing in Planner changed for the test) and reads the CSV file back from disk; if the main process cannot be reached, that case is recorded as **not run**. "OF-004 Project .mpp file" opens a real `.mpp` file, written by `scripts/make-mpp.js` (the same builder `tests/planner-project-file.test.js` uses), through the same file field, and checks its outline, done state, priority, people, link and milestone, with nothing asked of the internet;
 - OF-005: while Planner is closed, the local storage journal is cut in the middle of the record of the last change, as a write stopped part way through leaves it, and a language file is cut half way. Planner opens with every earlier plan, the cut change dropped and the language file put back whole; a new save then lasts another sudden stop;
 - OF-007 and OF-008: an optional font download fails cleanly offline while a task is still added and saved. After reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart. Automatic updates are not configured in these builds, so the update check answers without contacting anything; a real update feed failing is **not run**;
 - OF-010: the marker words appear in no request, and only the Brightdesk-Fonts address is asked for, and only after fonts were asked for;
 - OF-011: bundled fonts and language packs work offline, a plan font is chosen and kept, and a language that is not provided gives only its own message. A wrong word typed in a text box gets a correction from the right-click menu;
 - OF-012: a plan in the shape the first Planner saved opens, shows on the board and schedule, takes a start date and keeps it through another restart. Planner has no separate migration step, so an interrupted migration is **not run**, and no earlier release exists to upgrade from.
 
-`tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
+`tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file, and that the Save-window answer gives each download only the file chosen for it, cancels any other and notes how each ended. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
 
 ## When the Mac checks run
 
 Windows and Linux checks run on every change to Brightdesk Planner. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
+
+### Dependency security note
+
+The build-time `js-yaml` dependency is locked to patched version `4.3.3` to address GHSA-2xrw-5p2q-h55j. Electron Builder remains pinned at `26.18.1`. This is a dependency and lockfile security update only; it does not change the product UI, customer data formats or application workflows.
