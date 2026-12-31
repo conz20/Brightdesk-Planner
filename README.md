@@ -308,9 +308,9 @@ The Files page of the Brightdesk Suite lists what was worked on last. For that, 
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
 
-### Views beside the task pane
+### Views and font boxes in a narrow window
 
-When a task is open and the window is too narrow for one line, the views and the font boxes use two or three lines instead of going under the task pane. `tests/planner-heading-fits.test.js` checks this.
+When the window is too narrow for one line, the views and the font boxes use two or three lines instead of going under the open task pane or off the edge. `tests/planner-heading-fits.test.js` checks this.
 
 ### Readable text
 

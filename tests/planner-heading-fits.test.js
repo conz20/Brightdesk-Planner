@@ -7,22 +7,32 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'planner-more.css'), 'utf8');
+const always = styles.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '');
 
-test('the views and font boxes may wrap beside the task pane at every window width', () => {
-  const always = styles.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '');
-  assert.match(always, /html\.bd-planner \.has-pane \.planner-heading \{ flex-wrap: wrap;/);
+// The widths between which a rule holds.
+const between = (rule) => {
+  const found = [...styles.matchAll(/@media ([^{]*)\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)].find(([, , rules]) => rules.includes(rule));
+  assert.ok(found, `missing: ${rule}`);
+  const edge = (name) => Number(found[1].match(new RegExp(`${name}-width: (\\d+)px`))?.[1] ?? 0);
+  return { from: edge('min'), to: edge('max') };
+};
+
+test('the views and font boxes may wrap at every window width, with the task pane open or closed', () => {
+  assert.match(always, /html\.bd-planner \.planner-heading \{ flex-wrap: wrap;/);
 });
 
-test('beside the task pane the two font boxes move down together, at 1536 pixels too', () => {
-  const limits = [...styles.matchAll(/@media \(max-width: (\d+)px\) \{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)];
-  const beside = limits.find(([, , rules]) => rules.includes('.has-pane .planner-font-setting { flex-wrap: nowrap; width: auto; }'));
-  assert.ok(beside, 'the font boxes keep their one-line form beside the pane');
-  assert.ok(Number(beside[1]) >= 1536, `only up to ${beside[1]} pixels`);
+test('the two font boxes sit in one group, so they never end up on different lines', () => {
+  const layout = fs.readFileSync(path.join(__dirname, '..', 'src', 'planner-window.js'), 'utf8');
+  assert.match(layout, /views\.after\(make\('div', \{ className: 'planner-fonts' \}, \[\.\.\.panel\.querySelectorAll\('\.planner-heading > \.planner-font-setting'\)\]\)\)/);
+  assert.match(always, /html\.bd-planner \.planner-fonts \{ display: flex;/);
 });
 
-test('from there to 1760 pixels the font boxes put their labels on top, so both still fit on the first line', () => {
-  const ends = styles.match(/@media \(max-width: (\d+)px\) \{\s*html\.bd-planner \.has-pane \.planner-font-setting \{ flex-wrap: nowrap;/);
-  const band = styles.match(/@media \(min-width: (\d+)px\) and \(max-width: 1760px\) \{\s*html\.bd-planner \.has-pane \.planner-font-setting \{ width: min-content; \}/);
-  assert.ok(band, 'the font boxes have no middle form');
-  assert.equal(Number(band[1]), Number(ends[1]) + 1);
-});
+for (const [state, pane, extra] of [['closed', '', 0], ['open', '.has-pane ', 290]]) {
+  test(`with the task pane ${state}, the labels move on top before the boxes move down`, () => {
+    // Narrow: the boxes are on their own line, labels beside them. Middle: labels on top to save room. Wide: labels beside.
+    const narrow = between(`html.bd-planner ${pane}.planner-font-setting { flex-wrap: nowrap; width: auto; }`);
+    const middle = between(`html.bd-planner ${pane}.planner-font-setting { width: min-content; }`);
+    assert.deepEqual(narrow, { from: 0, to: 1373 + extra });
+    assert.deepEqual(middle, { from: 1374 + extra, to: 1510 + extra });
+  });
+}
