@@ -676,9 +676,16 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "選單、拼字檢查、聽寫和輸入字型會依這部電腦的語言和地區設定。您變更其中任何一項後，都會保留您的選擇。",
   "Menus are shown in English because there is no translation for {name} yet.": "由於還沒有{name}翻譯，選單以英文顯示。",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "{name}聽寫暫不支援離線使用。聽寫仍會輸入英文。",
+  "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.": "無法開啟這種檔案。請選擇 DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML 或 BDESK 檔案。",
+  "This file holds more than 250,000 cells, which is the most a workbook can hold.": "這將產生超過 250,000 個儲存格。",
+  "This file has more than 256 sheets.": "此檔案的工作表超過 256 個。",
+  "This file could not be imported.": "無法匯入此檔案。",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "字型清單中有適用於{name}的免費字型，例如 {name2}。只有在您選取字型時才會下載。",
   "Mark as not started": "標示為未開始",
   "Mark as in progress": "標示為進行中",
   "Move to bucket…": "移至貯體…",
-  "Delete task": "刪除工作"
+  "Delete task": "刪除工作",
+  "Rename bucket…": "重新命名貯體…",
+  "Bucket name": "貯體名稱",
+  "Rename": "重新命名"
 }
