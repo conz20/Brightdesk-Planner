@@ -566,6 +566,8 @@
       views.append(button);
     });
     panel.querySelector('.planner-heading > div').after(views);
+    // One group, so the two font boxes always move to another line together.
+    views.after(make('div', { className: 'planner-fonts' }, [...panel.querySelectorAll('.planner-heading > .planner-font-setting')]));
     const printing = window.BrightdeskPlannerPrint.create({
       make,
       printTable: frame.printTable,

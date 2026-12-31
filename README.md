@@ -320,6 +320,10 @@ The Files page of the Brightdesk Suite lists what was worked on last. For that, 
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
 
+### Views and font boxes in a narrow window
+
+When the window is too narrow for one line, the views and the font boxes use two or three lines instead of going under the open task pane or off the edge. `tests/planner-heading-fits.test.js` checks this.
+
 ### Readable text
 
 The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
