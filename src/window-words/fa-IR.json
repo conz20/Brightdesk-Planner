@@ -680,5 +680,8 @@
   "Mark as not started": "علامت‌گذاری به‌عنوان شروع‌نشده",
   "Mark as in progress": "علامت‌گذاری به‌عنوان در حال انجام",
   "Move to bucket…": "انتقال به سطل…",
-  "Delete task": "حذف کار"
+  "Delete task": "حذف کار",
+  "Rename bucket…": "تغییر نام سطل…",
+  "Bucket name": "نام سطل",
+  "Rename": "تغییر نام"
 }

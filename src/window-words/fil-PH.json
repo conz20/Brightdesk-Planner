@@ -680,5 +680,8 @@
   "Mark as not started": "Markahan bilang hindi pa nasisimulan",
   "Mark as in progress": "Markahan bilang isinasagawa",
   "Move to bucket…": "Ilipat sa bucket…",
-  "Delete task": "Burahin ang gawain"
+  "Delete task": "Burahin ang gawain",
+  "Rename bucket…": "Palitan ang pangalan ng bucket…",
+  "Bucket name": "Pangalan ng bucket",
+  "Rename": "Palitan ang pangalan"
 }

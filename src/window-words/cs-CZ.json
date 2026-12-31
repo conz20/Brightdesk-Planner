@@ -680,5 +680,8 @@
   "Mark as not started": "Označit jako nezahájené",
   "Mark as in progress": "Označit jako probíhající",
   "Move to bucket…": "Přesunout do kontejneru…",
-  "Delete task": "Odstranit úkol"
+  "Delete task": "Odstranit úkol",
+  "Rename bucket…": "Přejmenovat kontejner…",
+  "Bucket name": "Název kontejneru",
+  "Rename": "Přejmenovat"
 }

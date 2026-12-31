@@ -680,5 +680,8 @@
   "Mark as not started": "시작 안 함으로 표시",
   "Mark as in progress": "진행 중으로 표시",
   "Move to bucket…": "버킷으로 이동…",
-  "Delete task": "작업 삭제"
+  "Delete task": "작업 삭제",
+  "Rename bucket…": "버킷 이름 바꾸기…",
+  "Bucket name": "버킷 이름",
+  "Rename": "이름 바꾸기"
 }

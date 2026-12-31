@@ -680,5 +680,8 @@
   "Mark as not started": "Tandakan sebagai belum dimulakan",
   "Mark as in progress": "Tandakan sebagai sedang berjalan",
   "Move to bucket…": "Alih ke baldi…",
-  "Delete task": "Padam tugas"
+  "Delete task": "Padam tugas",
+  "Rename bucket…": "Namakan semula baldi…",
+  "Bucket name": "Nama baldi",
+  "Rename": "Namakan semula"
 }

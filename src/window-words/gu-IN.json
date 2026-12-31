@@ -680,5 +680,8 @@
   "Mark as not started": "શરૂ નથી થયું તરીકે ચિહ્નિત કરો",
   "Mark as in progress": "ચાલુ તરીકે ચિહ્નિત કરો",
   "Move to bucket…": "બકેટમાં ખસેડો…",
-  "Delete task": "કાર્ય કાઢી નાખો"
+  "Delete task": "કાર્ય કાઢી નાખો",
+  "Rename bucket…": "બકેટનું નામ બદલો…",
+  "Bucket name": "બકેટનું નામ",
+  "Rename": "નામ બદલો"
 }

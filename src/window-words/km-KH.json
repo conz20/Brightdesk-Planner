@@ -680,5 +680,8 @@
   "Mark as not started": "សម្គាល់ថាមិនទាន់ចាប់ផ្ដើម",
   "Mark as in progress": "សម្គាល់ថាកំពុងដំណើរការ",
   "Move to bucket…": "ផ្លាស់ទីទៅធុង…",
-  "Delete task": "លុបកិច្ចការ"
+  "Delete task": "លុបកិច្ចការ",
+  "Rename bucket…": "ប្ដូរឈ្មោះធុង…",
+  "Bucket name": "ឈ្មោះធុង",
+  "Rename": "ប្ដូរឈ្មោះ"
 }

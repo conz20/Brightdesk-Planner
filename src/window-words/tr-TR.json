@@ -680,5 +680,8 @@
   "Mark as not started": "Başlanmadı olarak işaretle",
   "Mark as in progress": "Devam ediyor olarak işaretle",
   "Move to bucket…": "Kovaya taşı…",
-  "Delete task": "Görevi sil"
+  "Delete task": "Görevi sil",
+  "Rename bucket…": "Kovayı yeniden adlandır…",
+  "Bucket name": "Kova adı",
+  "Rename": "Yeniden adlandır"
 }

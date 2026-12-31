@@ -680,5 +680,8 @@
   "Mark as not started": "Marcare ca neîncepută",
   "Mark as in progress": "Marcare ca în desfășurare",
   "Move to bucket…": "Mutare în grupă…",
-  "Delete task": "Ștergere activitate"
+  "Delete task": "Ștergere activitate",
+  "Rename bucket…": "Redenumire grupă…",
+  "Bucket name": "Numele grupei",
+  "Rename": "Redenumire"
 }

@@ -680,5 +680,8 @@
   "Mark as not started": "እንዳልተጀመረ ምልክት አድርግ",
   "Mark as in progress": "በሂደት ላይ እንዳለ ምልክት አድርግ",
   "Move to bucket…": "ወደ ባልዲ አንቀሳቅስ…",
-  "Delete task": "ተግባሩን ሰርዝ"
+  "Delete task": "ተግባሩን ሰርዝ",
+  "Rename bucket…": "ባልዲውን እንደገና ሰይም…",
+  "Bucket name": "የባልዲ ስም",
+  "Rename": "እንደገና ሰይም"
 }

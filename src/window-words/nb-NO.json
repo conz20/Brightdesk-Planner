@@ -680,5 +680,8 @@
   "Mark as not started": "Merk som ikke startet",
   "Mark as in progress": "Merk som pågår",
   "Move to bucket…": "Flytt til bøtte…",
-  "Delete task": "Slett oppgave"
+  "Delete task": "Slett oppgave",
+  "Rename bucket…": "Gi bøtten nytt navn…",
+  "Bucket name": "Navn på bøtte",
+  "Rename": "Gi nytt navn"
 }

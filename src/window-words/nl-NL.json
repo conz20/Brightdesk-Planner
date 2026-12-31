@@ -680,5 +680,8 @@
   "Mark as not started": "Markeren als niet gestart",
   "Mark as in progress": "Markeren als bezig",
   "Move to bucket…": "Naar bucket verplaatsen…",
-  "Delete task": "Taak verwijderen"
+  "Delete task": "Taak verwijderen",
+  "Rename bucket…": "Bucket een andere naam geven…",
+  "Bucket name": "Naam van bucket",
+  "Rename": "Naam wijzigen"
 }

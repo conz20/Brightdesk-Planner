@@ -108,6 +108,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 
 - Work in the Planner window: one command row, your plans at the side, a board with Add task in every bucket, a grid, and a side pane for all the details of a task. Drag tasks between buckets and tick them off.
 - **Right-click a task card** for quick changes: Open, Mark as completed (or Mark as not started), Mark as in progress, High, Normal or Low priority (the current one is marked), Move to bucket… and Delete task. Delete task asks first, and keeps a task's subtasks, as the board's own Delete does.
+- **Right-click a bucket heading** for Add task, Rename bucket… and Delete bucket. Deleting asks first and moves the bucket's tasks to another bucket; the last bucket of a plan cannot be deleted.
 - Every part of a task can now be changed after it is made, not only its title. Plans can be saved as a CSV file.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.

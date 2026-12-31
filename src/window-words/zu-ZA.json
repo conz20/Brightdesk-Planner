@@ -680,5 +680,8 @@
   "Mark as not started": "Maka njengokungaqalwanga",
   "Mark as in progress": "Maka njengokuqhubekayo",
   "Move to bucket…": "Hambisa ebhakedeni…",
-  "Delete task": "Susa umsebenzi"
+  "Delete task": "Susa umsebenzi",
+  "Rename bucket…": "Qamba kabusha ibhakede…",
+  "Bucket name": "Igama lebhakede",
+  "Rename": "Qamba kabusha"
 }

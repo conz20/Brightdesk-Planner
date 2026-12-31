@@ -680,5 +680,8 @@
   "Mark as not started": "Позначити як не розпочате",
   "Mark as in progress": "Позначити як у роботі",
   "Move to bucket…": "Перемістити в сегмент…",
-  "Delete task": "Видалити завдання"
+  "Delete task": "Видалити завдання",
+  "Rename bucket…": "Перейменувати сегмент…",
+  "Bucket name": "Назва сегмента",
+  "Rename": "Перейменувати"
 }

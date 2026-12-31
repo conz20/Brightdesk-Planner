@@ -680,5 +680,8 @@
   "Mark as not started": "Σήμανση ως μη ξεκινημένου",
   "Mark as in progress": "Σήμανση ως σε εξέλιξη",
   "Move to bucket…": "Μετακίνηση σε κάδο…",
-  "Delete task": "Διαγραφή εργασίας"
+  "Delete task": "Διαγραφή εργασίας",
+  "Rename bucket…": "Μετονομασία κάδου…",
+  "Bucket name": "Όνομα κάδου",
+  "Rename": "Μετονομασία"
 }

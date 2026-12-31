@@ -680,5 +680,8 @@
   "Mark as not started": "ಪ್ರಾರಂಭಿಸಿಲ್ಲ ಎಂದು ಗುರುತಿಸಿ",
   "Mark as in progress": "ಪ್ರಗತಿಯಲ್ಲಿದೆ ಎಂದು ಗುರುತಿಸಿ",
   "Move to bucket…": "ಬಕೆಟ್‌ಗೆ ಸರಿಸಿ…",
-  "Delete task": "ಕಾರ್ಯ ಅಳಿಸಿ"
+  "Delete task": "ಕಾರ್ಯ ಅಳಿಸಿ",
+  "Rename bucket…": "ಬಕೆಟ್ ಹೆಸರು ಬದಲಿಸಿ…",
+  "Bucket name": "ಬಕೆಟ್ ಹೆಸರು",
+  "Rename": "ಹೆಸರು ಬದಲಿಸಿ"
 }

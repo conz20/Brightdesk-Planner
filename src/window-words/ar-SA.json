@@ -680,5 +680,8 @@
   "Mark as not started": "وضع علامة كلم يبدأ",
   "Mark as in progress": "وضع علامة كقيد التقدم",
   "Move to bucket…": "نقل إلى مجموعة…",
-  "Delete task": "حذف المهمة"
+  "Delete task": "حذف المهمة",
+  "Rename bucket…": "إعادة تسمية المجموعة…",
+  "Bucket name": "اسم المجموعة",
+  "Rename": "إعادة تسمية"
 }

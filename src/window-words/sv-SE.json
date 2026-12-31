@@ -680,5 +680,8 @@
   "Mark as not started": "Markera som inte påbörjad",
   "Mark as in progress": "Markera som pågående",
   "Move to bucket…": "Flytta till bucket…",
-  "Delete task": "Ta bort uppgift"
+  "Delete task": "Ta bort uppgift",
+  "Rename bucket…": "Byt namn på bucket…",
+  "Bucket name": "Namn på bucket",
+  "Rename": "Byt namn"
 }

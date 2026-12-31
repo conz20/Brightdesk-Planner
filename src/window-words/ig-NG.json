@@ -680,5 +680,8 @@
   "Mark as not started": "Kaa dị ka amalitebeghị",
   "Mark as in progress": "Kaa dị ka ọ na-aga n'ihu",
   "Move to bucket…": "Bufee na bọket…",
-  "Delete task": "Hichapụ ọrụ"
+  "Delete task": "Hichapụ ọrụ",
+  "Rename bucket…": "Gụgharịa bọket aha…",
+  "Bucket name": "Aha bọket",
+  "Rename": "Gụgharịa aha"
 }

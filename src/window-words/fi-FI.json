@@ -680,5 +680,8 @@
   "Mark as not started": "Merkitse aloittamattomaksi",
   "Mark as in progress": "Merkitse käynnissä olevaksi",
   "Move to bucket…": "Siirrä säilöön…",
-  "Delete task": "Poista tehtävä"
+  "Delete task": "Poista tehtävä",
+  "Rename bucket…": "Nimeä säilö uudelleen…",
+  "Bucket name": "Säilön nimi",
+  "Rename": "Nimeä uudelleen"
 }

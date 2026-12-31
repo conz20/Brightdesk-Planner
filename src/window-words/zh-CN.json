@@ -680,5 +680,8 @@
   "Mark as not started": "标记为未开始",
   "Mark as in progress": "标记为进行中",
   "Move to bucket…": "移到存储桶…",
-  "Delete task": "删除任务"
+  "Delete task": "删除任务",
+  "Rename bucket…": "重命名存储桶…",
+  "Bucket name": "存储桶名称",
+  "Rename": "重命名"
 }

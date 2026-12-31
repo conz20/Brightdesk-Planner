@@ -680,5 +680,8 @@
   "Mark as not started": "شروع نہیں ہوا کے طور پر نشان لگائیں",
   "Mark as in progress": "جاری کے طور پر نشان لگائیں",
   "Move to bucket…": "بکٹ میں منتقل کریں…",
-  "Delete task": "کام حذف کریں"
+  "Delete task": "کام حذف کریں",
+  "Rename bucket…": "بکٹ کا نام بدلیں…",
+  "Bucket name": "بکٹ کا نام",
+  "Rename": "نام بدلیں"
 }

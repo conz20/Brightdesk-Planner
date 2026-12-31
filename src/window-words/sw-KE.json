@@ -680,5 +680,8 @@
   "Mark as not started": "Weka alama kuwa haijaanza",
   "Mark as in progress": "Weka alama kuwa inaendelea",
   "Move to bucket…": "Hamishia kwenye ndoo…",
-  "Delete task": "Futa kazi"
+  "Delete task": "Futa kazi",
+  "Rename bucket…": "Badilisha jina la ndoo…",
+  "Bucket name": "Jina la ndoo",
+  "Rename": "Badilisha jina"
 }
