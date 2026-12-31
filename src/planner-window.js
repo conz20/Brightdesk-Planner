@@ -89,6 +89,48 @@
     pane.show('task', task ? 'Task details' : 'New task');
   }
 
+  // The right-click menu of a task card, with the quick changes of its details.
+  function openCardMenu(event, task) {
+    event.preventDefault();
+    const plan = ui().current();
+    if (!plan) return null;
+    const point = { getBoundingClientRect: () => ({ left: event.clientX, bottom: event.clientY }) };
+    const set = patch => ui().updateTask(task.id, patch);
+    const done = task.progress === 'completed';
+    const priorities = [
+      ['high', 'High priority'],
+      ['normal', 'Normal priority'],
+      ['low', 'Low priority']
+    ];
+    const buckets = plan.buckets.filter(bucket => bucket.id !== task.bucketId);
+    return frame.menu(point, task.title, [
+      { caption: 'Open', pick: () => openTask(task) },
+      { caption: done ? 'Mark as not started' : 'Mark as completed', pick: () => set({ progress: done ? 'not-started' : 'completed' }) },
+      ...(task.progress === 'not-started' ? [{ caption: 'Mark as in progress', pick: () => set({ progress: 'in-progress' }) }] : []),
+      ...priorities.map(([priority, caption]) => ({ caption, current: task.priority === priority, pick: () => set({ priority }) })),
+      ...(buckets.length
+        ? [
+            {
+              caption: 'Move to bucket…',
+              pick: () =>
+                frame.menu(
+                  point,
+                  'Move to bucket…',
+                  buckets.map(bucket => ({ caption: bucket.name, own: true, pick: () => set({ bucketId: bucket.id }) }))
+                )
+            }
+          ]
+        : []),
+      {
+        caption: 'Delete task',
+        pick: () => {
+          if (!window.confirm(window.BrightdeskPlannerWork.isParent(plan, task.id) ? 'Delete this task? Its subtasks are kept.' : 'Delete this task?')) return;
+          ui().change((service, now) => service.deleteTask(now, task.id));
+        }
+      }
+    ], 'planner-card-menu');
+  }
+
   function arrangeCard(card, task) {
     const done = task.progress === 'completed';
     const check = make(
@@ -167,6 +209,7 @@
     card.addEventListener('keydown', event => {
       if (event.key === 'Enter' && event.target === card) openTask(task);
     });
+    card.addEventListener('contextmenu', event => openCardMenu(event, task));
   }
 
   function openGrid(plan) {
