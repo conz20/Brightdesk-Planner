@@ -684,5 +684,8 @@
   "Mark as not started": "Yi alama ba a fara ba",
   "Mark as in progress": "Yi alama ana kan aiki",
   "Move to bucket…": "Matsar zuwa rukuni…",
-  "Delete task": "Share aiki"
+  "Delete task": "Share aiki",
+  "Rename bucket…": "Sake suna rukuni…",
+  "Bucket name": "Sunan rukuni",
+  "Rename": "Sake suna"
 }

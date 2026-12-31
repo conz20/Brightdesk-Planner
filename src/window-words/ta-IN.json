@@ -684,5 +684,8 @@
   "Mark as not started": "தொடங்காததாகக் குறி",
   "Mark as in progress": "நடைபெறுவதாகக் குறி",
   "Move to bucket…": "பக்கெட்டுக்கு நகர்த்து…",
-  "Delete task": "பணியை நீக்கு"
+  "Delete task": "பணியை நீக்கு",
+  "Rename bucket…": "பக்கெட்டின் பெயரை மாற்று…",
+  "Bucket name": "பக்கெட் பெயர்",
+  "Rename": "பெயரை மாற்று"
 }

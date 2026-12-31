@@ -684,5 +684,8 @@
   "Mark as not started": "Tandai belum dimulai",
   "Mark as in progress": "Tandai sedang berlangsung",
   "Move to bucket…": "Pindahkan ke wadah…",
-  "Delete task": "Hapus tugas"
+  "Delete task": "Hapus tugas",
+  "Rename bucket…": "Ganti nama wadah…",
+  "Bucket name": "Nama wadah",
+  "Rename": "Ganti nama"
 }

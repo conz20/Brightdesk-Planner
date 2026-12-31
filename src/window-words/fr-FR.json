@@ -684,5 +684,8 @@
   "Mark as not started": "Marquer comme non commencée",
   "Mark as in progress": "Marquer comme en cours",
   "Move to bucket…": "Déplacer vers le compartiment…",
-  "Delete task": "Supprimer la tâche"
+  "Delete task": "Supprimer la tâche",
+  "Rename bucket…": "Renommer le compartiment…",
+  "Bucket name": "Nom du compartiment",
+  "Rename": "Renommer"
 }

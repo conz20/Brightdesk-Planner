@@ -684,5 +684,8 @@
   "Mark as not started": "Segna come non iniziata",
   "Mark as in progress": "Segna come in corso",
   "Move to bucket…": "Sposta nel bucket…",
-  "Delete task": "Elimina attività"
+  "Delete task": "Elimina attività",
+  "Rename bucket…": "Rinomina bucket…",
+  "Bucket name": "Nome del bucket",
+  "Rename": "Rinomina"
 }

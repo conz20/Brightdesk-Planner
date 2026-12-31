@@ -684,5 +684,8 @@
   "Mark as not started": "ทำเครื่องหมายว่ายังไม่เริ่ม",
   "Mark as in progress": "ทำเครื่องหมายว่ากำลังดำเนินการ",
   "Move to bucket…": "ย้ายไปยังบักเก็ต…",
-  "Delete task": "ลบงาน"
+  "Delete task": "ลบงาน",
+  "Rename bucket…": "เปลี่ยนชื่อบักเก็ต…",
+  "Bucket name": "ชื่อบักเก็ต",
+  "Rename": "เปลี่ยนชื่อ"
 }

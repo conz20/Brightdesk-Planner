@@ -684,5 +684,8 @@
   "Mark as not started": "শুরু হয়নি হিসেবে চিহ্নিত করুন",
   "Mark as in progress": "চলমান হিসেবে চিহ্নিত করুন",
   "Move to bucket…": "বাকেটে সরান…",
-  "Delete task": "কাজ মুছুন"
+  "Delete task": "কাজ মুছুন",
+  "Rename bucket…": "বাকেটের নাম বদলান…",
+  "Bucket name": "বাকেটের নাম",
+  "Rename": "নাম বদলান"
 }

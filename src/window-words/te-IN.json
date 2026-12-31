@@ -684,5 +684,8 @@
   "Mark as not started": "ప్రారంభించనిదిగా గుర్తించు",
   "Mark as in progress": "పురోగతిలో ఉన్నట్లు గుర్తించు",
   "Move to bucket…": "బకెట్‌కు తరలించు…",
-  "Delete task": "పనిని తొలగించు"
+  "Delete task": "పనిని తొలగించు",
+  "Rename bucket…": "బకెట్ పేరు మార్చు…",
+  "Bucket name": "బకెట్ పేరు",
+  "Rename": "పేరు మార్చు"
 }

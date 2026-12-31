@@ -684,5 +684,8 @@
   "Mark as not started": "Mark as not started",
   "Mark as in progress": "Mark as in progress",
   "Move to bucket…": "Move to bucket…",
-  "Delete task": "Delete task"
+  "Delete task": "Delete task",
+  "Rename bucket…": "Rename bucket…",
+  "Bucket name": "Bucket name",
+  "Rename": "Rename"
 }

@@ -684,5 +684,8 @@
   "Mark as not started": "סימון כלא התחיל",
   "Mark as in progress": "סימון כבתהליך",
   "Move to bucket…": "העברה לדלי…",
-  "Delete task": "מחיקת משימה"
+  "Delete task": "מחיקת משימה",
+  "Rename bucket…": "שינוי שם הדלי…",
+  "Bucket name": "שם הדלי",
+  "Rename": "שינוי שם"
 }

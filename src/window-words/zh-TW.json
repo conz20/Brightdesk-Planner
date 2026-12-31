@@ -684,5 +684,8 @@
   "Mark as not started": "標示為未開始",
   "Mark as in progress": "標示為進行中",
   "Move to bucket…": "移至貯體…",
-  "Delete task": "刪除工作"
+  "Delete task": "刪除工作",
+  "Rename bucket…": "重新命名貯體…",
+  "Bucket name": "貯體名稱",
+  "Rename": "重新命名"
 }

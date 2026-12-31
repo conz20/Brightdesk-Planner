@@ -684,5 +684,8 @@
   "Mark as not started": "Megjelölés el nem kezdettként",
   "Mark as in progress": "Megjelölés folyamatban lévőként",
   "Move to bucket…": "Áthelyezés gyűjtőbe…",
-  "Delete task": "Feladat törlése"
+  "Delete task": "Feladat törlése",
+  "Rename bucket…": "Gyűjtő átnevezése…",
+  "Bucket name": "Gyűjtő neve",
+  "Rename": "Átnevezés"
 }

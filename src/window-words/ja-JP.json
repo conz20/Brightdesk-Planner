@@ -684,5 +684,8 @@
   "Mark as not started": "未開始にする",
   "Mark as in progress": "進行中にする",
   "Move to bucket…": "バケットに移動…",
-  "Delete task": "タスクの削除"
+  "Delete task": "タスクの削除",
+  "Rename bucket…": "バケット名の変更…",
+  "Bucket name": "バケット名",
+  "Rename": "名前の変更"
 }

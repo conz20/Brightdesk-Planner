@@ -684,5 +684,8 @@
   "Mark as not started": "Đánh dấu là chưa bắt đầu",
   "Mark as in progress": "Đánh dấu là đang thực hiện",
   "Move to bucket…": "Chuyển vào nhóm…",
-  "Delete task": "Xóa tác vụ"
+  "Delete task": "Xóa tác vụ",
+  "Rename bucket…": "Đổi tên nhóm…",
+  "Bucket name": "Tên nhóm",
+  "Rename": "Đổi tên"
 }

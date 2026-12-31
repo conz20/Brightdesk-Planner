@@ -684,5 +684,8 @@
   "Mark as not started": "Marcar como no iniciada",
   "Mark as in progress": "Marcar como en curso",
   "Move to bucket…": "Mover al depósito…",
-  "Delete task": "Eliminar tarea"
+  "Delete task": "Eliminar tarea",
+  "Rename bucket…": "Cambiar nombre del depósito…",
+  "Bucket name": "Nombre del depósito",
+  "Rename": "Cambiar nombre"
 }
