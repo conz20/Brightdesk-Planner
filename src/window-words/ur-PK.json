@@ -321,6 +321,14 @@
   "Fit width": "چوڑائی کے مطابق",
   "Show the whole width": "پوری چوڑائی دکھائیں",
   "Not taking jobs": "کام قبول نہیں کر رہا",
+  "Help with printing": "پرنٹ کرنے میں مدد",
+  "This is how the paper will look. It changes as you choose.": "کاغذ ایسا نظر آئے گا۔ آپ کے انتخاب کے ساتھ یہ بدلتا ہے۔",
+  "Type the numbers you want, such as 1, 3-5. Leave it empty to print everything.": "جو نمبر چاہییں وہ لکھیں، جیسے ⁦1, 3-5⁩۔ سب کچھ پرنٹ کرنے کے لیے خالی چھوڑ دیں۔",
+  "No printer? This makes a file you can keep, send or take to a print shop.": "پرنٹر نہیں ہے؟ اس سے ایک فائل بنتی ہے جسے آپ رکھ سکتے، بھیج سکتے یا پرنٹ کی دکان پر لے جا سکتے ہیں۔",
+  "Start the printer again in the printer settings of this computer. Your job waits.": "اس کمپیوٹر کی پرنٹر ترتیبات میں پرنٹر دوبارہ شروع کریں۔ آپ کا کام انتظار میں ہے۔",
+  "Check that the printer is switched on and connected. Your job waits.": "دیکھیں کہ پرنٹر آن اور جڑا ہوا ہے۔ آپ کا کام انتظار میں ہے۔",
+  "Check the printer for paper, ink or an error light, or choose another printer.": "پرنٹر میں کاغذ، سیاہی یا خرابی کی بتی دیکھیں، یا دوسرا پرنٹر منتخب کریں۔",
+  "Use this when your printer is not in the list.": "جب آپ کا پرنٹر فہرست میں نہ ہو تو یہ استعمال کریں۔",
   "Sent, but the printer is paused. It prints when the printer starts again.": "بھیج دیا گیا، لیکن پرنٹر موقوف ہے۔ پرنٹر دوبارہ شروع ہونے پر یہ پرنٹ ہوگا۔",
   "Sent, but the printer is offline. It prints when the printer is back.": "بھیج دیا گیا، لیکن پرنٹر آف لائن ہے۔ پرنٹر واپس آنے پر یہ پرنٹ ہوگا۔",
   "PDF saved": "PDF محفوظ ہو گئی",
@@ -668,5 +676,9 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "مینو، ہجے، املا اور ٹائپنگ فونٹ اس کمپیوٹر کی زبان اور علاقے کے مطابق طے ہوتے ہیں۔ اگر آپ ان میں سے کوئی بدلیں تو آپ کا انتخاب برقرار رہتا ہے۔",
   "Menus are shown in English because there is no translation for {name} yet.": "مینو انگریزی میں دکھائے جا رہے ہیں کیونکہ {name} کا ترجمہ ابھی موجود نہیں ہے۔",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "{name} میں املا ابھی آف لائن دستیاب نہیں ہے۔ املا اب بھی انگریزی لکھتا ہے۔",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔",
+  "Mark as not started": "شروع نہیں ہوا کے طور پر نشان لگائیں",
+  "Mark as in progress": "جاری کے طور پر نشان لگائیں",
+  "Move to bucket…": "بکٹ میں منتقل کریں…",
+  "Delete task": "کام حذف کریں"
 }
