@@ -103,3 +103,11 @@ Branch `feat/computer-language-2026-12-27`, made from main at `08e1c34b2ef4b4eb1
 - **Windows and macOS:** outstanding until the Offline acceptance workflow on this pull request has run there. A test on Linux is not evidence for them.
 - **Not yet done:** menus for the 59 catalogue languages that have no translation yet (marked "none yet" in the catalogue); the 33 translated menu packs are machine-made and marked as not yet checked by a native speaker; spelling for a language without a Brightdesk dictionary on Windows and Linux; dictation in languages without an offline speech model.
 
+## Typing before the fonts are listed, 1 January 2027
+
+Branch `fix/typing-before-fonts-2027-01-01`.
+
+- **What went wrong:** the start-up waited for the list of fonts before it drew the work, so on a computer that is slow to list them there was nothing to type in.
+- **What changed:** the language is set first, then the work is drawn, then the fonts are read. The work is not drawn again when they arrive, so typing is not interrupted.
+- **Test:** `tests/slow-start.e2e.test.js` holds the list of fonts back and types meanwhile. It fails without the change and passes with it (Linux x86_64 container, Node.js 26.15.1).
+- **Windows and macOS:** outstanding until the offline checks have run there with this change.
