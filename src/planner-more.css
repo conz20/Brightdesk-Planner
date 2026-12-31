@@ -58,10 +58,22 @@ html.bd-planner .planner-line > .is-end { right: -1px; }
 html.bd-planner .planner-line-rest { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; }
 html.bd-planner .planner-line-rest .planner-chip { width: auto; max-width: 220px; margin: 0; }
 
-/* The views and the font boxes do not fit on one line in a narrow window. */
-@media (max-width: 1180px) {
-  html.bd-planner .planner-heading { flex-wrap: wrap; row-gap: 8px; }
+/* The views and the font boxes go onto more lines whenever they do not fit on one. */
+html.bd-planner .planner-heading { flex-wrap: wrap; row-gap: 8px; }
+html.bd-planner .planner-fonts { display: flex; align-items: center; gap: 18px; }
+/* In a narrow window the font boxes have their own line. A little wider, their labels go on top so they stay up. */
+@media (max-width: 1373px) {
   html.bd-planner .planner-font-setting { flex-wrap: nowrap; width: auto; }
+}
+@media (min-width: 1374px) and (max-width: 1510px) {
+  html.bd-planner .planner-font-setting { width: min-content; }
+}
+/* An open task pane takes 290 pixels, so beside it the same happens 290 pixels sooner. */
+@media (max-width: 1663px) {
+  html.bd-planner .has-pane .planner-font-setting { flex-wrap: nowrap; width: auto; }
+}
+@media (min-width: 1664px) and (max-width: 1800px) {
+  html.bd-planner .has-pane .planner-font-setting { width: min-content; }
 }
 
 /* Labels, waiting, milestones, the critical path, sprints, fields and templates */
