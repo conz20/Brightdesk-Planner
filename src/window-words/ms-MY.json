@@ -668,5 +668,9 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu, ejaan, imlak dan fon taipan ditetapkan mengikut bahasa dan rantau komputer ini. Jika anda menukar mana-mana satu, pilihan anda dikekalkan.",
   "Menus are shown in English because there is no translation for {name} yet.": "Menu dipaparkan dalam bahasa Inggeris kerana belum ada terjemahan untuk {name}.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Imlak dalam {name} belum tersedia di luar talian. Imlak masih menaip bahasa Inggeris.",
+  "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.": "Jenis fail ini tidak dapat dibuka. Pilih fail DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML atau BDESK.",
+  "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Ini akan menghasilkan lebih daripada 250,000 sel.",
+  "This file has more than 256 sheets.": "Fail ini mempunyai lebih daripada 256 helaian.",
+  "This file could not be imported.": "Fail ini tidak dapat diimport.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fon percuma untuk {name} ada dalam senarai fon, contohnya {name2}. Fon hanya dimuat turun apabila anda memilihnya."
 }
