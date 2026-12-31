@@ -98,3 +98,99 @@ test('the made-up Microsoft Project file opens as a plan with its tasks, priorit
   assert.deepEqual(plan.tasks[1].waits, [plan.tasks[0].id]);
   assert.equal(dayAfter('2027-12-31', 1), '2028-01-01');
 });
+// The check sends these helpers to the program's main process as text, so they must work on their own there.
+// What they make belongs to that other context, so it is compared as plain values.
+const vm = require("node:vm");
+const { EventEmitter } = require("node:events");
+const {
+  answerSaveWindows,
+  restoreSaveWindows,
+} = require("../scripts/verify-installed-acceptance.js");
+
+const plain = (value) => JSON.parse(JSON.stringify(value));
+function inFreshMainProcess() {
+  const defaultSession = new EventEmitter();
+  const electron = { session: { defaultSession } };
+  const context = vm.createContext({});
+  const run = (helper, value) =>
+    vm.runInContext(`(${helper})`, context)(electron, value);
+  return {
+    defaultSession,
+    run,
+    asked: () =>
+      plain(
+        vm.runInContext("globalThis.brightdeskTestDownloads.asked", context),
+      ),
+  };
+}
+// A download as Electron gives it to 'will-download': it asks for the Save window unless its place is set first.
+function download(name, type = "text/csv") {
+  const item = new EventEmitter();
+  item.getFilename = () => name;
+  item.getMimeType = () => type;
+  item.setSavePath = (file) => {
+    item.savePath = file;
+  };
+  item.cancel = () => {
+    item.cancelled = true;
+    item.emit("done", {}, "cancelled");
+  };
+  return item;
+}
+
+test("a download is given the chosen file instead of the Save window, and how it ended is noted", () => {
+  const main = inFreshMainProcess();
+  assert.equal(main.run(answerSaveWindows, { save: ["/work/Plan.csv"] }), true);
+  const item = download("Plan BDP1.csv");
+  main.defaultSession.emit("will-download", {}, item);
+  assert.equal(item.savePath, "/work/Plan.csv");
+  assert.deepEqual(main.asked(), [
+    {
+      suggested: "Plan BDP1.csv",
+      type: "text/csv",
+      answered: "/work/Plan.csv",
+      state: "progressing",
+    },
+  ]);
+  item.emit("done", {}, "completed");
+  assert.equal(main.asked()[0].state, "completed");
+});
+
+test("a download nobody expected is cancelled, and a failed one is noted as failed", () => {
+  const main = inFreshMainProcess();
+  main.run(answerSaveWindows, { save: ["/work/first.csv"] });
+  const first = download("first.csv");
+  const unexpected = download("picture.png", "image/png");
+  main.defaultSession.emit("will-download", {}, first);
+  main.defaultSession.emit("will-download", {}, unexpected);
+  first.emit("done", {}, "interrupted");
+  assert.equal(unexpected.cancelled, true);
+  assert.equal(unexpected.savePath, undefined);
+  assert.deepEqual(
+    main.asked().map((item) => [item.suggested, item.answered, item.state]),
+    [
+      ["first.csv", "/work/first.csv", "interrupted"],
+      ["picture.png", null, "cancelled"],
+    ],
+  );
+});
+
+test("answering again starts a new list with one listener, and downloads get their own Save window back afterwards", () => {
+  const main = inFreshMainProcess();
+  main.run(answerSaveWindows, { save: ["/work/one.csv"] });
+  main.run(answerSaveWindows, { save: ["/work/two.csv"] });
+  assert.equal(main.defaultSession.listenerCount("will-download"), 1);
+  assert.deepEqual(main.asked(), []);
+  const item = download("Plan.csv");
+  main.defaultSession.emit("will-download", {}, item);
+  assert.equal(item.savePath, "/work/two.csv");
+  assert.equal(main.run(restoreSaveWindows), true);
+  assert.equal(main.defaultSession.listenerCount("will-download"), 0);
+  assert.equal(main.run(restoreSaveWindows), false);
+});
+
+test("putting the Save window back without having answered it changes nothing", () => {
+  const main = inFreshMainProcess();
+  assert.equal(main.run(restoreSaveWindows), false);
+  assert.equal(main.defaultSession.listenerCount("will-download"), 0);
+});
