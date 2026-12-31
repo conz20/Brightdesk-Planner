@@ -10,7 +10,9 @@ const CAPABILITIES = Object.freeze([
   'embedding-normalization',
   'cosine-similarity',
   'vector-ranking',
-  'provider-neutral'
+  'provider-neutral',
+  'local-task-search',
+  'local-task-search-packed'
 ]);
 
 function assertSource(source) {
@@ -91,6 +93,48 @@ function rankEmbeddings(query, candidates, limit) {
   return ranked.slice(0, limit === undefined || limit === null ? ranked.length : limit);
 }
 
+function searchTextMatches(query, candidates) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (!Array.isArray(candidates) || candidates.length > 10_000) {
+    throw new TypeError('The local task-search request contains too many fields.');
+  }
+  let totalBytes = 0;
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.codePointAt(0) > 127)) {
+      throw new TypeError('The local task-search fields must contain ASCII text.');
+    }
+    totalBytes += Buffer.byteLength(candidate, 'utf8');
+    if (totalBytes > MAX_SOURCE_BYTES) throw new RangeError('The local task-search request exceeds 8 MiB.');
+  }
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  const matches = [];
+  candidates.forEach((candidate, index) => {
+    if (candidate.toLowerCase().includes(needle)) matches.push(index);
+  });
+  return matches;
+}
+
+function searchTextMatchesPacked(query, candidates) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > MAX_SOURCE_BYTES || Array.from(candidates).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The packed local task-search text must be ASCII and no larger than 8 MiB.');
+  }
+  const fields = candidates.split('\0');
+  if (fields.length > MAX_CANDIDATES) throw new RangeError('The packed local task-search request contains too many fields.');
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  const matches = [];
+  fields.forEach((candidate, index) => {
+    if (candidate.toLowerCase().includes(needle)) matches.push(index);
+  });
+  return matches;
+}
+
 function chunkSource(source, maxBytes = 2400) {
   assertSource(source);
   if (!Number.isInteger(maxBytes) || maxBytes < 128 || maxBytes > 16_000) {
@@ -151,7 +195,9 @@ function createJavaScriptFallback() {
     cosineSimilarity,
     rankEmbeddings,
     chunkSource,
-    analyzeSource
+    analyzeSource,
+    searchTextMatches,
+    searchTextMatchesPacked
   });
 }
 

@@ -4,7 +4,73 @@ const BUILTIN_LANGUAGES = [
   { code: 'en-AU', name: 'English (Australia)', nativeName: 'English (Australia)', file: 'en-AU.json', proofingCode: 'en-AU', isDefault: true },
   { code: 'fr-FR', name: 'French (France)', nativeName: 'Français (France)', file: 'fr-FR.json', proofingCode: 'fr', isDefault: false },
   { code: 'de-DE', name: 'German (Germany)', nativeName: 'Deutsch (Deutschland)', file: 'de-DE.json', proofingCode: 'de', isDefault: false },
-  { code: 'es-ES', name: 'Spanish (Spain)', nativeName: 'Español (España)', file: 'es-ES.json', proofingCode: 'es', isDefault: false }
+  { code: 'es-ES', name: 'Spanish (Spain)', nativeName: 'Español (España)', file: 'es-ES.json', proofingCode: 'es', isDefault: false },
+  { code: 'ar-SA', name: 'Arabic', nativeName: 'العربية', file: 'ar-SA.json', proofingCode: 'ar', isDefault: false },
+  { code: 'zh-CN', name: 'Chinese (Simplified)', nativeName: '简体中文', file: 'zh-CN.json', proofingCode: 'zh-CN', isDefault: false },
+  { code: 'zh-TW', name: 'Chinese (Traditional)', nativeName: '繁體中文', file: 'zh-TW.json', proofingCode: 'zh-TW', isDefault: false },
+  { code: 'hi-IN', name: 'Hindi', nativeName: 'हिन्दी', file: 'hi-IN.json', proofingCode: 'hi', isDefault: false },
+  { code: 'id-ID', name: 'Indonesian', nativeName: 'Bahasa Indonesia', file: 'id-ID.json', proofingCode: 'id', isDefault: false },
+  { code: 'it-IT', name: 'Italian', nativeName: 'Italiano', file: 'it-IT.json', proofingCode: 'it', isDefault: false },
+  { code: 'ja-JP', name: 'Japanese', nativeName: '日本語', file: 'ja-JP.json', proofingCode: 'ja', isDefault: false },
+  { code: 'ko-KR', name: 'Korean', nativeName: '한국어', file: 'ko-KR.json', proofingCode: 'ko', isDefault: false },
+  { code: 'pt-BR', name: 'Portuguese (Brazil)', nativeName: 'Português (Brasil)', file: 'pt-BR.json', proofingCode: 'pt-BR', isDefault: false },
+  { code: 'ru-RU', name: 'Russian', nativeName: 'Русский', file: 'ru-RU.json', proofingCode: 'ru', isDefault: false },
+  { code: 'tr-TR', name: 'Turkish', nativeName: 'Türkçe', file: 'tr-TR.json', proofingCode: 'tr', isDefault: false },
+  { code: 'vi-VN', name: 'Vietnamese', nativeName: 'Tiếng Việt', file: 'vi-VN.json', proofingCode: 'vi', isDefault: false },
+  { code: 'nl-NL', name: 'Dutch', nativeName: 'Nederlands', file: 'nl-NL.json', proofingCode: 'nl', isDefault: false },
+  { code: 'pl-PL', name: 'Polish', nativeName: 'Polski', file: 'pl-PL.json', proofingCode: 'pl', isDefault: false },
+  { code: 'uk-UA', name: 'Ukrainian', nativeName: 'Українська', file: 'uk-UA.json', proofingCode: 'uk', isDefault: false },
+  { code: 'sv-SE', name: 'Swedish', nativeName: 'Svenska', file: 'sv-SE.json', proofingCode: 'sv', isDefault: false },
+  { code: 'el-GR', name: 'Greek', nativeName: 'Ελληνικά', file: 'el-GR.json', proofingCode: 'el', isDefault: false },
+  { code: 'cs-CZ', name: 'Czech', nativeName: 'Čeština', file: 'cs-CZ.json', proofingCode: 'cs', isDefault: false },
+  { code: 'th-TH', name: 'Thai', nativeName: 'ไทย', file: 'th-TH.json', proofingCode: 'th', isDefault: false },
+  { code: 'bn-BD', name: 'Bengali', nativeName: 'বাংলা', file: 'bn-BD.json', proofingCode: 'bn', isDefault: false },
+  { code: 'ms-MY', name: 'Malay', nativeName: 'Bahasa Melayu', file: 'ms-MY.json', proofingCode: 'ms', isDefault: false },
+  { code: 'fil-PH', name: 'Filipino', nativeName: 'Filipino', file: 'fil-PH.json', proofingCode: 'fil', isDefault: false },
+  { code: 'ur-PK', name: 'Urdu', nativeName: 'اردو', file: 'ur-PK.json', proofingCode: 'ur', isDefault: false },
+  { code: 'ta-IN', name: 'Tamil', nativeName: 'தமிழ்', file: 'ta-IN.json', proofingCode: 'ta', isDefault: false },
+  { code: 'fa-IR', name: 'Persian', nativeName: 'فارسی', file: 'fa-IR.json', proofingCode: 'fa', isDefault: false },
+  { code: 'he-IL', name: 'Hebrew', nativeName: 'עברית', file: 'he-IL.json', proofingCode: 'he', isDefault: false },
+  { code: 'sw-KE', name: 'Swahili', nativeName: 'Kiswahili', file: 'sw-KE.json', proofingCode: 'sw', isDefault: false },
+  { code: 'am-ET', name: 'Amharic', nativeName: 'አማርኛ', file: 'am-ET.json', proofingCode: 'am', isDefault: false },
+  { code: 'ha-NG', name: 'Hausa', nativeName: 'Hausa', file: 'ha-NG.json', proofingCode: 'ha', isDefault: false },
+  { code: 'yo-NG', name: 'Yoruba', nativeName: 'Yorùbá', file: 'yo-NG.json', proofingCode: 'yo', isDefault: false },
+  { code: 'pa-IN', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ', file: 'pa-IN.json', proofingCode: 'pa', isDefault: false },
+  { code: 'mr-IN', name: 'Marathi', nativeName: 'मराठी', file: 'mr-IN.json', proofingCode: 'mr', isDefault: false },
+  { code: 'te-IN', name: 'Telugu', nativeName: 'తెలుగు', file: 'te-IN.json', proofingCode: 'te', isDefault: false },
+  { code: 'gu-IN', name: 'Gujarati', nativeName: 'ગુજરાતી', file: 'gu-IN.json', proofingCode: 'gu', isDefault: false },
+  { code: 'kn-IN', name: 'Kannada', nativeName: 'ಕನ್ನಡ', file: 'kn-IN.json', proofingCode: 'kn', isDefault: false },
+  { code: 'ml-IN', name: 'Malayalam', nativeName: 'മലയാളം', file: 'ml-IN.json', proofingCode: 'ml', isDefault: false },
+  { code: 'ro-RO', name: 'Romanian', nativeName: 'Română', file: 'ro-RO.json', proofingCode: 'ro', isDefault: false },
+  { code: 'hu-HU', name: 'Hungarian', nativeName: 'Magyar', file: 'hu-HU.json', proofingCode: 'hu', isDefault: false },
+  { code: 'da-DK', name: 'Danish', nativeName: 'Dansk', file: 'da-DK.json', proofingCode: 'da', isDefault: false },
+  { code: 'fi-FI', name: 'Finnish', nativeName: 'Suomi', file: 'fi-FI.json', proofingCode: 'fi', isDefault: false },
+  { code: 'nb-NO', name: 'Norwegian', nativeName: 'Norsk bokmål', file: 'nb-NO.json', proofingCode: 'nb', isDefault: false },
+  { code: 'sk-SK', name: 'Slovak', nativeName: 'Slovenčina', file: 'sk-SK.json', proofingCode: 'sk', isDefault: false },
+  { code: 'my-MM', name: 'Burmese', nativeName: 'မြန်မာ', file: 'my-MM.json', proofingCode: 'my', isDefault: false },
+  { code: 'km-KH', name: 'Khmer', nativeName: 'ខ្មែរ', file: 'km-KH.json', proofingCode: 'km', isDefault: false },
+  { code: 'ne-NP', name: 'Nepali', nativeName: 'नेपाली', file: 'ne-NP.json', proofingCode: 'ne', isDefault: false },
+  { code: 'si-LK', name: 'Sinhala', nativeName: 'සිංහල', file: 'si-LK.json', proofingCode: 'si', isDefault: false },
+  { code: 'zu-ZA', name: 'Zulu', nativeName: 'isiZulu', file: 'zu-ZA.json', proofingCode: 'zu', isDefault: false },
+  { code: 'ig-NG', name: 'Igbo', nativeName: 'Asụsụ Igbo', file: 'ig-NG.json', proofingCode: 'ig', isDefault: false }
+];
+
+// Every word on the language page of Planner. The twelve newer languages have these;
+// the longer list below also has the words of screens that Planner never shows.
+const PLANNER_TRANSLATION_KEYS = [
+  'sidebar.languages', 'sidebar.checkUpdates', 'top.savedOnDevice', 'apps.pages', 'apps.notes', 'ribbon.home',
+  'ribbon.insert', 'ribbon.layout', 'ribbon.review', 'ribbon.view', 'ribbon.mailings', 'ribbon.help',
+  'ribbon.design', 'language.title', 'language.description', 'language.displayTitle', 'language.displayDescription', 'language.proofingTitle',
+  'language.proofingDescription', 'language.installedTitle', 'language.availableTitle', 'language.installed', 'language.install', 'language.restartNotNeeded',
+  'language.proofingNative', 'language.proofingSupported', 'language.proofingUnavailable', 'language.selectDisplay', 'language.selectProofing', 'language.backToApps',
+  'language.packInstalled', 'common.text', 'common.paragraph', 'common.editing', 'common.proofing', 'common.zoom',
+  'common.delete', 'common.wordCount', 'common.spellCheck', 'common.focusMode', 'common.bold', 'common.italic',
+  'common.underline', 'common.heading1', 'common.heading2', 'common.bullets', 'common.numbering', 'common.quote',
+  'common.undo', 'common.redo', 'common.horizontalLine', 'common.date', 'common.alignLeft', 'common.centre',
+  'common.alignRight', 'common.justify', 'common.saved', 'common.saveFailed', 'apps.pagesSubtitle',
+  'apps.pagesDescription', 'apps.sheetsSubtitle', 'apps.sheetsDescription', 'apps.slidesSubtitle', 'apps.slidesDescription', 'apps.notesSubtitle',
+  'apps.notesDescription', 'language.allInstalled', 'common.zoomIn', 'common.zoomOut',
+  'language.typingFontTitle', 'language.typingFontDescription', 'language.typingFontUsual', 'language.followComputer', 'language.followComputerHelp', 'language.menuFallback', 'language.dictationUnavailable', 'language.fontSuggestion'
 ];
 
 const BASE_TRANSLATION_KEYS = [
@@ -39,8 +105,18 @@ function validateLanguagePack(pack) {
   return pack;
 }
 
+function validateWindowWords(words) {
+  if (!words || typeof words !== 'object' || Array.isArray(words)) throw new Error('The window words must be a JSON object.');
+  const entries = Object.entries(words);
+  if (!entries.length || entries.length > 5000) throw new Error('The window words are missing or too many.');
+  for (const [english, shown] of entries) {
+    if (!english || typeof shown !== 'string' || !shown.trim() || shown.length > 1000) throw new Error('The window words contain an invalid entry.');
+  }
+  return words;
+}
+
 function getBuiltinLanguage(code) {
   return BUILTIN_LANGUAGES.find(language => language.code === code) || null;
 }
 
-module.exports = { BUILTIN_LANGUAGES, BASE_TRANSLATION_KEYS, validateLanguagePack, getBuiltinLanguage };
+module.exports = { BUILTIN_LANGUAGES, BASE_TRANSLATION_KEYS, PLANNER_TRANSLATION_KEYS, validateLanguagePack, validateWindowWords, getBuiltinLanguage };

@@ -9,13 +9,59 @@ contextBridge.exposeInMainWorld('brightdesk', {
   platform: process.platform,
   version: process.env.npm_package_version || '0.1.0',
   getVersion: () => ipcRenderer.invoke('app:version'),
+  openVoiceConversion: () => ipcRenderer.invoke('brightdesk:voice-conversion:open-manager'),
   getNativeEngineInfo: () => ipcRenderer.invoke('native:engine-info'),
   chunkSource: (source, maxBytes) => ipcRenderer.invoke('native:chunk-source', source, maxBytes),
   analyzeSource: (source) => ipcRenderer.invoke('native:analyze-source', source),
   normalizeEmbedding: (values) => ipcRenderer.invoke('native:normalize-embedding', values),
   cosineSimilarity: (left, right) => ipcRenderer.invoke('native:cosine-similarity', left, right),
   rankEmbeddings: (query, candidates, limit) => ipcRenderer.invoke('native:rank-embeddings', query, candidates, limit),
+  searchTextMatches: (query, candidates) => ipcRenderer.invoke('native:search-text-matches', query, candidates),
+  searchTextMatchesPacked: (query, candidates) => ipcRenderer.invoke('native:search-text-matches-packed', query, candidates),
+  setUnsavedChanges: unsaved => ipcRenderer.invoke('window:unsaved', unsaved === true),
+  setTitleBarDark: dark => ipcRenderer.invoke('window:title-bar-dark', dark === true),
+  onFinishClose: finish => ipcRenderer.on('window:finish-close', async (_event, choice) => {
+    let ready = false;
+    try { ready = await finish(choice) === true; } catch (error) { console.error('The file could not be saved before closing.', error); }
+    await ipcRenderer.invoke('window:close-ready', ready);
+  }),
+  useClipboard: command => ipcRenderer.invoke('window:clipboard', command),
+  listPrinters: () => ipcRenderer.invoke('print:printers'),
+  printerAbilities: name => ipcRenderer.invoke('print:abilities', name),
+  addPrinter: () => ipcRenderer.invoke('print:add-printer'),
+  printPreview: choices => ipcRenderer.invoke('print:preview', choices),
+  printDocument: (choices, pages, count) => ipcRenderer.invoke('print:send', choices, pages, count),
+  printWithSystem: (choices, pages, count) => ipcRenderer.invoke('print:system', choices, pages, count),
+  savePrintedPdf: (choices, pages, count, title) => ipcRenderer.invoke('print:save-pdf', choices, pages, count, title),
+  composeEmail: message => ipcRenderer.invoke('email:compose', message),
+  armSpeechMicrophone: () => window.navigator?.userActivation?.isActive === true
+    ? ipcRenderer.invoke('speech:arm-microphone')
+    : Promise.reject(new Error('Start dictation from a direct user action.')),
+  disarmSpeechMicrophone: () => ipcRenderer.invoke('speech:disarm-microphone'),
+  startSpeech: language => ipcRenderer.invoke('speech:start', language),
+  recogniseSpeech: samples => ipcRenderer.invoke('speech:recognise', samples),
+  stopSpeech: () => ipcRenderer.invoke('speech:stop'),
+  speechBackup: {
+    available: () => ipcRenderer.invoke('speech:backup-available'),
+    start: () => ipcRenderer.invoke('brightdesk:dictation:v1:start', { languageTag: 'en', device: { kind: 'system-default' } }),
+    stop: sessionId => ipcRenderer.invoke('brightdesk:dictation:v1:stop', { sessionId }),
+    onEvent: listener => {
+      const forward = (_event, value) => listener(value);
+      ipcRenderer.on('brightdesk:dictation:v1:event', forward);
+      return () => ipcRenderer.removeListener('brightdesk:dictation:v1:event', forward);
+    }
+  },
   openFile: () => ipcRenderer.invoke('file:open'),
+  // Imported templates. The window refers to them only by id; it never sees where they are kept.
+  templates: Object.freeze({
+    list: () => ipcRenderer.invoke('templates:list'),
+    import: () => ipcRenderer.invoke('templates:import'),
+    open: id => ipcRenderer.invoke('templates:open', String(id)),
+    preview: id => ipcRenderer.invoke('templates:preview', String(id)),
+    rename: (id, name) => ipcRenderer.invoke('templates:rename', String(id), String(name)),
+    remove: id => ipcRenderer.invoke('templates:remove', String(id)),
+    findOnline: () => ipcRenderer.invoke('templates:find-online')
+  }),
   exportFile: (payload) => ipcRenderer.invoke('file:export', payload),
   saveProject: (project) => ipcRenderer.invoke('project:save', project),
   loadProject: () => ipcRenderer.invoke('project:open'),
@@ -27,6 +73,8 @@ contextBridge.exposeInMainWorld('brightdesk', {
   listLanguagePacks: () => ipcRenderer.invoke('languages:list'),
   installLanguagePack: (code) => ipcRenderer.invoke('languages:install', code),
   setProofingLanguage: (code) => ipcRenderer.invoke('languages:set-proofing', code),
+  onSpellingMenu: callback => ipcRenderer.on('spelling:menu', (_event, place) => callback(place)),
+  useSpellingMenu: choice => ipcRenderer.invoke('spelling:use', choice),
   listDictionaries: () => ipcRenderer.invoke('dictionaries:list'),
   listDictionaryCatalogue: () => ipcRenderer.invoke('dictionaries:catalog'),
   checkSpelling: (payload) => ipcRenderer.invoke('dictionaries:check', payload)

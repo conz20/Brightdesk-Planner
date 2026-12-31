@@ -29,7 +29,7 @@ function runPreflight({ rootDir, nodeVersion = process.versions.node, platform =
   const checks = [];
   const add = (name, passed, detail, blocking = true) => checks.push({ name, passed, detail, blocking });
 
-  add('Node.js version', nodeVersion === manifest.engines?.node, `Found ${nodeVersion}; requires exactly ${manifest.engines?.node || '24.22.3'}.`);
+  add('Node.js version', nodeVersion === manifest.engines?.node, `Found ${nodeVersion}; requires exactly ${manifest.engines?.node || '26.15.1'}.`);
   let lockValid = false;
   let lockDetail = 'A verified package-lock.json generated from this exact package.json is required before npm ci.';
   if (nodeVersion !== manifest.engines?.node) {
@@ -55,9 +55,10 @@ function runPreflight({ rootDir, nodeVersion = process.versions.node, platform =
   add('Terms and Conditions', fs.existsSync(path.join(root, 'TERMS_AND_CONDITIONS.txt')), 'A readable Terms and Conditions document must ship with every installer.');
   add('Open-source licence bundle', manifest.license === 'MIT' && fs.existsSync(path.join(root, 'LICENSE')) && fs.existsSync(path.join(root, 'THIRD_PARTY_NOTICES.md')), 'MIT source licence and dependency notices must ship with each installer.');
   add('Windows installer agreement', manifest.build?.nsis?.license === 'TERMS_AND_CONDITIONS.txt', 'NSIS must show the Terms and Conditions and require agreement.');
+  add('macOS DMG agreement', manifest.build?.dmg?.license === 'TERMS_AND_CONDITIONS.txt', 'The DMG must show the Terms and Conditions before the user opens the installed product.');
   add('macOS installer agreement', manifest.build?.pkg?.license === 'TERMS_AND_CONDITIONS.txt' && manifest.build?.mac?.target?.includes('pkg'), 'macOS PKG must show the Terms and Conditions and require agreement.');
   add('Linux consent installer', fs.existsSync(path.join(root, 'installer', 'install-linux.sh')), 'Linux must include the yes/no agreement installer alongside the package formats.');
-  add('First-launch agreement gate', fs.existsSync(path.join(root, 'src', 'terms.html')) && fs.existsSync(path.join(root, 'src', 'terms-preload.js')) && fs.existsSync(path.join(root, 'src', 'terms.js')), 'The application must request agreement on first launch and when Terms change.');
+  add('First-launch agreement gate', fs.existsSync(path.join(root, 'src', 'terms.html')) && fs.existsSync(path.join(root, 'src', 'terms-preload.js')) && fs.existsSync(path.join(root, 'src', 'terms.js')), 'The application must request agreement on first launch where no installer has shown the Terms (Linux and development copies).');
 
   const targetPlatform = platform === 'win32' ? 'win' : platform === 'darwin' ? 'mac' : platform === 'linux' ? 'linux' : 'unsupported';
   add('Native build host', targetPlatform !== 'unsupported', `Detected ${platform}; supported native build hosts are Windows, macOS and Linux.`);

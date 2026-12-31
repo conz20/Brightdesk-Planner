@@ -1,21 +1,42 @@
-const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
+const electron = require('electron');
+const { installFonts } = require('./vendor/brightdesk-type-preview/electron/fonts.cjs');
+const { app, BrowserWindow, Menu, ipcMain, dialog } = electron;
+installFonts(electron);
+const { createDesktopFrame } = require('./frame/desktop-frame');
+const { blockSpellCheckDownloads } = require('./spellcheck-network');
+const { SPELLING_LANGUAGES, chooseSpellingLanguage, connectSpellingMenu, placeDictionaries } = require('./bundled-spelling');
+const { keepOfficialLanguageCopy } = require('./language-pack-store');
+const { keepSavedWorkOnDisk } = require('./storage-durability');
+const { getUpdaterPreferences } = require('./update-policy');
+const { keepRecentWork, openOnlyOnce } = require('./recent-work');
+
+blockSpellCheckDownloads(app);
+if (process.platform !== 'darwin') placeDictionaries(app.getPath('userData'));
+keepSavedWorkOnDisk(app);
 const packageConfig = require('../package.json');
+openOnlyOnce(app, BrowserWindow);
+keepRecentWork(app, ipcMain, packageConfig.brightdeskAppId);
 const { PRODUCT_SLUGS } = require('./desktop-downloads');
 const nativeEngine = require('./rust-engine');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const fs = require('node:fs/promises');
 const { openOfficeFile, exportOfficeFile, cleanFileName, ensureExtension } = require('./file-service');
-const { BUILTIN_LANGUAGES, validateLanguagePack, getBuiltinLanguage } = require('./language-service');
+const { writeFileSafely } = require('./safe-save');
+const { BUILTIN_LANGUAGES, validateLanguagePack, validateWindowWords, getBuiltinLanguage } = require('./language-service');
+const { readComputerLanguages, languageCatalogue } = require('./computer-language');
 const { DictionaryService } = require('./dictionary-service');
+const { createVoiceManagerHost } = require('@brightdesk/voice/electron/voice-manager');
 let mainWindow;
 let agreementWindow;
+const { shouldRequireFirstLaunchTerms } = require('./installer-terms-policy');
 let termsAccepted = false;
 let autoUpdater;
 const updatePublishingConfigured = Array.isArray(packageConfig.build?.publish) && packageConfig.build.publish.some(item => item?.provider === 'github' && item?.owner && item.owner !== 'YOUR_GITHUB_ACCOUNT');
 let updateCheckInProgress = false;
 let lastUpdateCheckAt = 0;
 let dictionaryService;
+let voiceManagerHost;
 const productNames = {
   pages: 'Pages', sheets: 'Sheets', slides: 'Decks', notes: 'Notes',
   database: 'Database', forms: 'Forms', lists: 'Lists', planner: 'Planner',
@@ -28,13 +49,16 @@ if (selectedProductId && !supportedProducts.has(selectedProductId)) {
 }
 
 function sendUpdateState(state) { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('updates:state', state); }
+const desktopFrame = selectedProductId === 'planner' ? createDesktopFrame({ electron, productName: 'Brightdesk Planner', accent: '#2b52c0' }) : null;
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1440, height: 920, minWidth: 980, minHeight: 680,
-    title: selectedProductId ? `Brightdesk ${productNames[selectedProductId]}` : 'Brightdesk', backgroundColor: '#f5f6fa',
+    title: selectedProductId ? `Brightdesk ${productNames[selectedProductId]}` : 'Brightdesk', backgroundColor: '#f5f6fa', ...desktopFrame?.options,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, additionalArguments: selectedProductId ? [`--brightdesk-app=${selectedProductId}`] : [] }
   });
+  desktopFrame?.attach(mainWindow);
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  connectSpellingMenu({ ipcMain, contents: mainWindow.webContents, senderIsMain });
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   mainWindow.webContents.on('will-navigate', event => event.preventDefault());
   mainWindow.on('focus', () => { if (autoUpdater) checkForUpdates({ quiet: true }); });
@@ -66,6 +90,37 @@ ipcMain.handle('native:cosine-similarity', (event, left, right) => {
 ipcMain.handle('native:rank-embeddings', (event, query, candidates, limit) => {
   if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
   return nativeEngine.rankEmbeddings(query, candidates, limit);
+});
+
+ipcMain.handle('native:search-text-matches', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (!Array.isArray(candidates) || candidates.length > 10_000) {
+    throw new TypeError('The local task-search request contains too many fields.');
+  }
+  let totalBytes = 0;
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.codePointAt(0) > 127)) {
+      throw new TypeError('The local task-search fields must contain ASCII text.');
+    }
+    totalBytes += Buffer.byteLength(candidate, 'utf8');
+    if (totalBytes > 8 * 1024 * 1024) {
+      throw new RangeError('The local task-search request exceeds 8 MiB.');
+    }
+  }
+  return nativeEngine.searchTextMatches(query, candidates);
+});
+ipcMain.handle('native:search-text-matches-packed', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The local task-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > 8 * 1024 * 1024) {
+    throw new TypeError('The packed local task-search text must be ASCII and no larger than 8 MiB.');
+  }
+  return nativeEngine.searchTextMatchesPacked(query, candidates);
 });
 
 
@@ -142,20 +197,18 @@ async function readBundledLanguagePack(code) {
   return { pack, bytes: await fs.readFile(source) };
 }
 
+// The words of the Planner window. They come with the program, so an update can change them.
+async function readWindowWords(code) {
+  if (code === 'en-AU') return {};
+  return validateWindowWords(JSON.parse(await fs.readFile(path.join(__dirname, 'window-words', getBuiltinLanguage(code).file), 'utf8')));
+}
+
 async function ensureLanguagePackDirectory() {
   const directory = languagePackDirectory();
   await fs.mkdir(directory, { recursive: true });
   const defaultPath = path.join(directory, 'en-AU.json');
   const { pack, bytes } = await readBundledLanguagePack('en-AU');
-  try {
-    const existing = await fs.readFile(defaultPath);
-    if (!crypto.timingSafeEqual(crypto.createHash('sha256').update(existing).digest(), crypto.createHash('sha256').update(bytes).digest())) {
-      throw new Error('The installed default language pack has been changed. Brightdesk will not replace or accept modified language resources. Reinstall the official Brightdesk Planner desktop installer to restore it.');
-    }
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    await fs.writeFile(defaultPath, bytes, { flag: 'wx', mode: 0o444 });
-  }
+  await keepOfficialLanguageCopy(defaultPath, bytes);
   await fs.chmod(defaultPath, 0o444).catch(() => {});
   return directory;
 }
@@ -167,13 +220,9 @@ async function readInstalledLanguagePacks() {
     const filename = `${metadata.code}.json`;
     const target = path.join(directory, filename);
     try {
-      const [installedBytes, bundled] = await Promise.all([fs.readFile(target), readBundledLanguagePack(metadata.code)]);
-      const actualHash = crypto.createHash('sha256').update(installedBytes).digest();
-      const bundledHash = crypto.createHash('sha256').update(bundled.bytes).digest();
-      if (!crypto.timingSafeEqual(actualHash, bundledHash)) {
-        console.warn(`Ignoring modified language pack ${metadata.code}; only unmodified Brightdesk catalogue resources are accepted.`);
-        continue;
-      }
+      await fs.access(target);
+      const bundled = await readBundledLanguagePack(metadata.code);
+      await keepOfficialLanguageCopy(target, bundled.bytes);
       packs.push(bundled.pack);
       await fs.chmod(target, 0o444).catch(() => {});
     } catch (error) {
@@ -186,14 +235,18 @@ async function readInstalledLanguagePacks() {
 
 ipcMain.handle('languages:list', async event => {
   if (!senderIsMain(event)) throw new Error('Invalid sender.');
-  const installed = await readInstalledLanguagePacks();
+  const packs = await readInstalledLanguagePacks();
+  const installed = await Promise.all(packs.map(async pack => ({ ...pack, windowWords: await readWindowWords(pack.code) })));
   const builtIn = BUILTIN_LANGUAGES.map(({ code, name, nativeName, proofingCode, isDefault }) => ({ code, name, nativeName, proofingCode, isDefault }));
   const session = mainWindow.webContents.session;
   return {
     available: builtIn,
     installed,
-    spellCheckerLanguages: process.platform === 'darwin' ? [] : (session.availableSpellCheckerLanguages || []),
-    usesNativeMacSpellChecker: process.platform === 'darwin'
+    spellCheckerLanguages: process.platform === 'darwin' ? [] : process.platform === 'win32' ? (session.availableSpellCheckerLanguages || []) : [...SPELLING_LANGUAGES],
+    usesNativeMacSpellChecker: process.platform === 'darwin',
+    // Read from this computer's own settings, so the first start can follow its language and region.
+    computer: readComputerLanguages(app),
+    catalogue: languageCatalogue()
   };
 });
 
@@ -224,12 +277,9 @@ ipcMain.handle('languages:set-proofing', async (event, code) => {
   const pack = packs.find(item => item.code === code || (item.proofingCode && item.proofingCode === code));
   if (!pack) throw new Error('Install this language pack before selecting it for proofing.');
   if (process.platform === 'darwin') return { ok: true, usesNativeMacSpellChecker: true, supported: true };
-  const session = mainWindow.webContents.session;
-  const proofingCode = pack.proofingCode || pack.code;
-  const available = session.availableSpellCheckerLanguages || [];
-  if (!available.includes(proofingCode)) return { ok: false, supported: false, available };
-  session.setSpellCheckerLanguages([proofingCode]);
-  return { ok: true, supported: true, code: proofingCode };
+  const language = chooseSpellingLanguage({ session: mainWindow.webContents.session, proofingCode: pack.proofingCode || pack.code, computerLanguages: app.getPreferredSystemLanguages() });
+  if (!language) return { ok: false, supported: false, available: [...SPELLING_LANGUAGES] };
+  return { ok: true, supported: true, code: language };
 });
 
 ipcMain.handle('dictionaries:list', async event => {
@@ -276,11 +326,10 @@ function initUpdater() {
   }
   try {
     ({ autoUpdater } = require('electron-updater'));
-    autoUpdater.autoDownload = true;
-    autoUpdater.autoInstallOnAppQuit = true;
+    Object.assign(autoUpdater, getUpdaterPreferences());
     autoUpdater.allowUnverifiedLinuxPackages = false;
     autoUpdater.on('checking-for-update', () => sendUpdateState({ status: 'checking', message: 'Checking for updates…' }));
-    autoUpdater.on('update-available', info => sendUpdateState({ status: 'available', message: `Brightdesk ${info.version} is available. Downloading the suite and updated product features automatically…` }));
+    autoUpdater.on('update-available', info => sendUpdateState({ status: 'available', message: `Brightdesk ${info.version} is available. Download the update when you are ready.` }));
     autoUpdater.on('update-not-available', () => sendUpdateState({ status: 'current', message: 'Brightdesk is up to date.' }));
     autoUpdater.on('download-progress', p => sendUpdateState({ status: 'downloading', message: `Downloading update: ${Math.round(p.percent)}%` }));
     autoUpdater.on('update-downloaded', info => sendUpdateState({ status: 'downloaded', message: `Brightdesk ${info.version} and its updated product features are ready. Restart to apply the update.` }));
@@ -291,6 +340,16 @@ function initUpdater() {
   } catch (error) { sendUpdateState({ status: 'unavailable', message: 'Update service is not configured in this build.' }); }
 }
 
+// Templates someone imports: checked, cleaned and kept in this product's user-data folder (see template-library.js).
+require('./template-ipc').registerTemplateHandlers({
+  ipcMain, dialog, shell: require('electron').shell,
+  userData: () => app.getPath('userData'),
+  families: ['sheet'],
+  isMainSender: senderIsMain,
+  getWindow: () => mainWindow,
+  open: file => require('./template-plan').openTemplate(file),
+  preview: file => require('./template-plan').previewTemplate(file)
+});
 ipcMain.handle('file:open', async event => {
   if (!senderIsMain(event)) throw new Error('Invalid sender.');
   const result = await dialog.showOpenDialog(mainWindow, {
@@ -334,11 +393,13 @@ ipcMain.handle('file:pdf', async (event, payload) => {
   if (result.canceled || !result.filePath) return { canceled: true };
   const filePath = ensureExtension(result.filePath, 'pdf');
   const pdf = await mainWindow.webContents.printToPDF({ printBackground: true, pageSize: 'A4', margins: { top: 0.55, bottom: 0.55, left: 0.6, right: 0.6 } });
-  await fs.writeFile(filePath, pdf); return { canceled: false, filePath };
+  await writeFileSafely(filePath, pdf); desktopFrame?.rememberPdf(filePath); return { canceled: false, filePath };
 });
 ipcMain.handle('updates:check', async event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); return checkForUpdates({ force: true }); });
 ipcMain.handle('updates:download', async event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); if (!autoUpdater) return { ok: false }; await autoUpdater.downloadUpdate(); return { ok: true }; });
 ipcMain.handle('updates:install', async event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); if (!autoUpdater) return { ok: false }; autoUpdater.quitAndInstall(); return { ok: true }; });
 
-app.whenReady().then(async () => { app.setName(packageConfig.productName || 'Brightdesk'); dictionaryService = new DictionaryService(app.getPath('userData')); Menu.setApplicationMenu(null); termsAccepted = await hasCurrentTermsAcceptance(); if (termsAccepted) { createWindow(); initUpdater(); } else { createAgreementWindow(); } app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) { if (termsAccepted) createWindow(); else createAgreementWindow(); } }); });
+app.whenReady().then(async () => { app.setName(packageConfig.productName || 'Brightdesk'); dictionaryService = new DictionaryService(app.getPath('userData')); voiceManagerHost = createVoiceManagerHost({electron,productName:'Brightdesk Planner',getMainWindow:()=>mainWindow});
+Menu.setApplicationMenu(null); termsAccepted = !shouldRequireFirstLaunchTerms({ platform: process.platform, isPackaged: app.isPackaged }) || await hasCurrentTermsAcceptance(); if (termsAccepted) { createWindow(); initUpdater(); } else { createAgreementWindow(); } app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) { if (termsAccepted) createWindow(); else createAgreementWindow(); } }); });
+app.on('before-quit', () => { void voiceManagerHost?.dispose(); });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

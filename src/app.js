@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const t = (key) => window.BrightdeskI18n.t(key);
+// True the first time Planner opens, before anybody has chosen a language.
+let firstLanguageChoice = false;
 const defaults = {
   pages: { title: 'Untitled document', html: '' },
   sheets: { title: 'Untitled spreadsheet', cells: Array.from({ length: 20 }, () => Array(12).fill('')) },
@@ -37,7 +39,8 @@ const state = {
   slideTheme: 'lavender', focusMode: false, editorZoom: 100, sheetZoom: 100,
   languageCatalog: [], installedLanguagePacks: [], spellCheckerLanguages: [], usesNativeMacSpellChecker: false,
   displayLanguage: 'en-AU', proofingLanguage: 'en-AU',
-  installedDictionaries: [], dictionaryCatalogue: [], selectedDictionary: localStorage.getItem('brightdesk-selected-dictionary') || ''
+  installedDictionaries: [], dictionaryCatalogue: [], selectedDictionary: localStorage.getItem('brightdesk-selected-dictionary') || '',
+  languageCatalogue: [], computerLanguages: null, computerLanguage: null, fontFamilies: [], typingFont: localStorage.getItem('brightdesk-typing-font') || ''
 };
 const editor = $('editor'), sheetWrap = $('sheet-wrap'), slideWrap = $('slide-wrap'), notesWrap = $('notes-wrap');
 const pageLayout = window.BrightdeskPageLayout;
@@ -46,10 +49,21 @@ if (!commonJsonStorage) throw new Error('Brightdesk common storage helper was no
 
 function clone(value) { return commonJsonStorage.cloneJsonValue(value); }
 function activeDoc() { return state.docs[state.app]; }
-function setStatus(message) { $('save-status').textContent = message; }
+function setStatus(message) {
+  if (window.BrightdeskFrame?.isStarted()) window.BrightdeskFrame.showMessage(message);
+  else $('save-status').textContent = message;
+}
 function persist() {
-  try { commonJsonStorage.writeJsonValue(localStorage, 'brightdesk-docs-v3', state.docs); setStatus('Saved on this device'); }
-  catch (error) { setStatus('Could not save locally'); console.error(error); }
+  // The separate Brightdesk Planner window has the AutoSave switch. Everywhere else changes are always saved.
+  if (window.BrightdeskFrame?.isStarted()) return window.BrightdeskFrame.changed();
+  return storeDocuments();
+}
+function storeDocuments() {
+  try {
+    commonJsonStorage.writeJsonValue(localStorage, 'brightdesk-docs-v3', state.docs);
+    setStatus('Saved on this device');
+    return true;
+  } catch (error) { setStatus('Could not save locally'); console.error(error); return false; }
 }
 function loadLocal() {
   try {
@@ -69,6 +83,7 @@ function loadLocal() {
     if (launchAppId) { state.app = launchAppId; state.view = 'workspace'; }
     else if (!state.setupComplete) state.view = 'manager';
     else if (!installedApp(state.app)) state.app = state.installedApps[0] || 'pages';
+    firstLanguageChoice = !localStorage.getItem('brightdesk-display-language');
     state.displayLanguage = localStorage.getItem('brightdesk-display-language') || 'en-AU';
     state.proofingLanguage = localStorage.getItem('brightdesk-proofing-language') || state.displayLanguage;
   } catch (error) { console.warn('Local project or app settings could not be read.', error); state.view = 'manager'; }
@@ -115,8 +130,8 @@ function ribbonGroup(toolbar, label) {
 }
 function renderRibbonTabs() {
   const tabs = $('ribbon-tabs'); tabs.innerHTML = '';
-  (ribbonTabs[state.app] || ['home']).forEach(tabKey => {
-    const tab = t(`ribbon.${tabKey}`);
+  const productTabs = window.BrightdeskFrame?.isStarted() ? window.BrightdeskProductWindow.tabs : (ribbonTabs[state.app] || ['home']).map(tabKey => [tabKey, t(`ribbon.${tabKey}`)]);
+  productTabs.forEach(([tabKey, tab]) => {
     const button = document.createElement('button'); button.className = 'ribbon-tab'; button.textContent = tab;
     button.setAttribute('role', 'tab'); button.setAttribute('aria-selected', String(state.ribbonTab === tabKey));
     button.classList.toggle('active', state.ribbonTab === tabKey);
@@ -125,6 +140,12 @@ function renderRibbonTabs() {
 }
 function renderToolbar() {
   const toolbar = $('toolbar'); toolbar.innerHTML = ''; renderRibbonTabs();
+  if (window.BrightdeskFrame?.isStarted()) {
+    toolbar.hidden = false;
+    $('ribbon-tabs').hidden = false;
+    window.BrightdeskProductWindow.renderRibbon(toolbar, state.ribbonTab);
+    return;
+  }
   const label = (key) => t(`common.${key}`);
   const group = (key) => ribbonGroup(toolbar, label(key));
   const addButton = (container, label, action, title = label) => {
@@ -541,6 +562,12 @@ function renderAppManager() {
     const isInstalled = installedApp(item.id);
     const card = document.createElement('article'); card.className = 'app-card';
     const preview = document.createElement('img'); preview.className = 'app-preview'; preview.src = `assets/apps/${item.id}.svg`; preview.alt = `${item.name} example screen`;
+    preview.addEventListener('error', () => {
+      const fallback = window.BrightdeskPlaceholder && window.BrightdeskPlaceholder.createPlaceholder({
+        kind: 'image', size: 'compact', decorative: true, className: 'app-preview'
+      });
+      if (fallback) preview.replaceWith(fallback);
+    }, { once: true });
     const header = document.createElement('div'); header.className = 'app-card-header';
     const icon = document.createElement('span'); icon.className = `app-icon ${item.className}`; icon.textContent = item.icon;
     const heading = document.createElement('div'); heading.className = 'app-card-heading';
@@ -607,15 +634,155 @@ function syncAppNavigation() {
   });
 }
 
+// The plans somebody made: names, buckets, tasks, labels and people.
+function wordsInPlanner() {
+  const found = new Set();
+  const add = item => { if (typeof item === 'string' && item.trim()) found.add(item.trim()); };
+  const walk = (value, every) => {
+    if (Array.isArray(value)) return value.forEach(item => (typeof item === 'string' ? add(item) : walk(item, every)));
+    if (!value || typeof value !== 'object') return;
+    for (const [key, item] of Object.entries(value)) {
+      if (typeof item === 'string') { if (every || /^(title|description|name|label|text|note|caption|value|assignee|notes)$/.test(key)) add(item); }
+      else walk(item, every || key === 'values');
+    }
+  };
+  try { walk(window.BrightdeskPlannerUI?.plans?.(), false); } catch { /* No plans yet. */ }
+  return found;
+}
+function showDisplayLanguage() {
+  window.BrightdeskI18n.setPacks(state.installedLanguagePacks, state.displayLanguage);
+  const pack = installedPack(state.displayLanguage);
+  const english = installedPack('en-AU')?.translations || {};
+  // Labels such as Bold come from the language pack itself, so their English names are read from there.
+  const names = Object.entries(pack?.translations || {}).filter(([key]) => /^(?:common|ribbon)\./.test(key) && english[key]);
+  window.BrightdeskWindowWords.setWords(pack?.windowWords, Object.fromEntries(names.map(([key, shown]) => [shown, english[key]])), wordsInPlanner);
+}
+// The language of this computer sets the menus, spelling, dictation and typing font the first time
+// Planner opens. Only this computer's own settings are read, and nothing is sent anywhere. A setting the
+// person changes themselves is remembered and never changed by this again.
+const DICTATION_LANGUAGE_KEY = 'brightdesk-dictation-language';
+const TYPING_FONT_KEY = 'brightdesk-typing-font';
+const languageDetection = () => window.BrightdeskLanguageDetection;
+function dictationLanguageCodes() {
+  // The list of dictation languages is there only in a copy whose Dictate offers more than English.
+  const listed = window['BrightdeskDictationLanguages']?.LANGUAGES;
+  return Array.isArray(listed) && listed.length ? listed.map(language => language.code) : ['en'];
+}
+function spellingLanguageCodes() {
+  // macOS checks spelling itself in the language of the text. Elsewhere only the dictionaries on this computer count.
+  if (state.usesNativeMacSpellChecker) return state.languageCatalog.map(pack => pack.code);
+  return state.installedDictionaries.map(item => item.locale);
+}
+async function readFontFamilies() {
+  if (!window.brightdeskFonts) return [];
+  try {
+    // The font list on this computer. Reading it never uses the network.
+    const { value } = await window.brightdeskFonts.call('getLibrary', {});
+    return Array.isArray(value?.families) ? value.families : [];
+  } catch { return []; }
+}
+function languageName(tag) {
+  if (!tag) return '';
+  // The language and its way of writing, without the place: "Welsh", not "Welsh (United Kingdom)".
+  try { const locale = new Intl.Locale(tag); tag = locale.script ? `${locale.language}-${locale.script}` : locale.language; } catch { /* Keep the tag as it is. */ }
+  try { return new Intl.DisplayNames([state.displayLanguage, 'en'], { type: 'language' }).of(tag) || tag; }
+  catch { return state.languageCatalogue?.find(item => item.tag === tag)?.name || tag; }
+}
+function applyTypingFont() {
+  document.getElementById('bd-typing-font-style')?.remove();
+  document.body.classList.remove('bd-typing-font');
+  // Only a font that is already on this computer. A font that needs a download is never loaded by this.
+  if (!state.typingFont || !state.fontFamilies.some(item => item.family === state.typingFont && item.status === 'ready')) return;
+  const usual = getComputedStyle(document.body).fontFamily;
+  const style = document.createElement('style'); style.id = 'bd-typing-font-style';
+  // Text the person types. Text that already has its own font keeps it.
+  style.textContent = `.bd-typing-font :is([contenteditable="true"], textarea, input[type="text"], input:not([type])) { font-family: "${state.typingFont.replace(/["\\<>{};]/g, '')}", ${usual}; }`;
+  document.head.append(style);
+  document.body.classList.add('bd-typing-font');
+}
+function changeTypingFont(family, byPerson = true) {
+  const ready = !family || state.fontFamilies.some(item => item.family === family && item.status === 'ready');
+  if (!ready) return;
+  state.typingFont = family || '';
+  if (state.typingFont) localStorage.setItem(TYPING_FONT_KEY, state.typingFont); else localStorage.removeItem(TYPING_FONT_KEY);
+  if (byPerson) languageDetection().markChosen(localStorage, 'font');
+  applyTypingFont();
+  renderLanguageManager();
+}
+async function useSpellingLanguage(code) {
+  const pack = languageDetection().matchTag([code], state.languageCatalog.map(item => item.code));
+  if (pack) {
+    if (!installedPack(pack)) await window.brightdesk.installLanguagePack(pack);
+    await refreshLanguageData();
+    await changeProofingLanguage(pack, false);
+  }
+  // The exact dictionary, such as British rather than American English, when it is on this computer.
+  if (state.installedDictionaries.some(item => item.locale === code)) {
+    state.selectedDictionary = code;
+    localStorage.setItem('brightdesk-selected-dictionary', code);
+  }
+}
+async function followComputerLanguage({ again = false } = {}) {
+  if (launchAppId !== 'planner') return;
+  const detection = languageDetection();
+  if (again) { detection.followComputerAgain(localStorage); localStorage.removeItem(DICTATION_LANGUAGE_KEY); localStorage.removeItem(TYPING_FONT_KEY); state.typingFont = ''; }
+  if (!detection.needsDetection(localStorage)) return;
+  // Somebody who used Planner before this change already has the languages they want. Keep them.
+  if (!firstLanguageChoice && !again) {
+    for (const setting of detection.SETTINGS) detection.markChosen(localStorage, setting);
+  }
+  const chosen = detection.readChosen(localStorage);
+  if (localStorage.getItem(DICTATION_LANGUAGE_KEY)) chosen.dictation = true;
+  const computer = state.computerLanguages || { languages: [...(navigator.languages || [navigator.language])], region: '' };
+  const result = detection.detectLanguageChoices({
+    systemLanguages: computer.languages, region: computer.region, catalogue: state.languageCatalogue,
+    menuLanguages: state.languageCatalog.map(pack => pack.code), spellingLanguages: spellingLanguageCodes(),
+    dictationLanguages: dictationLanguageCodes(), fontFamilies: state.fontFamilies
+  });
+  state.computerLanguage = result;
+  const changes = detection.applyDetected(result, chosen);
+  if (changes.menu && changes.menu !== state.displayLanguage) await changeDisplayLanguage(changes.menu, false);
+  // Without a dictionary here, the text is still marked as written in the computer's language, as before.
+  const textLanguage = changes.spelling || (!chosen.spelling && !result.menu.fallback ? result.menu.code : null);
+  if (textLanguage) await useSpellingLanguage(textLanguage);
+  if (changes.dictation) localStorage.setItem(DICTATION_LANGUAGE_KEY, changes.dictation);
+  if (changes.font) changeTypingFont(changes.font, false);
+  detection.markDetected(localStorage, result);
+}
+function renderComputerLanguageStatus() {
+  const result = state.computerLanguage;
+  const notes = [];
+  if (result) {
+    const name = languageName(result.language || result.detected);
+    if (result.menu.fallback) notes.push(t('language.menuFallback').replace('{name}', name));
+    if (!result.dictation.available) notes.push(t('language.dictationUnavailable').replace('{name}', name));
+  }
+  $('computer-language-status').textContent = notes.join(' ');
+}
+function renderTypingFontSetting() {
+  const select = $('typing-font'); if (!select) return;
+  select.innerHTML = '';
+  select.append(new Option(t('language.typingFontUsual'), ''));
+  const language = languageDetection().matchTag([state.proofingLanguage, state.displayLanguage], (state.languageCatalogue || []).map(item => item.tag));
+  const writingSystems = state.languageCatalogue?.find(item => item.tag === language)?.writingSystems || ['Latin'];
+  const suits = family => family.status === 'ready' && Array.isArray(family.scripts) && writingSystems.every(system => family.scripts.includes(system));
+  const families = state.fontFamilies.filter(family => suits(family) || family.family === state.typingFont);
+  for (const family of families) select.append(new Option(family.family, family.family));
+  select.value = state.typingFont || '';
+  const { suggestion } = languageDetection().fontFor(writingSystems, state.fontFamilies, language);
+  $('typing-font-status').textContent = suggestion ? t('language.fontSuggestion').replace('{name}', languageName(language)).replace('{name2}', suggestion) : '';
+}
 async function refreshLanguageData() {
   const data = await window.brightdesk.listLanguagePacks();
   state.languageCatalog = data.available || [];
   state.installedLanguagePacks = data.installed || [];
   state.spellCheckerLanguages = data.spellCheckerLanguages || [];
   state.usesNativeMacSpellChecker = data.usesNativeMacSpellChecker === true;
+  state.languageCatalogue = Array.isArray(data.catalogue) ? data.catalogue : [];
+  if (data.computer) state.computerLanguages = data.computer;
   if (!installedPack(state.displayLanguage)) state.displayLanguage = 'en-AU';
   if (!installedPack(state.proofingLanguage)) state.proofingLanguage = state.displayLanguage;
-  window.BrightdeskI18n.setPacks(state.installedLanguagePacks, state.displayLanguage);
+  showDisplayLanguage();
   updateDocumentLanguage();
   try { await window.brightdesk.setProofingLanguage(state.proofingLanguage); } catch (error) { console.warn('Could not configure the proofing dictionary.', error); }
   localStorage.setItem('brightdesk-display-language', state.displayLanguage);
@@ -648,8 +815,11 @@ function renderLanguageManager() {
   display.innerHTML = ''; proofing.innerHTML = '';
   const displayPlaceholder = document.createElement('option'); displayPlaceholder.value = ''; displayPlaceholder.textContent = t('language.selectDisplay'); display.append(displayPlaceholder);
   const proofingPlaceholder = document.createElement('option'); proofingPlaceholder.value = ''; proofingPlaceholder.textContent = t('language.selectProofing'); proofing.append(proofingPlaceholder);
+  // All languages are in the list. Choosing one that is not installed yet installs it.
+  for (const pack of [...state.languageCatalog].sort((left, right) => left.nativeName.localeCompare(right.nativeName))) {
+    const displayOption = document.createElement('option'); displayOption.value = pack.code; displayOption.textContent = pack.nativeName; displayOption.lang = pack.code; display.append(displayOption);
+  }
   for (const pack of state.installedLanguagePacks) {
-    const displayOption = document.createElement('option'); displayOption.value = pack.code; displayOption.textContent = `${pack.nativeName} (${pack.code})`; display.append(displayOption);
     const proofingOption = document.createElement('option'); proofingOption.value = pack.code; proofingOption.textContent = `${pack.nativeName} (${pack.code})`; proofing.append(proofingOption);
     installedGrid.append(languageCard(pack, true));
   }
@@ -660,6 +830,8 @@ function renderLanguageManager() {
     const empty = document.createElement('p'); empty.className = 'language-empty'; empty.textContent = t('language.allInstalled'); availableGrid.append(empty);
   }
   $('proofing-status').textContent = state.usesNativeMacSpellChecker ? t('language.proofingNative') : (state.spellCheckerLanguages.includes(proofingPack()?.proofingCode || state.proofingLanguage) ? t('language.proofingSupported') : t('language.proofingUnavailable'));
+  renderTypingFontSetting();
+  renderComputerLanguageStatus();
   window.BrightdeskI18n.localizeStaticElements($('language-manager'));
   renderDictionaryManager();
 }
@@ -777,14 +949,20 @@ async function installLanguagePack(code) {
     await refreshLanguageData(); render(); $('language-status').textContent = t('language.packInstalled');
   } catch (error) { $('language-status').textContent = error.message; }
 }
-async function changeDisplayLanguage(code) {
-  if (!installedPack(code)) return;
+async function changeDisplayLanguage(code, byPerson = true) {
+  if (!state.languageCatalog.some(pack => pack.code === code)) return;
+  if (byPerson) window.BrightdeskLanguageDetection.markChosen(localStorage, 'menu');
+  if (!installedPack(code)) {
+    try { await window.brightdesk.installLanguagePack(code); }
+    catch (error) { renderLanguageManager(); $('language-status').textContent = error.message; return; }
+  }
   state.displayLanguage = code; localStorage.setItem('brightdesk-display-language', code);
-  window.BrightdeskI18n.setPacks(state.installedLanguagePacks, code);
+  await refreshLanguageData();
   render();
 }
-async function changeProofingLanguage(code) {
+async function changeProofingLanguage(code, byPerson = true) {
   if (!installedPack(code)) return;
+  if (byPerson) window.BrightdeskLanguageDetection.markChosen(localStorage, 'spelling');
   state.proofingLanguage = code; localStorage.setItem('brightdesk-proofing-language', code); updateDocumentLanguage();
   const languageBase = code.split('-')[0].toLowerCase();
   const matchingDictionary = state.installedDictionaries.find(item => item.locale.toLowerCase() === code.toLowerCase()) ||
@@ -903,8 +1081,19 @@ function setApp(app){if((launchAppId && app !== launchAppId) || !(configs[app] |
 document.querySelectorAll('.nav[data-app]').forEach(btn=>btn.addEventListener('click',()=>setApp(btn.dataset.app)));
 $('manage-apps').addEventListener('click',()=>{if (launchAppId) return; state.view='manager';render();});
 $('manage-languages').addEventListener('click',openLanguageManager);
+$('manage-voice-conversion').addEventListener('click', async () => {
+  const button = $('manage-voice-conversion'); button.disabled = true;
+  try { await window.brightdesk.openVoiceConversion(); }
+  catch (error) { alert('Brightdesk Voice could not open: ' + (error?.message || 'conversion-failed')); }
+  finally { button.disabled = false; }
+});
 $('display-language').addEventListener('change',event=>changeDisplayLanguage(event.target.value));
 $('proofing-language').addEventListener('change',event=>changeProofingLanguage(event.target.value));
+$('typing-font').addEventListener('change',event=>changeTypingFont(event.target.value));
+$('follow-computer-language').addEventListener('click',async()=>{
+  try { await followComputerLanguage({ again: true }); } catch (error) { console.warn('The language of this computer could not be used.', error); }
+  render();
+});
 $('dictionary-search').addEventListener('input',renderAvailableDictionaryCatalogue);
 $('proofing-dictionary').addEventListener('change',event=>{state.selectedDictionary=event.target.value;localStorage.setItem('brightdesk-selected-dictionary',state.selectedDictionary);renderToolbar();});
 $('check-current-document').addEventListener('click',checkCurrentDocumentSpelling);
@@ -955,6 +1144,23 @@ window.brightdesk.onUpdateState?.(updateState => {
   setUpdateMessage(updateState.message, loading);
   if (updateState.status === 'available') {
     setUpdateMessage(updateState.message);
+    const button = document.createElement('button');
+    button.className = 'text-button';
+    button.textContent = t('common.downloadUpdate');
+    button.onclick = async () => {
+      button.disabled = true;
+      try {
+        const result = await window.brightdesk.downloadUpdate();
+        if (!result?.ok) {
+          button.disabled = false;
+          setUpdateMessage(result?.message || 'The update could not be downloaded.');
+        }
+      } catch (error) {
+        button.disabled = false;
+        setUpdateMessage(`The update could not be downloaded: ${error.message}`);
+      }
+    };
+    $('update-message').append(' ', button);
   }
   if (updateState.status === 'downloaded') {
     const button = document.createElement('button');
@@ -964,7 +1170,9 @@ window.brightdesk.onUpdateState?.(updateState => {
     $('update-message').append(' ', button);
   }
 });
-loadLocal();$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
+loadLocal();
+if (launchAppId === 'planner') window.BrightdeskProductWindow.start();
+$('platform').textContent=`Brightdesk desktop · ${window.brightdesk.platform}`;
 (async()=>{
   try {
     const version = await window.brightdesk.getVersion();
@@ -972,5 +1180,8 @@ loadLocal();$('platform').textContent=`Desktop app · ${window.brightdesk.platfo
   } catch (error) { console.warn('The desktop version could not be read.', error); }
   try { await refreshLanguageData(); } catch(error) { console.error('Language packs could not be loaded.',error); }
   try { await refreshDictionaries(); } catch(error) { console.error('Spelling dictionaries could not be loaded.',error); }
+  state.fontFamilies = await readFontFamilies();
+  applyTypingFont();
+  try { await followComputerLanguage(); } catch (error) { console.warn('The language of this computer could not be used.', error); }
   render();
 })();

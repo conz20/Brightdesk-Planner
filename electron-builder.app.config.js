@@ -38,13 +38,25 @@ const appSlug = appSlugs[appId];
 module.exports = {
   appId: `org.brightdesk.${appId}`,
   productName: 'Brightdesk ' + appName,
-  extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName },
+  extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName, desktopName: `org.brightdesk.${appId}.desktop` },
   asar: true,
   files: ['src/**/*', 'native/brightdesk_engine.node', 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
   asarUnpack: ['native/brightdesk_engine.node'],
   directories: { output: path.join('release', 'apps', appId) },
+  beforePack: async () => {
+    await require('./scripts/prepare-speech-model').prepareSpeechModel();
+    const { prepareNativeHost } = require('@brightdesk/voice/prepare-native-host');
+    const directory = path.resolve(__dirname, 'release/voice-native-host');
+    await prepareNativeHost({destinationDirectory:directory});
+    require('./scripts/verify-native-voice-runtime').verifyNativeVoiceRuntime({directory,platform:process.platform});
+  },
+  extraResources: [
+    { from: 'release/speech-model', to: 'speech-model', filter: ['**/*'] },
+    { from: 'release/voice-native-host', to: 'native-host', filter: ['**/*'] }
+  ],
   publish: [],
   win: {
+    icon: 'installer/icons/icon.ico',
     target: ['nsis'],
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
   },
@@ -53,20 +65,34 @@ module.exports = {
     allowToChangeInstallationDirectory: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
+    menuCategory: 'Brightdesk',
+    shortcutName: 'Brightdesk ' + appName,
     license: 'TERMS_AND_CONDITIONS.txt'
   },
   mac: {
+    x64ArchFiles: 'Contents/Resources/native-host/dictation/**',
+    icon: 'installer/icons/icon.icns',
     target: ['dmg', 'pkg', 'zip'],
     category: 'public.app-category.productivity',
+    entitlements: 'installer/entitlements.mac.plist',
+    entitlementsInherit: 'installer/entitlements.mac.plist',
+    extendInfo: { NSMicrophoneUsageDescription: 'Brightdesk accesses the microphone only after you explicitly start dictation or local voice conversion.' },
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
+  },
+  dmg: {
+    license: 'TERMS_AND_CONDITIONS.txt'
   },
   pkg: {
     license: 'TERMS_AND_CONDITIONS.txt',
     welcome: 'installer/mac-welcome.txt',
     conclusion: 'installer/mac-conclusion.txt',
-    installLocation: '/Applications'
+    installLocation: '/Applications',
+    // Otherwise macOS may put it over a copy it finds elsewhere, such as in Downloads, and leave Applications empty.
+    isRelocatable: false
   },
   linux: {
+    icon: 'installer/icons/linux',
+    syncDesktopName: true,
     target: ['AppImage', 'deb'],
     category: 'Office',
     artifactName: 'brightdesk-' + appSlug.toLowerCase() + '-${version}-${arch}.${ext}'

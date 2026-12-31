@@ -18,6 +18,80 @@ const REVIEWED_LICENSE_OVERRIDES = {
   }
 };
 
+const BUNDLED_VOICE_NOTICE_LINES = [
+  "## Local voice-conversion runtime",
+  "",
+  "Brightdesk Voice provides optional, fully local RVC audio-to-audio conversion. Its native host and oneDNN CPU runtime are built on the target operating system and packaged under resources/native-host. No voice model weights, source voices, recordings, or model downloads are bundled by Brightdesk.",
+  "",
+  "Runtime source: MosRat/vocal-fast-rs v0.4.1 at commit 5ffc3637f27af1cf74f57394a81a1096106adc48 (MIT). Brightdesk Voice is installed at the exact immutable Git revision pinned in package.json.",
+  "",
+  "CPU runtime: oneDNN 3.14.2 at commit 4db284662a37cf46401655b5ee99391d9de52c00 (Apache-2.0, THREADPOOL runtime, GPU support disabled). The full oneDNN licence and third-party programs notices are staged with the native host.",
+  "",
+  "Imported voice models and their Synth, HuBERT, RMVPE, retrieval-index and training-data components have separate licences and permissions. The user must confirm the applicable model licence and source-voice permission locally before enabling conversion. The source-code licences above do not grant rights to those model assets or voices.",
+  "",
+  "Upstream source: https://github.com/MosRat/vocal-fast-rs/tree/5ffc3637f27af1cf74f57394a81a1096106adc48",
+  "oneDNN source: https://github.com/uxlfoundation/oneDNN/tree/4db284662a37cf46401655b5ee99391d9de52c00",
+  ""
+];
+
+const { TEMPLATE_NOTICE_LINES } = require('./template-notice');
+
+const BUNDLED_SPEECH_NOTICE_LINES = [
+  "## Bundled speech model",
+  "",
+  "Brightdesk bundles the Moonshine Tiny English speech model, converted to int8 ONNX by the sherpa-onnx project. It turns speech into text on this computer. Its files are unmodified and are checked against pinned SHA-256 values when Brightdesk is packaged.",
+  "",
+  "```text",
+  "MIT License",
+  "",
+  "Copyright (c) 2024 Useful Sensors",
+  "",
+  "Permission is hereby granted, free of charge, to any person obtaining a copy",
+  "of this software and associated documentation files (the \"Software\"), to deal",
+  "in the Software without restriction, including without limitation the rights",
+  "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+  "copies of the Software, and to permit persons to whom the Software is",
+  "furnished to do so, subject to the following conditions:",
+  "",
+  "The above copyright notice and this permission notice shall be included in all",
+  "copies or substantial portions of the Software.",
+  "",
+  "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR",
+  "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,",
+  "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
+  "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+  "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,",
+  "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE",
+  "SOFTWARE.",
+  "```",
+  "",
+  "Brightdesk also bundles the multilingual Whisper base speech model by OpenAI, converted to int8 ONNX by the sherpa-onnx project, for dictation in languages other than English. Its files are unmodified and are checked against pinned SHA-256 values when Brightdesk is packaged.",
+  "",
+  "```text",
+  "MIT License",
+  "",
+  "Copyright (c) 2022 OpenAI",
+  "",
+  "Permission is hereby granted, free of charge, to any person obtaining a copy",
+  "of this software and associated documentation files (the \"Software\"), to deal",
+  "in the Software without restriction, including without limitation the rights",
+  "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+  "copies of the Software, and to permit persons to whom the Software is",
+  "furnished to do so, subject to the following conditions:",
+  "",
+  "The above copyright notice and this permission notice shall be included in all",
+  "copies or substantial portions of the Software.",
+  "",
+  "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR",
+  "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,",
+  "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
+  "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+  "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,",
+  "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE",
+  "SOFTWARE.",
+  "```",
+];
+
 function readJson(filePath, label) {
   try {
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -116,11 +190,16 @@ function auditProject({ rootDir, nodeModulesDir, outputPath }) {
     throw new Error('Brightdesk MIT LICENSE file is missing or does not contain the expected MIT notice.');
   }
 
+  const voiceDependency = rootManifest.dependencies?.['@brightdesk/voice'];
+  const requiredVoiceDependency = 'git+https://github.com/conz20/Brightdesk-Voice.git#328c6205256a4d6c256624cfd071b21e8a8b868f';
+  if (voiceDependency !== requiredVoiceDependency) throw new Error('The exact reviewed Brightdesk Voice runtime revision must be pinned in package.json.');
   const packages = collectInstalledPackages(nodeModulesDir);
   if (packages.length === 0) {
     throw new Error('No installed dependencies were found. Run npm install before checking dependency licences.');
   }
 
+  const installedVoiceDependency = packages.find(item => item.name === '@brightdesk/voice');
+  if (!installedVoiceDependency || installedVoiceDependency.license !== 'MIT' || !installedVoiceDependency.licenseFile) throw new Error('The pinned @brightdesk/voice package and its MIT licence file must be present in node_modules.');
   const problems = [];
   for (const item of packages) {
     if (item.license && PROPRIETARY_LICENSE.test(item.license)) {
@@ -160,6 +239,8 @@ function auditProject({ rootDir, nodeModulesDir, outputPath }) {
     lines.push('');
   }
 
+  lines.push(...BUNDLED_SPEECH_NOTICE_LINES, '', ...BUNDLED_VOICE_NOTICE_LINES);
+  lines.push('', ...TEMPLATE_NOTICE_LINES);
   const report = `${lines.join('\n').trim()}\n`;
   fs.writeFileSync(outputPath, report, 'utf8');
   return { packageCount: packages.length, outputPath, report };
