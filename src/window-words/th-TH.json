@@ -676,9 +676,16 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "เมนู การตรวจตัวสะกด การพิมพ์ด้วยเสียง และแบบอักษรสำหรับพิมพ์ จะตั้งตามภาษาและภูมิภาคของคอมพิวเตอร์เครื่องนี้ หากคุณเปลี่ยนรายการใด ระบบจะเก็บตัวเลือกของคุณไว้",
   "Menus are shown in English because there is no translation for {name} yet.": "เมนูแสดงเป็นภาษาอังกฤษเพราะยังไม่มีคำแปลสำหรับ{name}",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "การพิมพ์ด้วยเสียงเป็น{name}ยังใช้แบบออฟไลน์ไม่ได้ การพิมพ์ด้วยเสียงยังคงพิมพ์เป็นภาษาอังกฤษ",
+  "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.": "เปิดไฟล์ชนิดนี้ไม่ได้ เลือกไฟล์ DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML หรือ BDESK",
+  "This file holds more than 250,000 cells, which is the most a workbook can hold.": "จะทำให้มีมากกว่า 250,000 เซลล์",
+  "This file has more than 256 sheets.": "ไฟล์นี้มีมากกว่า 256 แผ่นงาน",
+  "This file could not be imported.": "นำเข้าไฟล์นี้ไม่ได้",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "มีแบบอักษรฟรีสำหรับ{name}ในรายการแบบอักษร เช่น {name2} แบบอักษรจะดาวน์โหลดเมื่อคุณเลือกเท่านั้น",
   "Mark as not started": "ทำเครื่องหมายว่ายังไม่เริ่ม",
   "Mark as in progress": "ทำเครื่องหมายว่ากำลังดำเนินการ",
   "Move to bucket…": "ย้ายไปยังบักเก็ต…",
-  "Delete task": "ลบงาน"
+  "Delete task": "ลบงาน",
+  "Rename bucket…": "เปลี่ยนชื่อบักเก็ต…",
+  "Bucket name": "ชื่อบักเก็ต",
+  "Rename": "เปลี่ยนชื่อ"
 }

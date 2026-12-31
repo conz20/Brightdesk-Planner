@@ -89,6 +89,35 @@
     pane.show('task', task ? 'Task details' : 'New task');
   }
 
+  // The right-click menu of a bucket heading. Delete asks the same question as the bucket's own delete button.
+  function openBucketMenu(event, bucketId) {
+    event.preventDefault();
+    const plan = ui().current();
+    const bucket = plan?.buckets.find(item => item.id === bucketId);
+    if (!bucket) return null;
+    const point = { getBoundingClientRect: () => ({ left: event.clientX, bottom: event.clientY }) };
+    const rename = async () => {
+      const name = await frame.ask('Bucket name', bucket.name, { action: 'Rename' });
+      if (name === null || !name.trim() || name.trim() === bucket.name) return;
+      ui().change((service, now) => service.renameBucket(now, bucketId, name));
+    };
+    return frame.menu(point, bucket.name, [
+      { caption: 'Add task', pick: () => openTask(null, bucketId) },
+      { caption: 'Rename bucket…', pick: () => void rename() },
+      ...(plan.buckets.length > 1
+        ? [
+            {
+              caption: 'Delete bucket',
+              pick: () => {
+                if (!window.confirm('Delete this bucket and move its tasks to another bucket?')) return;
+                ui().change((service, now) => service.deleteBucket(now, bucketId));
+              }
+            }
+          ]
+        : [])
+    ], 'planner-bucket-menu');
+  }
+
   // The right-click menu of a task card, with the quick changes of its details.
   function openCardMenu(event, task) {
     event.preventDefault();
@@ -458,6 +487,7 @@
       const add = make('button', { type: 'button', className: 'planner-add' }, [frame.icon('plus', 15), 'Add task']);
       add.addEventListener('click', () => openTask(null, column.dataset.bucketId));
       column.querySelector('header').after(add);
+      column.querySelector('header').addEventListener('contextmenu', event => openBucketMenu(event, column.dataset.bucketId));
       column.addEventListener('dragover', event => {
         if (event.dataTransfer.types.includes('application/x-brightdesk-task')) event.preventDefault();
       });
