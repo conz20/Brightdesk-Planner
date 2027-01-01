@@ -74,6 +74,8 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - The typing font is chosen only from fonts already on this computer, such as Noto Sans Thai, Noto Sans Arabic or Noto Sans JP. A free font that needs a download is only suggested by name; it is downloaded from the Brightdesk-Fonts catalogue only if the person chooses it.
 - `src/language-catalogue.json` lists 108 languages: the ones offered by [Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-deploying-languages-microsoft-365-apps) (all 95) and by [Google](https://support.google.com/accounts/answer/32047?hl=en) ([Docs](https://support.google.com/docs/answer/187189?hl=en)), plus Amharic, Burmese, Khmer and seven more kinds of English, which Brightdesk added, with the writing systems a font needs for each. Menus are shown in 65 of them so far (56 translated, such as Portuguese (Portugal) using the Brazilian wording, and 9 kinds of English); the other 43 show English menus until their translations are added. The catalogue marks each translated menu as machine-made and not yet checked by a native speaker. `src/language-detection.js` makes the choices and is tested in `tests/language-detection.test.js` and, in the real window, `tests/language-detection.e2e.test.js`.
 - Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
+- The days at the top of the month in Schedule are shown in the language you chose.
+- The Schedule and the printed calendar show their month in the chosen language, and subtasks, comments and tasks without a date are translated too.
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
 - When a file cannot be opened, a plain reason is shown in the chosen language, such as that the file is damaged or incomplete.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
@@ -183,6 +185,67 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 If Planner's own speech files cannot start, Brightdesk Voice takes over for English. It runs the Moonshine model in its own native host, which the installer carries in `native-host/dictation`, and hears the microphone itself, on this computer. `src/frame/speech-backup.js` decides when Voice may help: only for English, and not when the microphone is missing or not allowed. Copies without that folder, such as Intel Macs, keep Planner's own dictation only. Voice dictation was checked in Brightdesk Voice's own CI on Linux, Windows x64 and Apple Silicon macOS with synthetic speech; it has not been tried inside an installed Planner yet.
 
+## Keyboard shortcuts
+
+Press F1 (Fn+F1 on a Mac) to see this list while you work.
+
+| What it does | Mac | Windows | Linux |
+| --- | --- | --- | --- |
+| **Tasks** |  |  |  |
+| Add task | Cmd+N | Ctrl+N | Ctrl+N |
+| Open the details of this task | Option+I | Alt+I | Alt+I |
+| Mark as done or not done | Cmd+D | Ctrl+D | Ctrl+D |
+| Move to the next bucket | Cmd+Right | Ctrl+Right | Ctrl+Right |
+| Move to the bucket before | Cmd+Left | Ctrl+Left | Ctrl+Left |
+| Next task | Down | Down | Down |
+| Previous task | Up | Up | Up |
+| First task in the next bucket | Right | Right | Right |
+| First task in the bucket before | Left | Left | Left |
+| **Plans** |  |  |  |
+| New plan | Cmd+Shift+N | Ctrl+Shift+N | Ctrl+Shift+N |
+| Add bucket | Cmd+Shift+B | Ctrl+Shift+B | Ctrl+Shift+B |
+| Rename this plan | Fn+F2 | F2 | F2 |
+| Fields of this plan | Cmd+Shift+F | Ctrl+Shift+F | Ctrl+Shift+F |
+| Export | Cmd+Shift+X | Ctrl+Shift+X | Ctrl+Shift+X |
+| Change the chosen tasks | Cmd+Shift+M | Ctrl+Shift+M | Ctrl+Shift+M |
+| Delete the chosen tasks | Cmd+Fn+Delete | Ctrl+Delete | Ctrl+Delete |
+| Working days and holidays | Cmd+Shift+H | Ctrl+Shift+H | Ctrl+Shift+H |
+| Colour rules | Cmd+Shift+R | Ctrl+Shift+R | Ctrl+Shift+R |
+| Baselines | Cmd+Shift+L | Ctrl+Shift+L | Ctrl+Shift+L |
+| New portfolio | Cmd+Shift+P | Ctrl+Shift+P | Ctrl+Shift+P |
+| Open a Microsoft Project file | Cmd+Shift+O | Ctrl+Shift+O | Ctrl+Shift+O |
+| **View and find** |  |  |  |
+| Board | Cmd+1 | Ctrl+1 | Ctrl+1 |
+| Grid | Cmd+2 | Ctrl+2 | Ctrl+2 |
+| Schedule | Cmd+3 | Ctrl+3 | Ctrl+3 |
+| Charts | Cmd+4 | Ctrl+4 | Ctrl+4 |
+| Timeline | Cmd+5 | Ctrl+5 | Ctrl+5 |
+| Sprints | Cmd+6 | Ctrl+6 | Ctrl+6 |
+| People and workload | Cmd+7 | Ctrl+7 | Ctrl+7 |
+| Goals | Cmd+8 | Ctrl+8 | Ctrl+8 |
+| Search this plan | Cmd+F | Ctrl+F | Ctrl+F |
+| Email as text | Cmd+Shift+E | Ctrl+Shift+E | Ctrl+Shift+E |
+| **Everywhere** |  |  |  |
+| Save | Cmd+S | Ctrl+S | Ctrl+S |
+| Open a file | Cmd+O | Ctrl+O | Ctrl+O |
+| Print | Cmd+P | Ctrl+P | Ctrl+P |
+| Undo | Cmd+Z | Ctrl+Z | Ctrl+Z |
+| Redo | Cmd+Y | Ctrl+Y | Ctrl+Y |
+| Cut | Cmd+X | Ctrl+X | Ctrl+X |
+| Copy | Cmd+C | Ctrl+C | Ctrl+C |
+| Paste | Cmd+V | Ctrl+V | Ctrl+V |
+| Search for a command | Option+Q | Alt+Q | Alt+Q |
+| Show or hide the ribbon | Cmd+Fn+F1 | Ctrl+F1 | Ctrl+F1 |
+| Move to the next part of the window | Fn+F6 | F6 | F6 |
+| Move to the previous part of the window | Shift+Fn+F6 | Shift+F6 | Shift+F6 |
+| Save as, or export | Fn+F12 | F12 | F12 |
+| Close the window | Cmd+W | Ctrl+W | Ctrl+W |
+| Start or stop dictation | Option+\` | Alt+\` | Alt+\` |
+| Show this list | Fn+F1 | F1 | F1 |
+| Open File | No shortcut | Alt+F | Alt+F |
+
+Some Linux desktops also keep a few Alt and Ctrl+Alt keys for themselves. You can change those in the settings of the desktop.
+
 ## Current first-use workflows
 
 - Create and rename plans.
@@ -234,15 +297,11 @@ The private installer smoke-test scripts are shared verification tooling. Their 
 A platform is complete only after the matching current-version artifacts and SHA-256 records are verified, followed by actual install, first launch, upgrade, repair, uninstall and user-data-preservation checks on that platform. Wine compatibility checks must not be described as native Windows certification. No unverified platform is described as release-ready.
 
 
-### Opening Brightdesk Planner on a Mac for the first time
+### Brightdesk Planner on a Mac
 
-The Mac installers are not yet signed by Apple, so the first time you open Brightdesk Planner, macOS stops it and says it cannot check it for harmful software. Brightdesk works the same once it is open, including dictation. To open it the first time:
+The Mac installers are offered to customers once Apple has approved them and one has opened with no warning on a real Mac. Nobody is asked to change a security setting. macOS asks once for the microphone the first time you dictate.
 
-1. Open **System Settings** and click **Privacy & Security**.
-2. Scroll down to **Security**, find the message about Brightdesk Planner and click **Open Anyway**.
-3. Click **Open Anyway** again and enter your Mac password.
-
-After that, Brightdesk Planner opens normally every time. macOS asks once for the microphone the first time you dictate. Since macOS Sequoia, Control-clicking the product and choosing Open no longer gets past this check, so use the steps above. The same steps appear on the last screen of the Mac installer.
+A check for updates sends nothing about you, your work or your computer: `tests/update-privacy.test.js` checks this.
 
 ## Shared offline JSON storage
 
@@ -346,6 +405,12 @@ The English wording says "products" instead of "apps", like the other Brightdesk
 
 The installer includes the Brightdesk Voice engine, which is compiled during the build. On Linux that needs the ALSA sound headers: `sudo apt-get install pkg-config libasound2-dev`. The installer workflows now install them first. They are needed only to build the installer, not to use it.
 
+### Mac install window and Linux software centres
+
+The `.dmg` opens a window in the colours of the Brightdesk Planner icon. `scripts/make-mac-window.js` draws only the background, from `installer/mac-window/layout.js`; the icon in the window is the product's own. The window still needs to be looked at on a real Mac.
+
+`installer/linux/org.brightdesk.planner.metainfo.xml` is what Linux software centres show about Brightdesk Planner. The `.deb` puts it in place. Screenshots and the release date are added when the first version is published.
+
 ### Installer icon
 
 The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/planner.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer. The small Brightdesk logo, `assets/branding/mark.svg`, matches the new Brightdesk Office Suite icon: the same four panels on a deep ink tile. The 16 and 32 pixel Mac icons are stored in macOS's classic colour and mask form, because macOS can misread PNG pictures at those sizes. `tests/installer-icon.test.js` checks this, and the daily Mac job asks macOS itself to open every size.
@@ -358,7 +423,7 @@ Opening the program while it is already open now shows the open window. Two copi
 
 ### Views and font boxes in a narrow window
 
-When the window is too narrow for one line, the views and the font boxes use two or three lines instead of going under the open task pane or off the edge. `tests/planner-heading-fits.test.js` checks this.
+When the window is too narrow for one line, the views and the font boxes use more lines instead of going under the open task pane or off the edge. The views' own names are longer in many languages, so they can take two lines themselves. `tests/planner-heading-fits.test.js` checks this.
 
 ### Readable text
 
@@ -410,6 +475,10 @@ The test runs Planner from its source code.
 - OF-012: a plan in the shape the first Planner saved opens, shows on the board and schedule, takes a start date and keeps it through another restart. Planner has no separate migration step, so an interrupted migration is **not run**, and no earlier release exists to upgrade from.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file, and that the Save-window answer gives each download only the file chosen for it, cancels any other and notes how each ended. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
+
+## The former Suite
+
+Brightdesk Planner is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Planner still opens.
 
 ## While the window opens
 
