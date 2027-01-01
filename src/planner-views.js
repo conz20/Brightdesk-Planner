@@ -6,6 +6,8 @@
 })(typeof window === 'undefined' ? globalThis : window, () => {
   'use strict';
 
+  const monthTitle = typeof require === 'function' ? require('./month-title.js') : globalThis.BrightdeskMonthTitle;
+
   const STATES = [
     ['not-started', 'Not started'],
     ['in-progress', 'In progress'],
@@ -286,10 +288,7 @@ html.bd-planner .planner-undated p { margin: 0; font-size: 12.5px; }
       return button;
     };
     const shift = by => new Date(Date.UTC(year, number - 1 + by, 1)).toISOString().slice(0, 7);
-    const title = new Date(year, number - 1, 1).toLocaleDateString(undefined, {
-      month: 'long',
-      year: 'numeric'
-    });
+    const title = monthTitle.title(year, number);
     const aside = make('aside', { className: 'planner-undated' }, [
       make('h3', { text: 'Unscheduled tasks' }),
       ...(unscheduled.length ? unscheduled.map(chip) : [make('p', { text: 'Every task has a date.' })])
