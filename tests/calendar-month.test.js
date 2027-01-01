@@ -52,7 +52,30 @@ const WORDS = [
   "Tasks",
   "Repeats",
   "Every week",
-  "Every month"
+  "Every month",
+  "Find a shortcut",
+  "Open a tab",
+  "Everywhere",
+  "Open a file",
+  "Search for a command",
+  "Show or hide the ribbon",
+  "Move to the next part of the window",
+  "Move to the previous part of the window",
+  "Save as, or export",
+  "Close the window",
+  "Start or stop dictation",
+  "Dictation could not start.",
+  "Not saved",
+  "Task",
+  "Open the details of this task",
+  "Mark as done or not done",
+  "Next task",
+  "Previous task",
+  "Chosen tasks",
+  "View and find",
+  "New checklist item",
+  "Change…",
+  "History"
 ];
 
 test('the month title follows the chosen language, on every computer', () => {
