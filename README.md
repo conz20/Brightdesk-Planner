@@ -183,6 +183,67 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 If Planner's own speech files cannot start, Brightdesk Voice takes over for English. It runs the Moonshine model in its own native host, which the installer carries in `native-host/dictation`, and hears the microphone itself, on this computer. `src/frame/speech-backup.js` decides when Voice may help: only for English, and not when the microphone is missing or not allowed. Copies without that folder, such as Intel Macs, keep Planner's own dictation only. Voice dictation was checked in Brightdesk Voice's own CI on Linux, Windows x64 and Apple Silicon macOS with synthetic speech; it has not been tried inside an installed Planner yet.
 
+## Keyboard shortcuts
+
+Press F1 (Fn+F1 on a Mac) to see this list while you work.
+
+| What it does | Mac | Windows | Linux |
+| --- | --- | --- | --- |
+| **Tasks** |  |  |  |
+| Add task | Cmd+N | Ctrl+N | Ctrl+N |
+| Open the details of this task | Option+I | Alt+I | Alt+I |
+| Mark as done or not done | Cmd+D | Ctrl+D | Ctrl+D |
+| Move to the next bucket | Cmd+Right | Ctrl+Right | Ctrl+Right |
+| Move to the bucket before | Cmd+Left | Ctrl+Left | Ctrl+Left |
+| Next task | Down | Down | Down |
+| Previous task | Up | Up | Up |
+| First task in the next bucket | Right | Right | Right |
+| First task in the bucket before | Left | Left | Left |
+| **Plans** |  |  |  |
+| New plan | Cmd+Shift+N | Ctrl+Shift+N | Ctrl+Shift+N |
+| Add bucket | Cmd+Shift+B | Ctrl+Shift+B | Ctrl+Shift+B |
+| Rename this plan | Fn+F2 | F2 | F2 |
+| Fields of this plan | Cmd+Shift+F | Ctrl+Shift+F | Ctrl+Shift+F |
+| Export | Cmd+Shift+X | Ctrl+Shift+X | Ctrl+Shift+X |
+| Change the chosen tasks | Cmd+Shift+M | Ctrl+Shift+M | Ctrl+Shift+M |
+| Delete the chosen tasks | Cmd+Fn+Delete | Ctrl+Delete | Ctrl+Delete |
+| Working days and holidays | Cmd+Shift+H | Ctrl+Shift+H | Ctrl+Shift+H |
+| Colour rules | Cmd+Shift+R | Ctrl+Shift+R | Ctrl+Shift+R |
+| Baselines | Cmd+Shift+L | Ctrl+Shift+L | Ctrl+Shift+L |
+| New portfolio | Cmd+Shift+P | Ctrl+Shift+P | Ctrl+Shift+P |
+| Open a Microsoft Project file | Cmd+Shift+O | Ctrl+Shift+O | Ctrl+Shift+O |
+| **View and find** |  |  |  |
+| Board | Cmd+1 | Ctrl+1 | Ctrl+1 |
+| Grid | Cmd+2 | Ctrl+2 | Ctrl+2 |
+| Schedule | Cmd+3 | Ctrl+3 | Ctrl+3 |
+| Charts | Cmd+4 | Ctrl+4 | Ctrl+4 |
+| Timeline | Cmd+5 | Ctrl+5 | Ctrl+5 |
+| Sprints | Cmd+6 | Ctrl+6 | Ctrl+6 |
+| People and workload | Cmd+7 | Ctrl+7 | Ctrl+7 |
+| Goals | Cmd+8 | Ctrl+8 | Ctrl+8 |
+| Search this plan | Cmd+F | Ctrl+F | Ctrl+F |
+| Email as text | Cmd+Shift+E | Ctrl+Shift+E | Ctrl+Shift+E |
+| **Everywhere** |  |  |  |
+| Save | Cmd+S | Ctrl+S | Ctrl+S |
+| Open a file | Cmd+O | Ctrl+O | Ctrl+O |
+| Print | Cmd+P | Ctrl+P | Ctrl+P |
+| Undo | Cmd+Z | Ctrl+Z | Ctrl+Z |
+| Redo | Cmd+Y | Ctrl+Y | Ctrl+Y |
+| Cut | Cmd+X | Ctrl+X | Ctrl+X |
+| Copy | Cmd+C | Ctrl+C | Ctrl+C |
+| Paste | Cmd+V | Ctrl+V | Ctrl+V |
+| Search for a command | Option+Q | Alt+Q | Alt+Q |
+| Show or hide the ribbon | Cmd+Fn+F1 | Ctrl+F1 | Ctrl+F1 |
+| Move to the next part of the window | Fn+F6 | F6 | F6 |
+| Move to the previous part of the window | Shift+Fn+F6 | Shift+F6 | Shift+F6 |
+| Save as, or export | Fn+F12 | F12 | F12 |
+| Close the window | Cmd+W | Ctrl+W | Ctrl+W |
+| Start or stop dictation | Option+\` | Alt+\` | Alt+\` |
+| Show this list | Fn+F1 | F1 | F1 |
+| Open File | No shortcut | Alt+F | Alt+F |
+
+Some Linux desktops also keep a few Alt and Ctrl+Alt keys for themselves. You can change those in the settings of the desktop.
+
 ## Current first-use workflows
 
 - Create and rename plans.
