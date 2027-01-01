@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What Linux software centres show about Brightdesk Planner. Check changes with: appstreamcli validate -->
+<component type="desktop-application">
+  <id>org.brightdesk.planner</id>
+  <name>Brightdesk Planner</name>
+  <summary>Plan projects and schedules offline</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.brightdesk">
+    <name>Brightdesk</name>
+  </developer>
+  <description>
+    <p>Brightdesk Planner plans projects, boards and schedules on your own computer. It works without the internet and without an account.</p>
+    <ul>
+      <li>Plan with boards, schedules and priorities</li>
+      <li>Follow the progress of each project</li>
+      <li>Dictate with speech recognition that stays on your computer</li>
+    </ul>
+    <p>Your files stay on your computer. There are no advertisements and nothing is recorded about how you use it.</p>
+  </description>
+  <launchable type="desktop-id">org.brightdesk.planner.desktop</launchable>
+  <categories>
+    <category>Office</category>
+    <category>ProjectManagement</category>
+  </categories>
+  <url type="homepage">https://github.com/conz20/Brightdesk-Planner</url>
+  <url type="bugtracker">https://github.com/conz20/Brightdesk-Planner/issues</url>
+  <url type="vcs-browser">https://github.com/conz20/Brightdesk-Planner</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#628dfb</color>
+    <color type="primary" scheme_preference="dark">#2b52c0</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+</component>

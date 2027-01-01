@@ -60,7 +60,7 @@ An existing Rust crate or passing Cargo tests does not prove that Planner uses R
 
 ## Packaged Rust evidence, 20 December 2026
 
-Commit `ed02f883469952b2bad54d4cbbf411b760675322`, Node.js 26.14.0, Rust 1.100.1, Electron 45.8.0, GitHub-hosted runners.
+Commit `ed02f883469952b2bad54d4cbbf411b760675322`, Node.js 26.14.0, Rust 1.101.0, Electron 45.8.0, GitHub-hosted runners.
 
 | Build | Result | Rust inside the packaged program |
 | --- | --- | --- |
@@ -111,3 +111,10 @@ Branch `fix/typing-before-fonts-2027-01-01`.
 - **What changed:** the language is set first, then the work is drawn, then the fonts are read. The work is not drawn again when they arrive, so typing is not interrupted.
 - **Test:** `tests/slow-start.e2e.test.js` holds the list of fonts back and types meanwhile. It fails without the change and passes with it (Linux x86_64 container, Node.js 26.15.1).
 - **Windows and macOS:** outstanding until the offline checks have run there with this change.
+
+## Update checks send no identifier, 1 January 2027
+
+- **What was wrong:** the update library adds a lasting random number for each computer to every update check, and Brightdesk Planner did not stop it. That breaks section 4 of the contract.
+- **What changed:** every computer now sends the same word. `tests/update-privacy.test.js` runs the real library and reads the headers it would send.
+- **Also:** the steps for getting past a macOS security warning are gone from the install window, the installer's last screen and the README (owner's decision, 1 January 2027).
+- **Checked on Linux x86_64, Node.js 26.15.1.** An installed copy, Windows and macOS: outstanding.

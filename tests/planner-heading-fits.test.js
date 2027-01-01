@@ -36,3 +36,12 @@ for (const [state, pane, extra] of [['closed', '', 0], ['open', '.has-pane ', 29
     assert.deepEqual(middle, { from: 1374 + extra, to: 1510 + extra });
   });
 }
+
+test('the views themselves go onto more lines, because their names are longer in many languages', () => {
+  // In French, Tamil, Greek and others the eight views alone are wider than the room beside the task pane.
+  assert.match(always, /html\.bd-planner \.planner-views \{ flex: 1 1 auto; flex-wrap: wrap; min-width: 0; \}/);
+});
+
+test('the font boxes stack when both together are wider than the line', () => {
+  assert.match(always, /html\.bd-planner \.planner-fonts \{ display: flex; flex-wrap: wrap; align-items: center; gap: 18px; row-gap: 8px; \}/);
+});
