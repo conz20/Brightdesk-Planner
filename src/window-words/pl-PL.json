@@ -713,5 +713,8 @@
   "Mark as done or not done": "Oznacz jako zrobione lub niezrobione",
   "Next task": "Następne zadanie",
   "Previous task": "Poprzednie zadanie",
-  "View and find": "Widok i szukanie"
+  "View and find": "Widok i szukanie",
+  "No tasks yet": "Nie ma jeszcze zadań",
+  "No matching tasks": "Brak pasujących zadań",
+  "Delete this task?": "Usunąć to zadanie?"
 }

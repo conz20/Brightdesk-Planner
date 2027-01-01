@@ -713,5 +713,8 @@
   "Mark as done or not done": "סימון כבוצע או כלא בוצע",
   "Next task": "המשימה הבאה",
   "Previous task": "המשימה הקודמת",
-  "View and find": "תצוגה וחיפוש"
+  "View and find": "תצוגה וחיפוש",
+  "No tasks yet": "אין עדיין משימות",
+  "No matching tasks": "אין משימות תואמות",
+  "Delete this task?": "למחוק את המשימה הזו?"
 }

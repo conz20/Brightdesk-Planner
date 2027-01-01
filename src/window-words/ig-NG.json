@@ -713,5 +713,8 @@
   "Mark as done or not done": "Kaa akara dị ka emere ma ọ bụ emeghị",
   "Next task": "Ọrụ ọzọ",
   "Previous task": "Ọrụ gara aga",
-  "View and find": "Lelee ma chọta"
+  "View and find": "Lelee ma chọta",
+  "No tasks yet": "Enwebeghị ọrụ",
+  "No matching tasks": "Enweghị ọrụ dabara",
+  "Delete this task?": "Hichapụ ọrụ a?"
 }

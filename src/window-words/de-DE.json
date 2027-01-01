@@ -713,5 +713,8 @@
   "Mark as done or not done": "Als erledigt oder nicht erledigt markieren",
   "Next task": "Nächste Aufgabe",
   "Previous task": "Vorherige Aufgabe",
-  "View and find": "Ansehen und suchen"
+  "View and find": "Ansehen und suchen",
+  "No tasks yet": "Noch keine Aufgaben",
+  "No matching tasks": "Keine passenden Aufgaben",
+  "Delete this task?": "Diese Aufgabe löschen?"
 }

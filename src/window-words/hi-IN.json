@@ -713,5 +713,8 @@
   "Mark as done or not done": "पूरा या अधूरा चिह्नित करें",
   "Next task": "अगला कार्य",
   "Previous task": "पिछला कार्य",
-  "View and find": "देखें और खोजें"
+  "View and find": "देखें और खोजें",
+  "No tasks yet": "अभी कोई कार्य नहीं है",
+  "No matching tasks": "कोई मेल खाता कार्य नहीं",
+  "Delete this task?": "यह कार्य हटाएँ?"
 }

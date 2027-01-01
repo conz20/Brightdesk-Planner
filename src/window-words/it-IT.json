@@ -713,5 +713,8 @@
   "Mark as done or not done": "Segna come completata o no",
   "Next task": "Attività successiva",
   "Previous task": "Attività precedente",
-  "View and find": "Visualizza e cerca"
+  "View and find": "Visualizza e cerca",
+  "No tasks yet": "Ancora nessuna attività",
+  "No matching tasks": "Nessuna attività corrispondente",
+  "Delete this task?": "Eliminare questa attività?"
 }

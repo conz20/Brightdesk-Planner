@@ -713,5 +713,8 @@
   "Mark as done or not done": "Σήμανση ως έγινε ή δεν έγινε",
   "Next task": "Επόμενη εργασία",
   "Previous task": "Προηγούμενη εργασία",
-  "View and find": "Προβολή και εύρεση"
+  "View and find": "Προβολή και εύρεση",
+  "No tasks yet": "Δεν υπάρχουν ακόμη εργασίες",
+  "No matching tasks": "Καμία εργασία δεν ταιριάζει",
+  "Delete this task?": "Να διαγραφεί αυτή η εργασία;"
 }

@@ -713,5 +713,8 @@
   "Mark as done or not done": "Merkitse valmiiksi tai keskeneräiseksi",
   "Next task": "Seuraava tehtävä",
   "Previous task": "Edellinen tehtävä",
-  "View and find": "Näytä ja etsi"
+  "View and find": "Näytä ja etsi",
+  "No tasks yet": "Ei vielä tehtäviä",
+  "No matching tasks": "Ei vastaavia tehtäviä",
+  "Delete this task?": "Poistetaanko tämä tehtävä?"
 }

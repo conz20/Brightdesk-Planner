@@ -713,5 +713,8 @@
   "Mark as done or not done": "완료 또는 미완료로 표시",
   "Next task": "다음 작업",
   "Previous task": "이전 작업",
-  "View and find": "보기와 찾기"
+  "View and find": "보기와 찾기",
+  "No tasks yet": "아직 작업이 없습니다",
+  "No matching tasks": "일치하는 작업이 없습니다",
+  "Delete this task?": "이 작업을 삭제할까요?"
 }

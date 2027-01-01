@@ -713,5 +713,8 @@
   "Mark as done or not done": "Đánh dấu xong hoặc chưa xong",
   "Next task": "Việc tiếp theo",
   "Previous task": "Việc trước",
-  "View and find": "Xem và tìm"
+  "View and find": "Xem và tìm",
+  "No tasks yet": "Chưa có công việc nào",
+  "No matching tasks": "Không có công việc nào phù hợp",
+  "Delete this task?": "Xóa công việc này?"
 }

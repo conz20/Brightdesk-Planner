@@ -713,5 +713,8 @@
   "Mark as done or not done": "Merk som fullført eller ikke fullført",
   "Next task": "Neste oppgave",
   "Previous task": "Forrige oppgave",
-  "View and find": "Vis og søk"
+  "View and find": "Vis og søk",
+  "No tasks yet": "Ingen oppgaver ennå",
+  "No matching tasks": "Ingen samsvarende oppgaver",
+  "Delete this task?": "Vil du slette denne oppgaven?"
 }

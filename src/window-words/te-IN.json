@@ -713,5 +713,8 @@
   "Mark as done or not done": "పూర్తయినట్లు లేదా పూర్తి కానట్లు గుర్తించు",
   "Next task": "తదుపరి పని",
   "Previous task": "మునుపటి పని",
-  "View and find": "వీక్షించండి మరియు కనుగొనండి"
+  "View and find": "వీక్షించండి మరియు కనుగొనండి",
+  "No tasks yet": "ఇంకా పనులు లేవు",
+  "No matching tasks": "సరిపోలే పనులు లేవు",
+  "Delete this task?": "ఈ పనిని తొలగించాలా?"
 }

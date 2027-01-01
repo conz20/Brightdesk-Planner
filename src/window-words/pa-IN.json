@@ -713,5 +713,8 @@
   "Mark as done or not done": "ਹੋ ਗਿਆ ਜਾਂ ਨਹੀਂ ਹੋਇਆ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ",
   "Next task": "ਅਗਲਾ ਕੰਮ",
   "Previous task": "ਪਿਛਲਾ ਕੰਮ",
-  "View and find": "ਦੇਖੋ ਅਤੇ ਲੱਭੋ"
+  "View and find": "ਦੇਖੋ ਅਤੇ ਲੱਭੋ",
+  "No tasks yet": "ਅਜੇ ਕੋਈ ਕਾਰਜ ਨਹੀਂ",
+  "No matching tasks": "ਮੇਲ ਖਾਂਦਾ ਕੋਈ ਕਾਰਜ ਨਹੀਂ",
+  "Delete this task?": "ਇਹ ਕਾਰਜ ਮਿਟਾਉਣਾ ਹੈ?"
 }

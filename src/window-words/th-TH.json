@@ -713,5 +713,8 @@
   "Mark as done or not done": "ทำเครื่องหมายว่าเสร็จหรือยังไม่เสร็จ",
   "Next task": "งานถัดไป",
   "Previous task": "งานก่อนหน้า",
-  "View and find": "มุมมองและการค้นหา"
+  "View and find": "มุมมองและการค้นหา",
+  "No tasks yet": "ยังไม่มีงาน",
+  "No matching tasks": "ไม่มีงานที่ตรงกัน",
+  "Delete this task?": "ลบงานนี้หรือไม่"
 }

@@ -713,5 +713,8 @@
   "Mark as done or not done": "وضع علامة منجزة أو غير منجزة",
   "Next task": "المهمة التالية",
   "Previous task": "المهمة السابقة",
-  "View and find": "العرض والبحث"
+  "View and find": "العرض والبحث",
+  "No tasks yet": "لا توجد مهام بعد",
+  "No matching tasks": "لا توجد مهام مطابقة",
+  "Delete this task?": "هل تريد حذف هذه المهمة؟"
 }

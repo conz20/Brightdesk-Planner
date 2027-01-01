@@ -713,5 +713,8 @@
   "Mark as done or not done": "सकियो वा नसकियो भनी चिह्न लगाउनुहोस्",
   "Next task": "अर्को कार्य",
   "Previous task": "अघिल्लो कार्य",
-  "View and find": "हेर्नुहोस् र खोज्नुहोस्"
+  "View and find": "हेर्नुहोस् र खोज्नुहोस्",
+  "No tasks yet": "अहिलेसम्म कुनै कार्य छैन",
+  "No matching tasks": "मिल्ने कुनै कार्य छैन",
+  "Delete this task?": "यो कार्य मेटाउने हो?"
 }

@@ -713,5 +713,8 @@
   "Mark as done or not done": "Позначити як виконане чи невиконане",
   "Next task": "Наступне завдання",
   "Previous task": "Попереднє завдання",
-  "View and find": "Перегляд і пошук"
+  "View and find": "Перегляд і пошук",
+  "No tasks yet": "Завдань поки немає",
+  "No matching tasks": "Немає відповідних завдань",
+  "Delete this task?": "Видалити це завдання?"
 }

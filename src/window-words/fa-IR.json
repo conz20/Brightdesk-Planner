@@ -713,5 +713,8 @@
   "Mark as done or not done": "علامت‌گذاری به‌عنوان انجام‌شده یا انجام‌نشده",
   "Next task": "کار بعدی",
   "Previous task": "کار قبلی",
-  "View and find": "نما و یافتن"
+  "View and find": "نما و یافتن",
+  "No tasks yet": "هنوز کاری وجود ندارد",
+  "No matching tasks": "هیچ کاری مطابقت ندارد",
+  "Delete this task?": "این کار حذف شود؟"
 }

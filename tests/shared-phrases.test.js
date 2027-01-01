@@ -8,6 +8,9 @@ const path = require('node:path');
 
 const folder = path.join(__dirname, '..', 'src', 'window-words');
 const PHRASES = [
+  "No tasks yet",
+  "No matching tasks",
+  "Delete this task?",
   "Write a comment",
   "No template matches this search. Try another word, or start with an empty one above.",
   "Not saved",

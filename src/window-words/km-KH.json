@@ -713,5 +713,8 @@
   "Mark as done or not done": "សម្គាល់ថារួចរាល់ ឬមិនទាន់រួចរាល់",
   "Next task": "កិច្ចការបន្ទាប់",
   "Previous task": "កិច្ចការមុន",
-  "View and find": "មើល និងស្វែងរក"
+  "View and find": "មើល និងស្វែងរក",
+  "No tasks yet": "មិនទាន់មានកិច្ចការទេ",
+  "No matching tasks": "គ្មានកិច្ចការដែលត្រូវគ្នាទេ",
+  "Delete this task?": "លុបកិច្ចការនេះឬ?"
 }

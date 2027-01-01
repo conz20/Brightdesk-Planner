@@ -713,5 +713,8 @@
   "Mark as done or not done": "නිම කළ හෝ නිම නොකළ ලෙස සලකුණු කරන්න",
   "Next task": "ඊළඟ කාර්යය",
   "Previous task": "පෙර කාර්යය",
-  "View and find": "බලන්න සහ සොයන්න"
+  "View and find": "බලන්න සහ සොයන්න",
+  "No tasks yet": "තවම කාර්ය නැත",
+  "No matching tasks": "ගැළපෙන කාර්ය නැත",
+  "Delete this task?": "මෙම කාර්යය මකන්නද?"
 }

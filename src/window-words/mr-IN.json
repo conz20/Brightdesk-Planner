@@ -713,5 +713,8 @@
   "Mark as done or not done": "झाले किंवा न झाले म्हणून खूण करा",
   "Next task": "पुढील कार्य",
   "Previous task": "मागील कार्य",
-  "View and find": "पाहा आणि शोधा"
+  "View and find": "पाहा आणि शोधा",
+  "No tasks yet": "अजून कोणतेही कार्य नाही",
+  "No matching tasks": "जुळणारे कार्य नाही",
+  "Delete this task?": "हे कार्य हटवायचे?"
 }

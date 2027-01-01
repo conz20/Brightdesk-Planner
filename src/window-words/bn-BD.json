@@ -713,5 +713,8 @@
   "Mark as done or not done": "সম্পন্ন বা অসম্পন্ন হিসেবে চিহ্নিত করুন",
   "Next task": "পরের কাজ",
   "Previous task": "আগের কাজ",
-  "View and find": "দেখা ও খোঁজা"
+  "View and find": "দেখা ও খোঁজা",
+  "No tasks yet": "এখনো কোনো কাজ নেই",
+  "No matching tasks": "মেলে এমন কোনো কাজ নেই",
+  "Delete this task?": "এই কাজটি মুছবেন?"
 }

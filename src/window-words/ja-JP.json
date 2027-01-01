@@ -713,5 +713,8 @@
   "Mark as done or not done": "完了または未完了にする",
   "Next task": "次のタスク",
   "Previous task": "前のタスク",
-  "View and find": "表示と検索"
+  "View and find": "表示と検索",
+  "No tasks yet": "タスクはまだありません",
+  "No matching tasks": "一致するタスクはありません",
+  "Delete this task?": "このタスクを削除しますか？"
 }

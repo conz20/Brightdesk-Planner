@@ -713,5 +713,8 @@
   "Mark as done or not done": "Tandakan sebagai siap atau belum",
   "Next task": "Tugasan seterusnya",
   "Previous task": "Tugasan sebelumnya",
-  "View and find": "Lihat dan cari"
+  "View and find": "Lihat dan cari",
+  "No tasks yet": "Belum ada tugasan",
+  "No matching tasks": "Tiada tugasan yang sepadan",
+  "Delete this task?": "Padam tugasan ini?"
 }

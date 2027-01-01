@@ -713,5 +713,8 @@
   "Mark as done or not done": "标记为已完成或未完成",
   "Next task": "下一个任务",
   "Previous task": "上一个任务",
-  "View and find": "查看和查找"
+  "View and find": "查看和查找",
+  "No tasks yet": "还没有任务",
+  "No matching tasks": "没有匹配的任务",
+  "Delete this task?": "要删除此任务吗？"
 }

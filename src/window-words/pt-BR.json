@@ -713,5 +713,8 @@
   "Mark as done or not done": "Marcar como concluída ou não",
   "Next task": "Próxima tarefa",
   "Previous task": "Tarefa anterior",
-  "View and find": "Exibir e localizar"
+  "View and find": "Exibir e localizar",
+  "No tasks yet": "Ainda não há tarefas",
+  "No matching tasks": "Nenhuma tarefa correspondente",
+  "Delete this task?": "Excluir esta tarefa?"
 }

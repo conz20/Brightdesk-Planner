@@ -713,5 +713,8 @@
   "Mark as done or not done": "முடிந்தது அல்லது முடியவில்லை எனக் குறி",
   "Next task": "அடுத்த பணி",
   "Previous task": "முந்தைய பணி",
-  "View and find": "பார்வையும் தேடலும்"
+  "View and find": "பார்வையும் தேடலும்",
+  "No tasks yet": "இன்னும் பணிகள் இல்லை",
+  "No matching tasks": "பொருந்தும் பணிகள் இல்லை",
+  "Delete this task?": "இந்தப் பணியை நீக்கவா?"
 }

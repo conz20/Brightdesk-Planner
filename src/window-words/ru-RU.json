@@ -713,5 +713,8 @@
   "Mark as done or not done": "Отметить как выполненную или нет",
   "Next task": "Следующая задача",
   "Previous task": "Предыдущая задача",
-  "View and find": "Просмотр и поиск"
+  "View and find": "Просмотр и поиск",
+  "No tasks yet": "Задач пока нет",
+  "No matching tasks": "Нет подходящих задач",
+  "Delete this task?": "Удалить эту задачу?"
 }

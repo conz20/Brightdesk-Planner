@@ -713,5 +713,8 @@
   "Mark as done or not done": "標示為已完成或未完成",
   "Next task": "下一個工作",
   "Previous task": "上一個工作",
-  "View and find": "檢視和尋找"
+  "View and find": "檢視和尋找",
+  "No tasks yet": "還沒有工作",
+  "No matching tasks": "沒有符合的工作",
+  "Delete this task?": "要刪除此工作嗎？"
 }

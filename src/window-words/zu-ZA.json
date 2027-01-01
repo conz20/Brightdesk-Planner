@@ -713,5 +713,8 @@
   "Mark as done or not done": "Maka njengokwenziwe noma okungenziwanga",
   "Next task": "Umsebenzi olandelayo",
   "Previous task": "Umsebenzi owedlule",
-  "View and find": "Buka futhi uthole"
+  "View and find": "Buka futhi uthole",
+  "No tasks yet": "Ayikho imisebenzi okwamanje",
+  "No matching tasks": "Ayikho imisebenzi ehambisanayo",
+  "Delete this task?": "Sula lo msebenzi?"
 }

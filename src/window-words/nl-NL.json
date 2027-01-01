@@ -713,5 +713,8 @@
   "Mark as done or not done": "Markeren als klaar of niet klaar",
   "Next task": "Volgende taak",
   "Previous task": "Vorige taak",
-  "View and find": "Bekijken en zoeken"
+  "View and find": "Bekijken en zoeken",
+  "No tasks yet": "Nog geen taken",
+  "No matching tasks": "Geen overeenkomende taken",
+  "Delete this task?": "Deze taak verwijderen?"
 }

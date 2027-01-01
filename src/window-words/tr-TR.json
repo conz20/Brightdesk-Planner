@@ -713,5 +713,8 @@
   "Mark as done or not done": "Yapıldı veya yapılmadı olarak işaretle",
   "Next task": "Sonraki görev",
   "Previous task": "Önceki görev",
-  "View and find": "Görüntüle ve bul"
+  "View and find": "Görüntüle ve bul",
+  "No tasks yet": "Henüz görev yok",
+  "No matching tasks": "Eşleşen görev yok",
+  "Delete this task?": "Bu görev silinsin mi?"
 }

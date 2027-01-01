@@ -713,5 +713,8 @@
   "Mark as done or not done": "Označiť ako hotové alebo nehotové",
   "Next task": "Ďalšia úloha",
   "Previous task": "Predchádzajúca úloha",
-  "View and find": "Zobrazenie a hľadanie"
+  "View and find": "Zobrazenie a hľadanie",
+  "No tasks yet": "Zatiaľ žiadne úlohy",
+  "No matching tasks": "Žiadne zodpovedajúce úlohy",
+  "Delete this task?": "Odstrániť túto úlohu?"
 }

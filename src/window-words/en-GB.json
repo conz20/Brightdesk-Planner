@@ -713,5 +713,8 @@
   "Mark as done or not done": "Mark as done or not done",
   "Next task": "Next task",
   "Previous task": "Previous task",
-  "View and find": "View and find"
+  "View and find": "View and find",
+  "No tasks yet": "No tasks yet",
+  "No matching tasks": "No matching tasks",
+  "Delete this task?": "Delete this task?"
 }

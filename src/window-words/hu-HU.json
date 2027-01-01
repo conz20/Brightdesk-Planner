@@ -713,5 +713,8 @@
   "Mark as done or not done": "Megjelölés készként vagy nem készként",
   "Next task": "Következő feladat",
   "Previous task": "Előző feladat",
-  "View and find": "Nézet és keresés"
+  "View and find": "Nézet és keresés",
+  "No tasks yet": "Még nincsenek feladatok",
+  "No matching tasks": "Nincs megfelelő feladat",
+  "Delete this task?": "Törli ezt a feladatot?"
 }

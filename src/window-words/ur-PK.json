@@ -713,5 +713,8 @@
   "Mark as done or not done": "مکمل یا نامکمل نشان زد کریں",
   "Next task": "اگلا کام",
   "Previous task": "پچھلا کام",
-  "View and find": "منظر اور تلاش"
+  "View and find": "منظر اور تلاش",
+  "No tasks yet": "ابھی کوئی کام نہیں",
+  "No matching tasks": "کوئی مماثل کام نہیں",
+  "Delete this task?": "یہ کام حذف کریں؟"
 }

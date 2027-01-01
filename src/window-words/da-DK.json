@@ -713,5 +713,8 @@
   "Mark as done or not done": "Markér som udført eller ikke udført",
   "Next task": "Næste opgave",
   "Previous task": "Forrige opgave",
-  "View and find": "Vis og find"
+  "View and find": "Vis og find",
+  "No tasks yet": "Ingen opgaver endnu",
+  "No matching tasks": "Ingen opgaver passer",
+  "Delete this task?": "Vil du slette denne opgave?"
 }

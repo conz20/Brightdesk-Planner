@@ -713,5 +713,8 @@
   "Mark as done or not done": "Yi alamar an yi ko ba a yi ba",
   "Next task": "Aiki na gaba",
   "Previous task": "Aikin baya",
-  "View and find": "Gani da nema"
+  "View and find": "Gani da nema",
+  "No tasks yet": "Babu ayyuka tukuna",
+  "No matching tasks": "Babu ayyukan da suka dace",
+  "Delete this task?": "A goge wannan aikin?"
 }

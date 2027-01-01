@@ -713,5 +713,8 @@
   "Mark as done or not done": "ပြီး သို့မဟုတ် မပြီးအဖြစ် မှတ်ရန်",
   "Next task": "နောက်တာဝန်",
   "Previous task": "ယခင်တာဝန်",
-  "View and find": "ကြည့်ခြင်းနှင့် ရှာခြင်း"
+  "View and find": "ကြည့်ခြင်းနှင့် ရှာခြင်း",
+  "No tasks yet": "လုပ်ငန်းများ မရှိသေးပါ",
+  "No matching tasks": "ကိုက်ညီသော လုပ်ငန်း မရှိပါ",
+  "Delete this task?": "ဤလုပ်ငန်းကို ဖျက်မလား။"
 }
