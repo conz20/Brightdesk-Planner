@@ -10,7 +10,8 @@
 //          charts; priority and progress filters and search; dictation with the bundled speech model
 //   OF-004 a Microsoft Project file opened through the product's own file field, searched, and the plan made
 //          into CSV locally; the plan exported through Plan tools > Export and the system's Save window, and the
-//          CSV file read back from disk
+//          CSV file read back from disk; the plan saved as a PDF through File > Export and the system's Save
+//          window, and the PDF file read back from disk
 //   OF-005 the last change cut half way through its write in the local storage journal, and a language file cut
 //          half way through its write: the last complete state opens, and a new save works and lasts
 //   OF-007 the update check and an optional font download fail cleanly while work carries on and saves
@@ -58,6 +59,36 @@ function answerSaveWindows(electron, chosen) {
     });
   };
   downloads.on('will-download', store.listener);
+  return true;
+}
+
+// Answers the system's Save window that Planner opens with dialog.showSaveDialog (File > Export > PDF document writes
+// the file itself, so it is not a download). It runs in the program's main process through Node's inspector
+// (--inspect), so nothing in Brightdesk Planner is changed for the test. Each chosen file answers one window, in
+// order; any other window is cancelled. Every window asked for is noted, so the check sees what Planner really asked.
+function answerSaveDialogs(electron, chosen) {
+  const { dialog } = electron;
+  const store = (globalThis.brightdeskTestDialogs ||= { own: dialog.showSaveDialog });
+  store.asked = [];
+  const queue = [...(chosen?.save || [])];
+  dialog.showSaveDialog = async (...given) => {
+    const options = given.length > 1 ? given[given.length - 1] || {} : given[0] || {};
+    const file = queue.shift() || null;
+    store.asked.push({
+      defaultPath: String(options.defaultPath || ''),
+      extensions: (options.filters || []).flatMap(filter => filter.extensions || []),
+      answered: file
+    });
+    return file ? { canceled: false, filePath: file } : { canceled: true };
+  };
+  return true;
+}
+
+// Gives Planner back its own Save window.
+function restoreSaveDialogs(electron) {
+  const store = globalThis.brightdeskTestDialogs;
+  if (!store) return false;
+  electron.dialog.showSaveDialog = store.own;
   return true;
 }
 
@@ -573,6 +604,60 @@ async function main() {
         return `in the installed program, Plan tools > Export opened the system's Save window for "${asked[0].suggested}" (${asked[0].type || 'no type given'}); the test answered it with "${path.basename(file)}" in a folder of its own, and Planner wrote a CSV file of ${Buffer.byteLength(text)} bytes with the heading row and ${lines.length - 1} task rows, read back here from disk with the first task's progress and priority. The window was answered inside the program's main process, reached with --inspect, because an unattended test cannot click it.`;
       } finally {
         await main.run(inMain(restoreSaveWindows)).catch(() => {});
+        main.close();
+      }
+    });
+
+    await cases.check('OF-004 export PDF', 'Save the plan as a PDF through File > Export and the system\u2019s Save window, and read the file back from disk', async () => {
+      let main;
+      try {
+        main = await Page.open(page.mainPort, /./, 'node');
+      } catch (error) {
+        return { notRun: `The program's main process could not be reached with --inspect (${error.message}), so the system's Save window could not be answered.` };
+      }
+      const folder = path.join(work, `PDF ${M}`);
+      fs.mkdirSync(folder, { recursive: true });
+      const file = path.join(folder, `Plan ${M}.pdf`);
+      try {
+        await main.run(inMain(answerSaveDialogs), { save: [file] });
+        await openPlan(page, words.plan);
+        await page.click('File');
+        await until('the File Export page', () =>
+          page.run(`() => {
+            const rail = document.querySelector('.bd-file-area:not([hidden]) .bd-file-rail button[data-page="export"]');
+            if (!rail) return false;
+            rail.click();
+            return rail.getAttribute('aria-current') === 'page';
+          }`)
+        );
+        await until('PDF document on the Export page', () =>
+          page.run(`() => {
+            const choice = [...document.querySelectorAll('.bd-file-area:not([hidden]) .bd-file-export button')].find(item => item.getClientRects().length && item.textContent.includes('PDF document'));
+            if (!choice) return false;
+            choice.click();
+            const go = document.querySelector('.bd-file-area:not([hidden]) .bd-file-export .bd-print-go');
+            if (!go) return false;
+            go.click();
+            return true;
+          }`)
+        );
+        const asked = await until("the system's Save window", async () => {
+          const list = await main.run('() => globalThis.brightdeskTestDialogs.asked');
+          return list.length && list;
+        }, 20);
+        if (asked.length !== 1 || asked[0].answered !== file) throw new Error(`Planner's Save window was asked for ${JSON.stringify(asked)}`);
+        if (!asked[0].extensions.includes('pdf') || !/\.pdf$/i.test(asked[0].defaultPath)) throw new Error(`The Save window offered ${JSON.stringify(asked[0])}, not a PDF file.`);
+        const bytes = await until('the PDF file on disk', () => {
+          if (!fs.existsSync(file)) return false;
+          const data = fs.readFileSync(file);
+          return data.length > 1000 && data.subarray(-1024).includes('%%EOF') && data;
+        }, 30);
+        if (!bytes.subarray(0, 5).equals(Buffer.from('%PDF-'))) throw new Error(`The file does not start as a PDF: ${JSON.stringify(bytes.subarray(0, 16).toString('latin1'))}`);
+        const pages = (bytes.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+        if (pages < 1) throw new Error('The PDF file has no pages.');
+        return `in the installed program, File > Export > PDF document opened the system's Save window (file types: ${asked[0].extensions.join(', ')}; suggested "${path.basename(asked[0].defaultPath)}"); the test answered it with "${path.basename(file)}" in a folder of its own, and Planner wrote a complete PDF file of ${bytes.length} bytes with ${pages} page${pages === 1 ? '' : 's'}, read back here from disk. The window was answered inside the program's main process, reached with --inspect, because an unattended test cannot click it.`;
+      } finally {
+        await main.run(inMain(restoreSaveDialogs)).catch(() => {});
         main.close();
       }
     });
