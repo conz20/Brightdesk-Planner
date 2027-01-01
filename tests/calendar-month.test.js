@@ -9,6 +9,8 @@ const test = require('node:test');
 const source = path.join(__dirname, '..', 'src');
 const folder = path.join(source, 'window-words');
 const files = fs.readdirSync(folder).filter(name => name.endsWith('.json'));
+// Borrowed words that some languages write exactly as English does.
+const BORROWED = ['Backlog', 'Portfolios', 'Sprint'];
 const WORDS = [
   "Month before",
   "Next month",
@@ -27,7 +29,30 @@ const WORDS = [
   "Delete this task? Its subtasks are kept.",
   "Choose none",
   "Write a comment",
-  "No matching tasks"
+  "No matching tasks",
+  "Nobody",
+  "Unassigned",
+  "Late",
+  "Task details",
+  "Save task",
+  "Workload",
+  "Waits for",
+  "Sprint",
+  "Backlog",
+  "New sprint",
+  "Add sprint",
+  "Holidays",
+  "Add a holiday",
+  "Too much",
+  "Portfolios",
+  "Critical path",
+  "Every weekday",
+  "New goal",
+  "Add goal",
+  "Tasks",
+  "Repeats",
+  "Every week",
+  "Every month"
 ];
 
 test('the month title follows the chosen language, on every computer', () => {
@@ -88,7 +113,7 @@ test('the everyday words of this window are shown in every language', () => {
     for (const english of WORDS) {
       assert.ok(words[english], `${name}: no word for ${english}`);
       if (name.startsWith('en-')) assert.equal(words[english], english, name);
-      else assert.notEqual(words[english], english, `${name}: still English: ${english}`);
+      else if (!BORROWED.includes(english)) assert.notEqual(words[english], english, `${name}: still English: ${english}`);
     }
   }
 });
