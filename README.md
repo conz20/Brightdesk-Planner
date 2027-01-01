@@ -392,3 +392,7 @@ The build-time `js-yaml` dependency is locked to patched version `4.3.3` to addr
 ## Ready to type in straight away
 
 Brightdesk Planner shows your work before the computer has finished listing its fonts, which can take many seconds. What you type meanwhile stays when the fonts arrive. `tests/slow-start.e2e.test.js` covers it in the real product.
+
+## Mac checks on every change
+
+Every pull request now runs the Mac checks too: the Mac installer is built, installed and used offline on Apple silicon and on an Intel Mac, alongside Windows and Linux. The daily check and runs started by hand are unchanged, and publishing a release still happens only when the owner starts it.
