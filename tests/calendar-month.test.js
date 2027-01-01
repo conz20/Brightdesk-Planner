@@ -10,7 +10,7 @@ const source = path.join(__dirname, '..', 'src');
 const folder = path.join(source, 'window-words');
 const files = fs.readdirSync(folder).filter(name => name.endsWith('.json'));
 // Borrowed words that some languages write exactly as English does.
-const BORROWED = ['Backlog', 'Portfolios', 'Sprint'];
+const BORROWED = ['Backlog', 'Burndown', 'Portfolios', 'Sprint'];
 const WORDS = [
   "Month before",
   "Next month",
@@ -75,7 +75,25 @@ const WORDS = [
   "View and find",
   "New checklist item",
   "Change…",
-  "History"
+  "History",
+  "Add the first goal",
+  "Name of the goal",
+  "Reached by",
+  "Members",
+  "Even pace",
+  "Burndown",
+  "Counted in",
+  "New task in the backlog",
+  "Effort (hours)",
+  "Nobody yet",
+  "Weeks before",
+  "Later weeks",
+  "Wait for a task",
+  "When it is completed, the next one is made by itself.",
+  "Part of",
+  "Name the labels…",
+  "Fields of this plan…",
+  "Add an item"
 ];
 
 test('the month title follows the chosen language, on every computer', () => {
