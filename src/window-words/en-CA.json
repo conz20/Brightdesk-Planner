@@ -676,9 +676,16 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.",
   "Menus are shown in English because there is no translation for {name} yet.": "Menus are shown in English because there is no translation for {name} yet.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Dictation in {name} is not available offline yet. Dictation still types English.",
+  "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.": "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.",
+  "This file holds more than 250,000 cells, which is the most a workbook can hold.": "This file holds more than 250,000 cells, which is the most a workbook can hold.",
+  "This file has more than 256 sheets.": "This file has more than 256 sheets.",
+  "This file could not be imported.": "This file could not be imported.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.",
   "Mark as not started": "Mark as not started",
   "Mark as in progress": "Mark as in progress",
   "Move to bucket…": "Move to bucket…",
-  "Delete task": "Delete task"
+  "Delete task": "Delete task",
+  "Rename bucket…": "Rename bucket…",
+  "Bucket name": "Bucket name",
+  "Rename": "Rename"
 }
