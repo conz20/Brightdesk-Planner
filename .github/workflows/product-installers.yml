@@ -75,8 +75,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' &&
        github.actor == github.repository_owner &&
        github.ref == 'refs/heads/main' &&
-       inputs.build_installers == true) ||
-      github.event_name == 'pull_request' || github.event_name == 'schedule'
+       inputs.build_installers == true) || github.event_name == 'schedule'
     needs: quality
     timeout-minutes: 90
     strategy:
@@ -114,6 +113,9 @@ jobs:
           sudo apt-get install --yes --no-install-recommends pkg-config libasound2-dev
       - name: Build Planner installer
         run: npm run dist:desktop:${{ matrix.platform }}
+      - run: npm run verify:voice-native
+      - name: Verify the packaged native voice runtime
+        run: node scripts/verify-native-voice-runtime.js "release/apps/planner/${{ matrix.platform == 'win' && 'win-unpacked/resources' || matrix.platform == 'mac' && 'mac-universal/Brightdesk Planner.app/Contents/Resources' || 'linux-unpacked/resources' }}/native-host" --dictation
       - name: Verify the Rust engine inside the packaged program
         run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
       - name: Verify Planner installer
