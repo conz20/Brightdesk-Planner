@@ -347,7 +347,7 @@ Opening the program while it is already open now shows the open window. Two copi
 
 ### Views and font boxes in a narrow window
 
-When the window is too narrow for one line, the views and the font boxes use two or three lines instead of going under the open task pane or off the edge. `tests/planner-heading-fits.test.js` checks this.
+When the window is too narrow for one line, the views and the font boxes use more lines instead of going under the open task pane or off the edge. The views' own names are longer in many languages, so they can take two lines themselves. `tests/planner-heading-fits.test.js` checks this.
 
 ### Readable text
 

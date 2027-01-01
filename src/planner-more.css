@@ -60,7 +60,8 @@ html.bd-planner .planner-line-rest .planner-chip { width: auto; max-width: 220px
 
 /* The views and the font boxes go onto more lines whenever they do not fit on one. */
 html.bd-planner .planner-heading { flex-wrap: wrap; row-gap: 8px; }
-html.bd-planner .planner-fonts { display: flex; align-items: center; gap: 18px; }
+html.bd-planner .planner-views { flex: 1 1 auto; flex-wrap: wrap; min-width: 0; }
+html.bd-planner .planner-fonts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; row-gap: 8px; }
 /* In a narrow window the font boxes have their own line. A little wider, their labels go on top so they stay up. */
 @media (max-width: 1373px) {
   html.bd-planner .planner-font-setting { flex-wrap: nowrap; width: auto; }
