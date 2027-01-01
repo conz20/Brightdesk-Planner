@@ -136,6 +136,7 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Right-click a task card** for quick changes: Open, Mark as completed (or Mark as not started), Mark as in progress, High, Normal or Low priority (the current one is marked), Move to bucket… and Delete task. Delete task asks first, and keeps a task's subtasks, as the board's own Delete does.
 - **Right-click a bucket heading** for Add task, Rename bucket… and Delete bucket. Deleting asks first and moves the bucket's tasks to another bucket; the last bucket of a plan cannot be deleted.
 - Every part of a task can now be changed after it is made, not only its title. Plans can be saved as a CSV file.
+- **Settings in one place**: **File, Options** shows every setting as groups of pages with a picture, and **Search settings** finds any of them by its name in your language or in English.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
 - Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept. Accuracy differs between languages. If unclear sound makes the speech files repeat themselves, the repeat is typed once.
