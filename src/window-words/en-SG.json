@@ -687,5 +687,14 @@
   "Delete task": "Delete task",
   "Rename bucket…": "Rename bucket…",
   "Bucket name": "Bucket name",
-  "Rename": "Rename"
+  "Rename": "Rename",
+  "{name} stopped and needs to restart": "{name} stopped and needs to restart",
+  "{name} keeps stopping": "{name} keeps stopping",
+  "Work you have saved is safe.": "Work you have saved is safe.",
+  "Changes you had not saved may be lost.": "Changes you had not saved may be lost.",
+  "If it stops again, close {name}, restart your computer and open it again.": "If it stops again, close {name}, restart your computer and open it again.",
+  "Restart": "Restart",
+  "Some saved work in {name} was damaged": "Some saved work in {name} was damaged",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.",
+  "Save the damaged copy as a file": "Save the damaged copy as a file"
 }
