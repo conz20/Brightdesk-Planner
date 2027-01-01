@@ -415,6 +415,10 @@ Opening the program while it is already open now shows the open window. Two copi
 
 When the window is too narrow for one line, the views and the font boxes use more lines instead of going under the open task pane or off the edge. The views' own names are longer in many languages, so they can take two lines themselves. `tests/planner-heading-fits.test.js` checks this.
 
+### Words in every language
+
+The messages about saving, the keyboard shortcuts and dictation are shown in every menu language. They were written by an AI assistant and have not been checked by native speakers. `tests/shared-phrases.test.js` checks that no language lacks one.
+
 ### Readable text
 
 The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
