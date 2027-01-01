@@ -60,7 +60,7 @@ An existing Rust crate or passing Cargo tests does not prove that Planner uses R
 
 ## Packaged Rust evidence, 20 December 2026
 
-Commit `ed02f883469952b2bad54d4cbbf411b760675322`, Node.js 26.14.0, Rust 1.100.1, Electron 45.8.0, GitHub-hosted runners.
+Commit `ed02f883469952b2bad54d4cbbf411b760675322`, Node.js 26.14.0, Rust 1.101.0, Electron 45.8.0, GitHub-hosted runners.
 
 | Build | Result | Rust inside the packaged program |
 | --- | --- | --- |
