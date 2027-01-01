@@ -466,6 +466,10 @@ The test runs Planner from its source code.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file, and that the Save-window answer gives each download only the file chosen for it, cancels any other and notes how each ended. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
 
+## The former Suite
+
+Brightdesk Planner is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Planner still opens.
+
 ## While the window opens
 
 Nothing is drawn until the Brightdesk Planner window has started. Before this, the page the window is built from showed for a moment each time the window opened.
