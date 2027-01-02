@@ -9,6 +9,8 @@ const test = require('node:test');
 const source = path.join(__dirname, '..', 'src');
 const folder = path.join(source, 'window-words');
 const files = fs.readdirSync(folder).filter(name => name.endsWith('.json'));
+// Borrowed words that some languages write exactly as English does.
+const BORROWED = ['Backlog', 'Burndown', 'Portfolios', 'Sprint'];
 const WORDS = [
   "Month before",
   "Next month",
@@ -27,7 +29,71 @@ const WORDS = [
   "Delete this task? Its subtasks are kept.",
   "Choose none",
   "Write a comment",
-  "No matching tasks"
+  "No matching tasks",
+  "Nobody",
+  "Unassigned",
+  "Late",
+  "Task details",
+  "Save task",
+  "Workload",
+  "Waits for",
+  "Sprint",
+  "Backlog",
+  "New sprint",
+  "Add sprint",
+  "Holidays",
+  "Add a holiday",
+  "Too much",
+  "Portfolios",
+  "Critical path",
+  "Every weekday",
+  "New goal",
+  "Add goal",
+  "Tasks",
+  "Repeats",
+  "Every week",
+  "Every month",
+  "Find a shortcut",
+  "Open a tab",
+  "Everywhere",
+  "Open a file",
+  "Search for a command",
+  "Show or hide the ribbon",
+  "Move to the next part of the window",
+  "Move to the previous part of the window",
+  "Save as, or export",
+  "Close the window",
+  "Start or stop dictation",
+  "Dictation could not start.",
+  "Not saved",
+  "Task",
+  "Open the details of this task",
+  "Mark as done or not done",
+  "Next task",
+  "Previous task",
+  "Chosen tasks",
+  "View and find",
+  "New checklist item",
+  "Change…",
+  "History",
+  "Add the first goal",
+  "Name of the goal",
+  "Reached by",
+  "Members",
+  "Even pace",
+  "Burndown",
+  "Counted in",
+  "New task in the backlog",
+  "Effort (hours)",
+  "Nobody yet",
+  "Weeks before",
+  "Later weeks",
+  "Wait for a task",
+  "When it is completed, the next one is made by itself.",
+  "Part of",
+  "Name the labels…",
+  "Fields of this plan…",
+  "Add an item"
 ];
 
 test('the month title follows the chosen language, on every computer', () => {
@@ -88,7 +154,7 @@ test('the everyday words of this window are shown in every language', () => {
     for (const english of WORDS) {
       assert.ok(words[english], `${name}: no word for ${english}`);
       if (name.startsWith('en-')) assert.equal(words[english], english, name);
-      else assert.notEqual(words[english], english, `${name}: still English: ${english}`);
+      else if (!BORROWED.includes(english)) assert.notEqual(words[english], english, `${name}: still English: ${english}`);
     }
   }
 });
