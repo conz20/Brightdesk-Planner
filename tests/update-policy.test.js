@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, 'src', file), 'utf8');
 
 test('official update checks never download or install without customer consent', () => {
-  assert.deepEqual(getUpdaterPreferences(), { autoDownload: false, autoInstallOnAppQuit: false });
+  assert.deepEqual(getUpdaterPreferences(), { autoDownload: false, autoInstallOnAppQuit: false, requestHeaders: { 'x-user-staging-id': 'none' } });
 });
 
 test('main process applies customer-controlled updater preferences', () => {

@@ -74,6 +74,8 @@ The Planner window, with its toolbar, menus, panes, pop-up windows and File area
 - The typing font is chosen only from fonts already on this computer, such as Noto Sans Thai, Noto Sans Arabic or Noto Sans JP. A free font that needs a download is only suggested by name; it is downloaded from the Brightdesk-Fonts catalogue only if the person chooses it.
 - `src/language-catalogue.json` lists 108 languages: the ones offered by [Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-deploying-languages-microsoft-365-apps) (all 95) and by [Google](https://support.google.com/accounts/answer/32047?hl=en) ([Docs](https://support.google.com/docs/answer/187189?hl=en)), plus Amharic, Burmese, Khmer and seven more kinds of English, which Brightdesk added, with the writing systems a font needs for each. Menus are shown in 65 of them so far (56 translated, such as Portuguese (Portugal) using the Brazilian wording, and 9 kinds of English); the other 43 show English menus until their translations are added. The catalogue marks each translated menu as machine-made and not yet checked by a native speaker. `src/language-detection.js` makes the choices and is tested in `tests/language-detection.test.js` and, in the real window, `tests/language-detection.e2e.test.js`.
 - Plan names, buckets, tasks, labels and people stay as you typed them, even a plan called "Goals" or a bucket called "Schedule".
+- The days at the top of the month in Schedule are shown in the language you chose.
+- The Schedule and the printed calendar show their month in the chosen language, and subtasks, comments and tasks without a date are translated too.
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
 - When a file cannot be opened, a plain reason is shown in the chosen language, such as that the file is damaged or incomplete.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
@@ -134,6 +136,8 @@ The preference is saved with the local plan and does not alter task titles, desc
 - **Right-click a task card** for quick changes: Open, Mark as completed (or Mark as not started), Mark as in progress, High, Normal or Low priority (the current one is marked), Move to bucket… and Delete task. Delete task asks first, and keeps a task's subtasks, as the board's own Delete does.
 - **Right-click a bucket heading** for Add task, Rename bucket… and Delete bucket. Deleting asks first and moves the bucket's tasks to another bucket; the last bucket of a plan cannot be deleted.
 - Every part of a task can now be changed after it is made, not only its title. Plans can be saved as a CSV file.
+- **Settings in one place**: **File, Options** shows every setting as groups of pages with a picture, and **Search settings** finds any of them by its name in your language or in English. Cmd+comma on a Mac and Ctrl+comma on Windows and Linux open it too.
+- **Ribbon and toolbar**: under File, Options, **Ribbon** shows everything on the ribbon. An arrow opens each group, and every button has the same picture as on the ribbon. **Quick Access Toolbar** adds up to 12 buttons of the ribbon to the small ones in the title bar, and can move or remove them. The three dots in the title bar go straight there. The choices are kept on this computer.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
 - Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept. Accuracy differs between languages. If unclear sound makes the speech files repeat themselves, the repeat is typed once.
@@ -184,6 +188,68 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 If Planner's own speech files cannot start, Brightdesk Voice takes over for English. It runs the Moonshine model in its own native host, which the installer carries in `native-host/dictation`, and hears the microphone itself, on this computer. `src/frame/speech-backup.js` decides when Voice may help: only for English, and not when the microphone is missing or not allowed. Copies without that folder, such as Intel Macs, keep Planner's own dictation only. Voice dictation was checked in Brightdesk Voice's own CI on Linux, Windows x64 and Apple Silicon macOS with synthetic speech; it has not been tried inside an installed Planner yet.
 
+## Keyboard shortcuts
+
+Press F1 (Fn+F1 on a Mac) to see this list while you work.
+
+| What it does | Mac | Windows | Linux |
+| --- | --- | --- | --- |
+| **Tasks** |  |  |  |
+| Add task | Cmd+N | Ctrl+N | Ctrl+N |
+| Open the details of this task | Option+I | Alt+I | Alt+I |
+| Mark as done or not done | Cmd+D | Ctrl+D | Ctrl+D |
+| Move to the next bucket | Cmd+Right | Ctrl+Right | Ctrl+Right |
+| Move to the bucket before | Cmd+Left | Ctrl+Left | Ctrl+Left |
+| Next task | Down | Down | Down |
+| Previous task | Up | Up | Up |
+| First task in the next bucket | Right | Right | Right |
+| First task in the bucket before | Left | Left | Left |
+| **Plans** |  |  |  |
+| New plan | Cmd+Shift+N | Ctrl+Shift+N | Ctrl+Shift+N |
+| Add bucket | Cmd+Shift+B | Ctrl+Shift+B | Ctrl+Shift+B |
+| Rename this plan | Fn+F2 | F2 | F2 |
+| Fields of this plan | Cmd+Shift+F | Ctrl+Shift+F | Ctrl+Shift+F |
+| Export | Cmd+Shift+X | Ctrl+Shift+X | Ctrl+Shift+X |
+| Change the chosen tasks | Cmd+Shift+M | Ctrl+Shift+M | Ctrl+Shift+M |
+| Delete the chosen tasks | Cmd+Fn+Delete | Ctrl+Delete | Ctrl+Delete |
+| Working days and holidays | Cmd+Shift+H | Ctrl+Shift+H | Ctrl+Shift+H |
+| Colour rules | Cmd+Shift+R | Ctrl+Shift+R | Ctrl+Shift+R |
+| Baselines | Cmd+Shift+L | Ctrl+Shift+L | Ctrl+Shift+L |
+| New portfolio | Cmd+Shift+P | Ctrl+Shift+P | Ctrl+Shift+P |
+| Open a Microsoft Project file | Cmd+Shift+O | Ctrl+Shift+O | Ctrl+Shift+O |
+| **View and find** |  |  |  |
+| Board | Cmd+1 | Ctrl+1 | Ctrl+1 |
+| Grid | Cmd+2 | Ctrl+2 | Ctrl+2 |
+| Schedule | Cmd+3 | Ctrl+3 | Ctrl+3 |
+| Charts | Cmd+4 | Ctrl+4 | Ctrl+4 |
+| Timeline | Cmd+5 | Ctrl+5 | Ctrl+5 |
+| Sprints | Cmd+6 | Ctrl+6 | Ctrl+6 |
+| People and workload | Cmd+7 | Ctrl+7 | Ctrl+7 |
+| Goals | Cmd+8 | Ctrl+8 | Ctrl+8 |
+| Search this plan | Cmd+F | Ctrl+F | Ctrl+F |
+| Email as text | Cmd+Shift+E | Ctrl+Shift+E | Ctrl+Shift+E |
+| **Everywhere** |  |  |  |
+| Save | Cmd+S | Ctrl+S | Ctrl+S |
+| Open a file | Cmd+O | Ctrl+O | Ctrl+O |
+| Print | Cmd+P | Ctrl+P | Ctrl+P |
+| Options | Cmd+, | Ctrl+, | Ctrl+, |
+| Undo | Cmd+Z | Ctrl+Z | Ctrl+Z |
+| Redo | Cmd+Y | Ctrl+Y | Ctrl+Y |
+| Cut | Cmd+X | Ctrl+X | Ctrl+X |
+| Copy | Cmd+C | Ctrl+C | Ctrl+C |
+| Paste | Cmd+V | Ctrl+V | Ctrl+V |
+| Search for a command | Option+Q | Alt+Q | Alt+Q |
+| Show or hide the ribbon | Cmd+Fn+F1 | Ctrl+F1 | Ctrl+F1 |
+| Move to the next part of the window | Fn+F6 | F6 | F6 |
+| Move to the previous part of the window | Shift+Fn+F6 | Shift+F6 | Shift+F6 |
+| Save as, or export | Fn+F12 | F12 | F12 |
+| Close the window | Cmd+W | Ctrl+W | Ctrl+W |
+| Start or stop dictation | Option+\` | Alt+\` | Alt+\` |
+| Show this list | Fn+F1 | F1 | F1 |
+| Open File | No shortcut | Alt+F | Alt+F |
+
+Some Linux desktops also keep a few Alt and Ctrl+Alt keys for themselves. You can change those in the settings of the desktop.
+
 ## Current first-use workflows
 
 - Create and rename plans.
@@ -219,7 +285,7 @@ Once installed, this product uses the internet for two things: to check for, dow
 
 ## GitHub-hosted CI
 
-Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.15.1 and Rust 1.100.1 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
+Pull-request product tests and README checks run on GitHub-hosted Ubuntu. The workflow uses the pinned Node.js 26.15.1 and Rust 1.101.0 toolchains, builds and tests the native engine, runs product tests and release preflight, and pins third-party Actions to immutable commit SHAs. No self-hosted runner, personal computer or paid overage is permitted.
 
 
 ## Installer and platform verification
@@ -235,15 +301,11 @@ The private installer smoke-test scripts are shared verification tooling. Their 
 A platform is complete only after the matching current-version artifacts and SHA-256 records are verified, followed by actual install, first launch, upgrade, repair, uninstall and user-data-preservation checks on that platform. Wine compatibility checks must not be described as native Windows certification. No unverified platform is described as release-ready.
 
 
-### Opening Brightdesk Planner on a Mac for the first time
+### Brightdesk Planner on a Mac
 
-The Mac installers are not yet signed by Apple, so the first time you open Brightdesk Planner, macOS stops it and says it cannot check it for harmful software. Brightdesk works the same once it is open, including dictation. To open it the first time:
+The Mac installers are offered to customers once Apple has approved them and one has opened with no warning on a real Mac. Nobody is asked to change a security setting. macOS asks once for the microphone the first time you dictate. The last screen of the Mac installer appears in the language your Mac uses; any language Brightdesk Planner does not offer shows English.
 
-1. Open **System Settings** and click **Privacy & Security**.
-2. Scroll down to **Security**, find the message about Brightdesk Planner and click **Open Anyway**.
-3. Click **Open Anyway** again and enter your Mac password.
-
-After that, Brightdesk Planner opens normally every time. macOS asks once for the microphone the first time you dictate. Since macOS Sequoia, Control-clicking the product and choosing Open no longer gets past this check, so use the steps above. The same steps appear on the last screen of the Mac installer.
+A check for updates sends nothing about you, your work or your computer: `tests/update-privacy.test.js` checks this.
 
 ## Shared offline JSON storage
 
@@ -267,7 +329,7 @@ App Centre preview cards now use a shared Brightdesk placeholder when a local pr
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
+The desktop application uses Electron **45.8.3** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.101.0**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 ## Desktop installer workflow
 
@@ -315,9 +377,13 @@ Saving and exporting never write into the old file. `src/safe-save.js` writes a 
 
 On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. English word lists (Australia, Canada, United Kingdom and United States) come with Brightdesk Planner in `src/spelling/` instead, and `src/bundled-spelling.js` puts them where the checker looks. Spelling follows the English of the computer. Windows uses its own list where it has one. macOS uses its own spell checker.
 
-Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. Linux does not check other languages. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
+Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. There are also lists for French, German, Spanish, Italian, Russian, Turkish, Dutch, Swedish, Greek, Persian, Hebrew, Romanian, Danish, Czech, Indonesian, Korean, Norwegian, Polish, Brazilian Portuguese, Slovak, Ukrainian and Vietnamese. Windows checks other languages where it has them. Linux does not. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
 
-The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). They are made from SCOWL. Their licences are beside them.
+The word lists are the files Electron publishes with version 45.8.3 (`src/spelling/files.json` has their SHA-256). The English ones are made from SCOWL. Their licences are beside them.
+
+The lists for French, Italian, Russian, Dutch, Swedish, Persian and Romanian are also the files Electron publishes. Those for German, Spanish, Turkish, Greek, Hebrew and Danish are made from the makers' own files with Chromium's converter, and so are those for Czech, Indonesian, Korean, Norwegian, Polish, Brazilian Portuguese, Slovak, Ukrainian and Vietnamese, from the packages of Ubuntu 24.04. `src/spelling/more-languages.json` has their SHA-256 and licences, `README-more-languages.txt` has the notes of their makers, and the source files are in Brightdesk-Localization. `src/more-spelling.js` puts a list where the checker looks when its language is chosen.
+
+Arabic, Filipino, Finnish, Hungarian, Malay and Urdu are checked by `src/own-spelling.js` on Windows and Linux, because the built-in checker has no good list for them. It runs Hunspell, the engine LibreOffice and Firefox use, in a thread of its own on this computer. `src/own-spelling/` has the engine, the lists and their licences, and each file's SHA-256 is checked before use. With these, 37 of the 60 languages have spelling.
 
 ### Saved work after a sudden stop
 
@@ -326,6 +392,16 @@ The word lists are the files Electron publishes with version 45.8.2 (`src/spelli
 ### Linux installer names
 
 Linux builds are named `…-x86_64.AppImage` and `…-amd64.deb`. The installer check and the in-product download expected `x64`, which is never produced, so the check failed and the download address was wrong. Both now use the real names.
+
+### A window that stops
+
+If the Planner window stops working, `src/frame/window-recovery.js` says so and offers **Restart** and **Close**. Before this, the window stayed blank without a word. Restart opens the window again with the saved work. Changes that had not been saved, with AutoSave off, may be lost, and the message says so. After three stops within two minutes, it also says what else to try. The message is in the language chosen for the menus, and in English if those words cannot be read. Nothing is sent anywhere.
+
+`tests/window-recovery.e2e.test.js` stops the real window by force and looks for the saved work afterwards. It runs with the offline acceptance tests.
+
+When a save fails, closing the window says so and keeps it open until the work is saved or the person chooses otherwise. The question is in the language chosen for the menus.
+
+Saved work that cannot be read is never written over. Brightdesk Planner keeps the damaged copy on this computer, starts without it, says so in the chosen language and offers to save the copy as a file. The next damaged copy takes its place.
 
 ### Language files after an update
 
@@ -336,6 +412,12 @@ The English wording says "products" instead of "apps", like the other Brightdesk
 ### Building the Linux installer
 
 The installer includes the Brightdesk Voice engine, which is compiled during the build. On Linux that needs the ALSA sound headers: `sudo apt-get install pkg-config libasound2-dev`. The installer workflows now install them first. They are needed only to build the installer, not to use it.
+
+### Mac install window and Linux software centres
+
+The `.dmg` opens a window in the colours of the Brightdesk Planner icon. `scripts/make-mac-window.js` draws only the background, from `installer/mac-window/layout.js`; the icon in the window is the product's own. The window still needs to be looked at on a real Mac.
+
+`installer/linux/org.brightdesk.planner.metainfo.xml` is what Linux software centres show about Brightdesk Planner. The `.deb` puts it in place. Screenshots and the release date are added when the first version is published.
 
 ### Installer icon
 
@@ -349,7 +431,11 @@ Opening the program while it is already open now shows the open window. Two copi
 
 ### Views and font boxes in a narrow window
 
-When the window is too narrow for one line, the views and the font boxes use two or three lines instead of going under the open task pane or off the edge. `tests/planner-heading-fits.test.js` checks this.
+When the window is too narrow for one line, the views and the font boxes use more lines instead of going under the open task pane or off the edge. The views' own names are longer in many languages, so they can take two lines themselves. `tests/planner-heading-fits.test.js` checks this.
+
+### Words in every language
+
+The messages about saving, the keyboard shortcuts and dictation are shown in every menu language. They were written by an AI assistant and have not been checked by native speakers. `tests/shared-phrases.test.js` checks that no language lacks one.
 
 ### Readable text
 
@@ -402,13 +488,19 @@ The test runs Planner from its source code.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and checks the journal cut, the earlier plan shape and the made-up Project file, and that the Save-window answer gives each download only the file chosen for it, cancels any other and notes how each ended. Planner offers no online language-resource download, so that part of OF-007 is not run. The offline-first status stays **In progress**.
 
+The check ends the program at once, like a power cut, and waits until it has really ended. Windows can report an error when a part of the program has just closed by itself; that alone no longer fails the check. `tests/installed-check-clean-up.test.js` proves this, and that a program still running after 15 seconds does fail it.
+
+## The former Suite
+
+Brightdesk Planner is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Planner still opens. The hidden screens of the other nine products and the code behind them have been removed too. Work that an earlier version saved for them is kept on the computer as it was.
+
 ## While the window opens
 
 Nothing is drawn until the Brightdesk Planner window has started. Before this, the page the window is built from showed for a moment each time the window opened.
 
-## When the Mac checks run
+## When the checks run
 
-The tests run on every change to Brightdesk Planner, on Linux and, for the window and font tests, on Windows too. The Windows and Linux installers and voice parts are built once a day, early in the morning Sydney time, and in runs started by hand. A release always builds its own installers first, and checks them and their voice parts. Building them on every change held all work up for hours, so a fault in an installer can take up to a day to show. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
+Every check runs on every change to Brightdesk Planner, on Windows, on macOS (Apple silicon and an Intel Mac) and on Linux: the tests, and the installers, which are built, installed and used offline, with their voice parts. The same checks also run once a day, early in the morning Sydney time, and in runs started by hand. A release builds and checks its own installers and their voice parts before anything is published. The owner asked for no check to be skipped, so a change can wait longer for GitHub's machines.
 
 ### Dependency security note
 
@@ -417,3 +509,4 @@ The build-time `js-yaml` dependency is locked to patched version `4.3.3` to addr
 ## Ready to type in straight away
 
 Brightdesk Planner shows your work before the computer has finished listing its fonts, which can take many seconds. What you type meanwhile stays when the fonts arrive. `tests/slow-start.e2e.test.js` covers it in the real product.
+

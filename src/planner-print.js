@@ -6,6 +6,8 @@
 })(typeof window === 'undefined' ? globalThis : window, () => {
   'use strict';
 
+  const monthTitle = typeof require === 'function' ? require('./month-title.js') : globalThis.BrightdeskMonthTitle;
+
   // A date such as 2026-12-24 stays on one line in a narrow column.
   const whole = value => (typeof value === 'string' ? value.replace(/^(\d{4})-(\d\d)-(\d\d)$/, '$1\u2011$2\u2011$3') : value);
 
@@ -65,23 +67,14 @@
     function drawCalendar(plan) {
       const at = month();
       const [year, number] = at.split('-').map(Number);
-      // 1 January 2024 was a Monday.
-      const names = Array.from({ length: 7 }, (_, day) =>
-        new Date(2024, 0, 1 + day).toLocaleDateString(undefined, {
-          weekday: 'short'
-        })
-      );
-      const table = printTable(names, calendar(plan.tasks, at));
+      const table = printTable(monthTitle.days(), calendar(plan.tasks, at));
       table.style.tableLayout = 'fixed';
       table.querySelectorAll('td').forEach(day => Object.assign(day.style, { height: '64px', whiteSpace: 'pre-wrap' }));
       // Nothing is left out without saying so.
       const others = plan.tasks.filter(task => !task.dueDate?.startsWith(at));
       return [
         make('h2', {
-          text: new Date(year, number - 1, 1).toLocaleDateString(undefined, {
-            month: 'long',
-            year: 'numeric'
-          })
+          text: monthTitle.title(year, number)
         }),
         table,
         ...(others.length ? [make('p', { text: `Not due in this month: ${others.map(task => task.title).join(', ')}` })] : [])
